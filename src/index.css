@@ -1,0 +1,218 @@
+/*
+ * @file      src/index.css
+ * @for       Token desain, base style, dan entry Tailwind.
+ * @uses      Tailwind CSS 4, @fontsource-variable
+ * @reason    Menjaga palette, tipografi, dan perilaku dasar di satu tempat.
+ * @author    Dodi Rusmana <rusmanadodi@kentangtech.com>
+ * @layer     style
+ * @stability experimental
+ * @since     2026-12-06
+ */
+/* biome-ignore-all lint/complexity/noImportantStyles: reduced-motion reset must override component animations */
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #0a101c;
+  --color-ink-2: #111a2b;
+  --color-ivory: #f4ebdd;
+  --color-muted: #b9c1d0;
+  --color-amber: #e7b45c;
+  --font-display: "Fraunces Variable", Georgia, serif;
+  --font-sans: "Instrument Sans Variable", system-ui, sans-serif;
+  --animate-smoke: smoke-rise 3.4s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+  --animate-flame-sway: flame-sway 2.8s ease-in-out infinite;
+  --animate-flame-flicker: flame-flicker 1.6s ease-in-out infinite;
+  --animate-glow-breathe: glow-breathe 4s ease-in-out infinite;
+}
+
+@keyframes smoke-rise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0) scale(0.9);
+  }
+  18% {
+    opacity: 0.65;
+  }
+  55% {
+    opacity: 0.3;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(10px, -34px, 0) scale(1.12);
+  }
+}
+
+@keyframes flame-sway {
+  0%,
+  100% {
+    transform: rotate(-3deg) translateX(-0.6px);
+  }
+  30% {
+    transform: rotate(1.2deg) translateX(0.4px);
+  }
+  55% {
+    transform: rotate(3.2deg) translateX(0.8px);
+  }
+  80% {
+    transform: rotate(-0.8deg) translateX(-0.3px);
+  }
+}
+
+@keyframes flame-flicker {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1, 1);
+  }
+  22% {
+    opacity: 0.9;
+    transform: scale(0.97, 1.05);
+  }
+  48% {
+    opacity: 0.96;
+    transform: scale(1.03, 0.96);
+  }
+  72% {
+    opacity: 0.87;
+    transform: scale(0.99, 1.03);
+  }
+}
+
+@keyframes flame-core {
+  0%,
+  100% {
+    opacity: 0.5;
+    transform: translate(0, 0) scale(1);
+  }
+  35% {
+    opacity: 0.68;
+    transform: translate(0.4px, -0.8px) scale(1.05, 0.95);
+  }
+  70% {
+    opacity: 0.58;
+    transform: translate(-0.3px, 0.4px) scale(0.97, 1.04);
+  }
+}
+
+.flame-core {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: flame-core 1.2s ease-in-out infinite;
+}
+
+/* Beat-reactive flame pulse, active only when motion is allowed. */
+@media (prefers-reduced-motion: no-preference) {
+  .beat-scale {
+    transform: scale(calc(1 + var(--beat, 0) * 0.16));
+    transform-origin: center bottom;
+  }
+}
+
+@keyframes glow-breathe {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(0.94);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes unlock-meteor {
+  0% {
+    opacity: 0;
+    transform: translate3d(-14vw, -8vh, 0) rotate(-18deg) scaleX(0.7);
+  }
+  12% {
+    opacity: 0.9;
+  }
+  70% {
+    opacity: 0.55;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(112vw, 24vh, 0) rotate(-18deg) scaleX(1);
+  }
+}
+
+.unlock-meteor {
+  animation: unlock-meteor 1.4s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+  transform-origin: right center;
+}
+
+.photo-carousel {
+  --photo-card-w: clamp(11rem, 58vw, 18rem);
+}
+
+.photo-track {
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+
+.photo-track::-webkit-scrollbar {
+  display: none;
+}
+
+.photo-card {
+  width: var(--photo-card-w);
+}
+
+@media (min-width: 40rem) {
+  .photo-carousel {
+    --photo-card-w: clamp(15rem, 23vw, 17rem);
+  }
+
+  .photo-track {
+    padding-left: max(0.5rem, calc((100% - 64rem) / 2));
+    padding-right: max(2.5rem, calc((100% - 64rem) / 2));
+  }
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    background: var(--color-ink);
+  }
+
+  body {
+    margin: 0;
+    min-height: 100svh;
+    background:
+      radial-gradient(ellipse 70% 50% at 50% -10%, rgba(231, 180, 92, 0.09), transparent 65%),
+      var(--color-ink);
+    color: var(--color-ivory);
+    font-family: var(--font-sans);
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  #root {
+    min-height: 100svh;
+  }
+
+  ::selection {
+    background: var(--color-amber);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-amber);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}

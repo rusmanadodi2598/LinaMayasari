@@ -1,0 +1,200 @@
+# PRD: Kartu Ulang Tahun 31 Desember 2026
+
+**Status:** Konten inti, musik, dan Phase 5 terisi; menunggu QA dan deploy. Phase 7 (autoplay musik pada gesture pertama + gerak api mengikuti beat) dikerjakan, verifikasi browser pending.
+**Tanggal PRD:** 6 Desember 2026
+**Penerima:** Lina Mayasari
+**Pengirim:** Dodi Rusmana
+**Target tayang:** 31 Desember 2026, 00:00 Asia/Jakarta
+**Dokumen terkait:** DESIGN.md, PHASES.md
+
+## 1. Ringkasan
+
+Satu halaman web personal untuk ulang tahun Lina Mayasari pada 31 Desember 2026. Lina lahir pada 31 Desember 1999 dan genap 27 tahun. Tanggalnya istimewa: hari ulang tahunnya adalah hari terakhir tahun.
+
+Kartu ini bukan template ucapan. Pengalaman dibangun dari tanggal itu: langit malam, countdown ke hari ulang tahunnya, surat yang terbuka saat harinya tiba, foto kenangan dari pengirim, dan satu lilin yang bisa ditiup.
+
+## 2. Latar belakang
+
+Kartu ucapan digital biasanya berupa halaman statis dengan teks dan ilustrasi generik. Untuk orang yang tanggal lahirnya bertepatan dengan malam tahun baru, tanggal itu bisa menjadi struktur cerita, bukan sekadar metadata.
+
+Kartu ini juga harus bisa dibuka ulang. Setelah 31 Desember 2026 lewat, halaman tetap menjadi arsip kecil yang bisa dikunjungi lagi, bukan tautan yang mati.
+
+## 3. Tujuan
+
+- Membuat penerima merasa kartu ini dibuat khusus untuknya.
+- Memakai tanggal lahir dan tanggal ulang tahun sebagai bagian dari pengalaman.
+- Menampilkan foto kenangan asli dari pengirim.
+- Tetap ringan dan nyaman dibuka di ponsel.
+- Bisa dibuka ulang setelah hari ulang tahun lewat.
+
+## 4. Non-goals
+
+- Tidak ada backend, database, akun, atau login.
+- Tidak ada buku tamu atau pesan dari pengunjung lain.
+- Tidak ada analytics atau pelacakan.
+- Tidak ada pembuatan foto, testimoni, atau kenangan palsu.
+- Tidak ada video, 3D, atau game.
+- Tidak ada halaman publik tambahan.
+
+## 5. Audiens dan konteks
+
+- **Penerima:** Lina, 27 tahun pada 31 Desember 2026.
+- **Pengirim:** Dodi Rusmana, mengisi pesan dan foto.
+- **Konteks buka:** kemungkinan besar dari tautan WhatsApp di ponsel, bisa sebelum, pada, atau setelah tanggal 31 Desember 2026.
+- **Bahasa:** Indonesia.
+
+## 6. Arah desain
+
+Arah lengkap ada di `DESIGN.md`.
+
+- Konsep: "31 Desember", malam terakhir tahun.
+- Dials: ENERGY 2 / RHYTHM 2 / MOTION 2.
+- Palette: ink navy, ivory, amber.
+- Tipografi: Fraunces untuk display, Instrument Sans untuk body.
+- Motif: stempel tanggal 31.12 dan satu titik cahaya amber.
+
+## 7. Pengalaman dan state
+
+### 7.1 State waktu
+
+Zona waktu acuan: Asia/Jakarta (UTC+7).
+
+| State | Rentang | Yang terlihat |
+|---|---|---|
+| Sebelum | sebelum 2026-12-31 00:00 | Langit malam, tanggal, countdown, status "Surat terbuka pada 31 Desember 2026". Surat belum bisa dibuka. |
+| Hari H | 2026-12-31 00:00 sampai 2027-01-01 00:00 | Surat bisa dibuka. Foto dan lilin tersedia. |
+| Setelah | mulai 2027-01-01 00:00 | Surat tetap terbuka. Catatan kecil bahwa kartu ini arsip. |
+
+State ini bukan error. Ketiganya harus terlihat sengaja, bukan hasil fallback.
+
+### 7.2 Urutan scene
+
+1. **Langit malam.** Fokus: tanggal 31 Desember 2026. Countdown menjadi informasi pendukung, bukan pusat.
+2. **Surat.** Fokus: pesan pengirim. Panel ivory, tipografi Fraunces, satu segel amber.
+3. **Foto kenangan.** Fokus: foto asli. Korsel horizontal bergaya sampul game dengan panah di tepi layar. Kartu 4:5, geser bebas di ponsel, satu halaman per klik panah.
+4. **Satu cahaya terakhir.** Fokus: lilin. Tombol "Tiup lilin" memicu pesan penutup dan satu momen perayaan.
+
+## 8. Kebutuhan konten
+
+Konten inti sudah terisi. Surat dan penutup disusun bersama pengirim, foto asli berasal dari pengirim, dan musik memakai lagu pilihan pengirim.
+
+| Konten | Jumlah | Status |
+|---|---|---|
+| Nama pengirim | 1 | Sudah: Dodi Rusmana |
+| Pesan utama | 1 | Sudah: 5 paragraf pendek |
+| Foto kenangan | 3 sampai 6 | Sudah: 5 foto, versi WebP dipakai di halaman |
+| Caption foto | 0 sampai 6 | Sudah: 5 caption singkat dari pengirim |
+| Musik | 0 atau 1 | Sudah: Jamrud - Selamat Ulang Tahun, 128 kbps |
+| Ucapan penutup | 1 | Sudah |
+
+Tidak ada nama, kenangan, atau detail personal yang dikarang. Caption foto diisi pengirim dengan cerita singkat di balik setiap foto.
+
+## 9. Functional requirements
+
+**FR-1 Countdown**
+Halaman menghitung sisa waktu menuju 2026-12-31 00:00 Asia/Jakarta. Tampilkan hari, jam, menit, detik. Angka memakai tabular nums agar tidak bergeser.
+
+**FR-2 Unlock**
+Sebelum tanggal, surat tidak bisa dibuka dan tidak ada tombol mati. Status menjelaskan kapan surat terbuka. Pada tanggal, tombol "Buka surat" aktif. Setelah tanggal, surat tetap terbuka.
+
+**FR-3 Surat**
+Surat berisi salam, pesan pengirim, dan tanda tangan. Bisa dibuka dengan klik, Enter, atau Space. Fokus berpindah ke awal surat setelah dibuka.
+
+**FR-4 Foto**
+Foto asli ditampilkan dalam korsel horizontal bergaya sampul game. Kartu memakai bingkai ivory 4:5, crop tengah, dan alt text. Caption opsional. Panah berada di tepi layar dan berada di tengah tinggi kartu. Foto di bawah lipatan dimuat lazy. Layout tidak memotong wajah secara sembarangan.
+
+**FR-5 Lilin**
+Satu lilin tipis dengan api amber. Tombol "Tiup lilin" bisa dipakai dengan mouse, sentuhan, dan keyboard. Setelah ditiup, api padam, pesan penutup muncul, dan satu momen cahaya terjadi. Bisa diulang lewat tombol "Nyalakan lagi" atau refresh.
+
+**FR-6 Musik**
+Jika file musik tersedia, ada tombol "Putar musik" dan "Jeda musik". Tidak ada autoplay. Jika tidak ada file, kontrol tidak ditampilkan.
+
+**FR-7 Reduced motion**
+Dengan `prefers-reduced-motion: reduce`, transisi transform dan partikel dimatikan. Surat tetap bisa dibuka, lilin tetap bisa ditiup, semua konten tetap ada. Sequence kedatangan, meteor, dan segel juga langsung tampil tanpa transform.
+
+**FR-8 Preview**
+Mode `?preview=1` menampilkan state hari H untuk pengujian dan review pengirim. Di dev server mode ini aktif secara default; `?preview=0` memaksa state waktu asli. Mode ini tidak terlihat di UI, tidak mengubah konten, dan tidak mengubah tanggal rilis.
+
+**FR-9 Arsip**
+Setelah tanggal lewat, halaman tetap bisa dibuka. Tidak ada tautan mati, tidak ada countdown yang membeku di nol tanpa penjelasan.
+
+**FR-10 Kedatangan (Phase 5A, selesai)**
+Saat fase berubah dari `before` ke `today` (live) atau halaman dibuka di hari H (arrival), hero menjalankan sequence sekali: countdown keluar, tanggal turun, satu meteor melintas, titik amber berdenyut, lalu pesan dan tombol "Buka surat" masuk dengan stagger. Saat arsip, semua konten tampil langsung. Sequence tidak menahan scroll, klik, atau fokus. Dengan reduced motion, semua state tampil seketika.
+
+**FR-11 Surat dan transisi antar-scene (Phase 5B dan 5C selesai)**
+Surat dibuka dengan segel `31.12` yang pecah dan kertas yang terangkat. Saat ditutup, kertas terlipat kembali. Transisi gradient menyambung hero, surat, foto, dan lilin tanpa parallax. Semua teks di area transisi tetap lulus kontras.
+
+**FR-12 Autoplay musik (Phase 7 selesai)**
+Jika file musik tersedia, musik mulai otomatis pada **interaksi pengguna pertama** (klik, ketuk, atau tombol keyboard), bukan saat halaman dimuat. Scroll tidak memicu autoplay karena event `scroll`/`wheel` bukan user-activation trigger di browser. Batasan ini mengikuti blokir autoplay audio browser. Berlaku di semua state. Tombol Putar / Jeda tetap bekerja dan bisa menghentikan musik.
+
+**FR-13 Gerak mengikuti beat (Phase 7 selesai)**
+Selama musik berputar, satu aksen ambient (api lilin) berdenyut halus mengikuti energi lagu memakai Web Audio API (`AnalyserNode`) tanpa dependency baru. Loop terbatas: hanya saat musik aktif, berhenti saat jeda, dan dimatikan total saat `prefers-reduced-motion`.
+
+## 10. Non-functional requirements
+
+**Performance**
+
+- LCP adalah teks tanggal, bukan gambar.
+- JS awal dijaga ringan. Target internal: di bawah 150 KB gzip sebelum foto.
+- Font di-host sendiri dan di-subset.
+- Foto dikompres ke WebP atau AVIF, dengan ukuran responsif.
+- Tidak ada request ke pihak ketiga saat halaman dibuka.
+
+**Accessibility**
+
+- Kontras teks minimal 4.5:1, teks besar minimal 3:1.
+- Focus indicator terlihat di semua elemen interaktif.
+- Semua kontrol bisa dijangkau dengan Tab dan diaktifkan dengan Enter atau Space.
+- Countdown tidak diumumkan setiap detik oleh screen reader.
+- `lang="id"` dan alt text yang ditulis pengirim.
+- Tidak ada feedback yang hanya mengandalkan warna.
+
+**Responsive**
+
+- Mobile-first. Satu kolom di ponsel.
+- Tidak ada horizontal overflow di 320px sampai 1440px.
+- Tap target minimal 44 x 44 px.
+- Foto dan teks tidak keluar dari container.
+- Hero memakai `min-height: 100svh`, bukan `100vh`.
+
+**Browser**
+
+- Chrome, Safari, Firefox versi terbaru.
+- iOS Safari dan Chrome Android diuji.
+
+**Privacy**
+
+- `noindex, nofollow`.
+- Tanpa analytics, cookie, atau pelacakan.
+- URL tidak dipublikasikan.
+
+## 11. Acceptance criteria
+
+- AC-1: Di lebar 320px dan 375px, tidak ada horizontal scroll dan tidak ada teks yang keluar container.
+- AC-2: Sebelum 31 Desember 2026 00:00 Asia/Jakarta, countdown tampil dan surat tidak bisa dibuka. Status menjelaskan tanggal buka.
+- AC-3: Pada 31 Desember 2026, surat bisa dibuka dengan klik, Enter, dan Space. Fokus terlihat.
+- AC-4: Setelah 1 Januari 2027 00:00 Asia/Jakarta, surat tetap bisa dibuka dan ada catatan arsip.
+- AC-5: Semua foto punya alt text, caption jika ada, dan tidak ada gambar yang overflow.
+- AC-6: Lilin bisa ditiup dengan mouse, sentuhan, dan keyboard, lalu pesan penutup muncul.
+- AC-7: Dengan reduced motion, tidak ada transform atau partikel, tetapi semua konten tetap lengkap.
+- AC-8: Semua pasangan warna teks lulus WCAG AA. Focus indicator lulus 3:1.
+- AC-9: Build berhasil, tidak ada error di console, dan semua kontrol melakukan sesuatu.
+- AC-10: Tidak ada request eksternal selain aset yang di-host sendiri.
+- AC-11: Tidak ada konten personal yang dikarang. Placeholder sudah diganti konten asli sebelum rilis.
+- AC-12: Halaman bisa dibuka ulang setelah tanggal lewat tanpa state yang rusak.
+
+## 12. Risiko dan pertanyaan terbuka
+
+| Risiko / pertanyaan | Dampak | Rencana |
+|---|---|---|
+| Foto belum tersedia | Tidak ada, 5 foto sudah dipakai | Versi WebP total 139 KB |
+| Pesan belum tersedia | Tidak ada, surat sudah terisi | Pengirim review nada dan detail |
+| Nama pengirim belum ada | Tidak ada, sudah Dodi Rusmana | Tidak ada |
+| Musik belum dipilih | Tidak ada, musik sudah terpasang | Jamrud, 128 kbps, tanpa autoplay |
+| Zona waktu penerima berbeda | Tanggal bisa terasa maju atau mundur | Kunci Asia/Jakarta dan tampilkan tanggalnya |
+| Foto berukuran besar | Tidak ada, WebP total 139 KB | File terbesar 68 KB |
+| Tautan tersebar | Privasi | noindex dan URL tidak dipublikasikan |
+
+## 13. Di luar scope
+
+Buku tamu, backend, unggah foto oleh pengunjung, video, 3D, pembayaran, analytics, dan halaman publik tambahan.
