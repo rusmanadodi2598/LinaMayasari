@@ -1,0 +1,53 @@
+# @file      deployment/docker/docker-compose.yml
+# @for       Menjalankan container kartu statis di network bersama.
+# @uses      Dockerfile, deployment/nginx/*.conf
+# @reason    Satu service kecil (256 MB, 0.3 vCPU) yang dilayani nginx publik.
+# @author    Dodi Rusmana <rusmanadodi@kentangtech.com>
+# @layer     config
+# @stability experimental
+# @since     2026-12-08
+
+name: linamayasari
+
+# Spec runtime: 0.3 vCPU / 256 MB. Batas ini berlaku untuk container yang
+# berjalan; tahap `npm run build` memakai resource host, bukan batas ini.
+# Port 8091 hanya di-expose ke network bersama (DNS linamayasari:8091);
+# trafik publik lewat nginx bersama (kentangtech-nginx), tidak publish host.
+# Network default mengikuti pola referensi; override dengan
+# LINAMAYASARI_NETWORK bila nama network di host berbeda.
+
+services:
+  linamayasari:
+    build:
+      context: ../..
+      dockerfile: Dockerfile
+    image: ghcr.io/${GITHUB_REPOSITORY_OWNER:-rusmanadodi2598}/linamayasari:${IMAGE_TAG:-latest}
+    container_name: linamayasari
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped
+    init: true
+    cpus: 0.3
+    mem_limit: 256m
+    mem_reservation: 128m
+    pids_limit: 128
+    expose:
+      - "8091"
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8091/"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    networks:
+      - kentangtech-network
+
+networks:
+  kentangtech-network:
+    external: true
+    name: ${LINAMAYASARI_NETWORK:-kentangtech-stack_kentangtech-network}

@@ -1,0 +1,26 @@
+# @file      .dockerignore
+# @for       Mengecilkan build context agar image hanya membawa yang perlu.
+# @uses      Docker
+# @reason    node_modules, dist, dan berkas lokal tidak boleh masuk build context.
+# @author    Dodi Rusmana <rusmanadodi@kentangtech.com>
+# @layer     config
+# @stability experimental
+# @since     2026-12-08
+
+node_modules
+dist
+.git
+.gitignore
+backup
+
+# Local env / secrets (tidak ada saat ini, dijaga untuk masa depan).
+.env
+.env.*
+*.pem
+*.key
+*.crt
+
+# Editor & OS
+.vscode
+.idea
+.DS_Store
