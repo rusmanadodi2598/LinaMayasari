@@ -1,6 +1,6 @@
 # PRD: Kartu Ulang Tahun 31 Desember 2026
 
-**Status:** Konten inti, musik, dan Phase 5 terisi; menunggu QA dan deploy. Phase 7 (autoplay musik pada gesture pertama + gerak api mengikuti beat) dikerjakan, verifikasi browser pending.
+**Status:** Konten inti, musik, dan Phase 5 terisi; menunggu QA dan deploy. Phase 7 (autoplay musik pada gesture pertama + gerak api mengikuti beat) dikerjakan, verifikasi browser pending. Draft Phase 8 (Kabar + Balan WA) dikerjakan, verifikasi browser pending.
 **Tanggal PRD:** 6 Desember 2026
 **Penerima:** Lina Mayasari
 **Pengirim:** Dodi Rusmana
@@ -129,6 +129,12 @@ Jika file musik tersedia, musik mulai otomatis pada **interaksi pengguna pertama
 
 **FR-13 Gerak mengikuti beat (Phase 7 selesai)**
 Selama musik berputar, satu aksen ambient (api lilin) berdenyut halus mengikuti energi lagu memakai Web Audio API (`AnalyserNode`) tanpa dependency baru. Loop terbatas: hanya saat musik aktif, berhenti saat jeda, dan dimatikan total saat `prefers-reduced-motion`.
+
+**FR-14 Kabar (Phase 8 selesai)**
+Di antara scene foto dan lilin, satu pertanyaan singkat dengan tiga pilihan (Ketenangan, Keberanian, Keberuntungan). Memilih satu menampakkan satu pesan dari pengirim. Semua teks berasal dari pengirim, bukan karangan.
+
+**FR-15 Balan via WhatsApp (Phase 8 selesai)**
+Di paling bawah setelah lilin, satu tombol yang membuka percakapan WhatsApp dengan pengirim (`wa.me/6287792290998`) dengan pesan pre-fill dari pengirim. Terbuka hanya saat diklik, bukan saat halaman dimuat.
 
 ## 10. Non-functional requirements
 

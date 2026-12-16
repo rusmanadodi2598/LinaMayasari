@@ -75,6 +75,37 @@ export const card = {
   ],
   closing:
     'Lilinnya sudah padam, tapi tahunnya baru saja menyala. Semoga tahun ke-27 ini baik kepadamu, Lina.',
+  kabar: {
+    question: 'Tahun ke-27 ini, yang mana yang paling kamu harapkan?',
+    hint: 'Pilih salah satu. Ada kata untukmu.',
+    choices: [
+      {
+        id: 'ketenangan',
+        label: 'Ketenangan',
+        message:
+          'Semoga tahun ini kamu punya ruang untuk diam dan menarik napas. Tidak harus selalu kuat; pelan-pelan pun tetap perjalanan.',
+      },
+      {
+        id: 'keberanian',
+        label: 'Keberanian',
+        message:
+          'Semoga langkah kecil pun terasa berani. Kamu sudah melewati begitu banyak hal, jadi yang satu ini pun pasti bisa.',
+      },
+      {
+        id: 'keberuntungan',
+        label: 'Keberuntungan',
+        message:
+          'Semoga hal baik datang tanpa kamu harus terus mencari. Kadang cukup menunggu, sambil tetap berharap.',
+      },
+    ],
+  },
+  reply: {
+    label: 'Kirim pesan balik ke Dodi',
+    note: 'Membuka percakapan WhatsApp dengan Dodi.',
+    whatsappNumber: '6287792290998',
+    prefilledText:
+      'Hai Dodi, terima kasih untuk kartu ini. Detail-detailnya benar-benar membuatku merasa dipikirkan.',
+  },
   music: {
     src: '/music/selamat-ulang-tahun.mp3',
     title: 'Selamat Ulang Tahun',

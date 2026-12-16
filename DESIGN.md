@@ -75,6 +75,13 @@ Musik mulai otomatis pada interaksi pengguna pertama (tap, scroll, atau tekan), 
 
 Pengecualian "loop terbatas": denyut hanya berjalan saat musik aktif, berhenti saat jeda, dan dimatikan total saat `prefers-reduced-motion` (transform hanya di media `no-preference`). Ini melonggarkan aturan "tidak ada loop tanpa henti" untuk satu aksen ambient, bukan untuk seluruh halaman.
 
+## Fase 8: Kabar dan Balan WhatsApp
+
+Dua scene baru: **Kabar** di antara foto dan lilin, dan **Balan** di paling bawah.
+
+- Kabar: satu pertanyaan dengan tiga pilihan (Ketenangan, Keberanian, Keberuntungan); memilih satu menampakkan satu pesan dari pengirim. Reveal pesan sekali dengan transisi singkat, dan di `prefers-reduced-motion` langsung tampil tanpa transform.
+- Balan: satu tombol membuka percakapan WhatsApp dengan pengirim (terbuka saat diklik, bukan saat halaman dimuat). Menutup kartu sebagai komunikasi dua arah.
+
 ## Copy voice
 
 - Bahasa Indonesia, akrab, langsung.

@@ -108,6 +108,23 @@
   }
 }
 
+@keyframes kabar-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .kabar-reveal {
+    animation: kabar-reveal 0.35s ease-out;
+  }
+}
+
 @keyframes glow-breathe {
   0%,
   100% {

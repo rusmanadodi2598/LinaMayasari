@@ -1,7 +1,7 @@
 /**
  * @file      src/App.tsx
- * @for       Menyusun hero, state waktu, dan surat.
- * @uses      React, src/sections/Hero.tsx, src/sections/Letter.tsx, src/sections/Photos.tsx, src/sections/Candle.tsx, src/hooks/useBirthdayClock.ts
+ * @for       Menyusun seluruh scene kartu dan state waktunya.
+ * @uses      React, src/sections/Hero.tsx, src/sections/Letter.tsx, src/sections/Photos.tsx, src/sections/Kabar.tsx, src/sections/Candle.tsx, src/sections/WaReply.tsx, src/hooks/AudioProvider.tsx, src/hooks/useBirthdayClock.ts
  * @reason    Menjadi composition root untuk pengalaman kartu.
  * @author    Dodi Rusmana <rusmanadodi@kentangtech.com>
  * @layer     app
@@ -16,8 +16,10 @@ import type { Countdown } from './lib/date'
 import { isUnlockPreview } from './lib/preview'
 import { Candle } from './sections/Candle'
 import { Hero } from './sections/Hero'
+import { Kabar } from './sections/Kabar'
 import { Letter } from './sections/Letter'
 import { Photos } from './sections/Photos'
+import { WaReply } from './sections/WaReply'
 
 const EMPTY_COUNTDOWN: Countdown = { days: 0, hours: 0, minutes: 0, seconds: 0, totalMs: 0 }
 
@@ -61,7 +63,9 @@ function Card() {
       />
       <Letter isOpen={isLetterOpen} sectionRef={letterRef} />
       <Photos isOpen={isLetterOpen} />
+      <Kabar isOpen={isLetterOpen} />
       <Candle isOpen={isLetterOpen} />
+      <WaReply isOpen={isLetterOpen} />
     </main>
   )
 }

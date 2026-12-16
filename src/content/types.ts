@@ -33,6 +33,25 @@ export type MusicTrack = {
   artist: string | null
 }
 
+export type KabarChoice = {
+  id: string
+  label: string
+  message: string
+}
+
+export type Kabar = {
+  question: string
+  hint: string
+  choices: KabarChoice[]
+}
+
+export type WaReply = {
+  label: string
+  note: string
+  whatsappNumber: string
+  prefilledText: string
+}
+
 export type CardContent = {
   recipient: string
   greeting: string
@@ -40,5 +59,7 @@ export type CardContent = {
   paragraphs: string[]
   photos: Photo[]
   closing: string
+  kabar: Kabar
+  reply: WaReply
   music: MusicTrack | null
 }

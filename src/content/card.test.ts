@@ -37,3 +37,40 @@ describe('card content', () => {
     }
   })
 })
+
+describe('kabar content', () => {
+  it('has a question and a hint', () => {
+    expect(card.kabar.question.trim()).not.toBe('')
+    expect(card.kabar.hint.trim()).not.toBe('')
+  })
+
+  it('has exactly three choices with unique ids and non-empty text', () => {
+    expect(card.kabar.choices).toHaveLength(3)
+    const ids = card.kabar.choices.map((choice) => choice.id)
+    expect(new Set(ids).size).toBe(3)
+    for (const choice of card.kabar.choices) {
+      expect(choice.label.trim()).not.toBe('')
+      expect(choice.message.trim()).not.toBe('')
+    }
+  })
+
+  it('labels the choices in the approved order', () => {
+    expect(card.kabar.choices.map((choice) => choice.label)).toEqual([
+      'Ketenangan',
+      'Keberanian',
+      'Keberuntungan',
+    ])
+  })
+})
+
+describe('whatsapp reply content', () => {
+  it('uses a wa.me number without a leading zero', () => {
+    expect(card.reply.whatsappNumber).toMatch(/^62\d{7,14}$/)
+  })
+
+  it('has a label, a note, and prefilled text', () => {
+    expect(card.reply.label.trim()).not.toBe('')
+    expect(card.reply.note.trim()).not.toBe('')
+    expect(card.reply.prefilledText.trim()).not.toBe('')
+  })
+})

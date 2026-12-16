@@ -419,3 +419,121 @@ Di luar lingkup: lightbox foto, tiup dengan mikrofon, dan fitur baru lain di lua
 - StrictMode double-mount hook → listener gesture tidak dobel, rAF tidak dobel.
 
 **Dependensi:** Phase 6 (build produksi) dan audio file yang sudah ada di `public/music`.
+
+## Phase 8: Kabar dan Balan WhatsApp
+
+**Status 2026-12-08:** kode selesai, verifikasi browser pending. Konten `kabar` dan `reply` terisi di `card.ts` (uji 8 kasus), `toWhatsAppUrl` diuji (5 kasus), section `Kabar.tsx` dan `WaReply.tsx` terpasang di `App.tsx` di antara foto dan lilin / paling bawah. Lint, typecheck, test (76), dan build lulus (JS 116.78 KB gzip); kontras tombol dan teks lulus AA.
+
+### Ruang lingkup
+
+- **8A Kabar.** Di antara scene foto dan lilin, satu pertanyaan singkat dengan **tiga pilihan** (Ketenangan, Keberanian, Keberuntungan). Memilih satu menampakkan satu pesan dari pengirim. Semua teks berasal dari pengirim, bukan karangan.
+- **8D Balan WhatsApp.** Di paling bawah setelah lilin, satu tombol yang membuka percakapan WhatsApp dengan pengirim (`wa.me/6287792290998`) dengan pesan pre-fill. Terbuka hanya saat diklik.
+
+Di luar lingkup: opsi B (kartu keberuntungan) dan C (bintang kenangan), backend, email, dan animasi dekoratif baru selain reveal pesan.
+
+### Keputusan yang disetujui
+
+- Tiga pilihan: Ketenangan, Keberanian, Keberuntungan; tiap pilihan punya satu pesan.
+- Penempatan: Kabar antara foto dan lilin; Balan WA paling bawah.
+- Nomor WA: `6287792290998` (dari `087792290998`).
+- Teks pilihan dan pesan pre-fill sudah disetujui pengirim.
+- Tanpa dependency baru; hormati `prefers-reduced-motion`; satu kolom di 320px; tanpa request pihak ketiga saat halaman dibuka (link WA hanya saat klik).
+
+### Global Constraints (berlaku di semua task)
+
+- Vite 8 / React 19 / TS strict; dilarang `any` dan `@ts-ignore`.
+- Tidak menambah dependency npm. JS awal tetap < 150 KB gzip.
+- File source < 250 baris, header wajib di tiap file.
+- Layer satu arah: `app -> section -> component -> hook/lib`; konten di `src/content`.
+- `prefers-reduced-motion` dihormati; keyboard + `aria`; tap target >= 44px; kontras AA.
+- Teks penerima Bahasa Indonesia; tanpa em dash; tanpa emoji dekoratif.
+- Teks konten dari pengirim; jangan dikarang.
+
+### Interface (kontrak antar-task)
+
+- `src/content/types.ts` tambah:
+  - `export type KabarChoice = { id: string; label: string; message: string }`
+  - `export type Kabar = { question: string; hint: string; choices: KabarChoice[] }`
+  - `export type WaReply = { label: string; note: string; whatsappNumber: string; prefilledText: string }`
+  - `CardContent` tambah `kabar: Kabar` dan `reply: WaReply`.
+- `src/sections/Kabar.tsx`: section, prop `isOpen: boolean`; render pertanyaan, 3 tombol pilihan, panel pesan.
+- `src/sections/WaReply.tsx`: section, prop `isOpen: boolean`; tombol link `wa.me`.
+
+Nilai konten:
+- `kabar.question`: "Tahun ke-27 ini, yang mana yang paling kamu harapkan?"
+- `kabar.hint`: "Pilih salah satu. Ada kata untukmu."
+- Pilihan:
+  - Ketenangan -> "Semoga tahun ini kamu punya ruang untuk diam dan menarik napas. Tidak harus selalu kuat; pelan-pelan pun tetap perjalanan."
+  - Keberanian -> "Semoga langkah kecil pun terasa berani. Kamu sudah melewati begitu banyak hal, jadi yang satu ini pun pasti bisa."
+  - Keberuntungan -> "Semoga hal baik datang tanpa kamu harus terus mencari. Kadang cukup menunggu, sambil tetap berharap."
+- `reply.label`: "Kirim pesan balik ke Dodi"
+- `reply.note`: "Membuka percakapan WhatsApp dengan Dodi."
+- `reply.whatsappNumber`: "6287792290998"
+- `reply.prefilledText`: "Hai Dodi, terima kasih untuk kartu ini. Detail-detailnya benar-benar membuatku merasa dipikirkan."
+
+### Task 8.1: Skema konten + test
+
+**Files:** Modify `src/content/types.ts`, `src/content/card.ts`, `src/content/card.test.ts`.
+
+- [ ] Tambah `Kabar`, `KabarChoice`, `WaReply` di `types.ts`; tambahkan `kabar` dan `reply` ke `CardContent`.
+- [ ] Isi `kabar` dan `reply` di `card.ts` dengan nilai di atas.
+- [ ] Tambah test di `card.test.ts`: `kabar.question`/`hint` tidak kosong; tepat 3 pilihan; tiap `label`+`message` tidak kosong dan `id` unik; `reply.whatsappNumber` hanya angka (`^62\d{7,14}$`); `reply.prefilledText` tidak kosong.
+- [ ] `npm run test` lulus.
+
+### Task 8.2: Section Kabar
+
+**Files:** Create `src/sections/Kabar.tsx`, modify `src/index.css` bila perlu.
+
+- [ ] Render heading + `kabar.question`; hint `kabar.hint` tampil saat belum ada pilihan.
+- [ ] Tiga tombol dari `kabar.choices` (44px, `aria-pressed`, bisa Tab/Enter/Space). Pilih satu menampakkan `message`-nya di panel.
+- [ ] Panel pesan `aria-live="polite"`; transisi fade singkat; di `prefers-reduced-motion` pesan tampil langsung.
+- [ ] `hidden={!isOpen}` seperti Candle; satu kolom di 320px tanpa overflow.
+- [ ] Header file; < 250 baris.
+- [ ] `npm run build` lulus.
+
+### Task 8.3: Section Balan WA
+
+**Files:** Create `src/sections/WaReply.tsx`.
+
+- [ ] Satu tombol `<a>` ke `https://wa.me/${reply.whatsappNumber}?text=${encodeURIComponent(reply.prefilledText)}` dengan `target="_blank"` dan `rel="noopener noreferrer"`.
+- [ ] Label `reply.label` + catatan `reply.note` di bawah (teks nyata, bukan dekoratif).
+- [ ] Tap target 44px, focus ring amber, kontras AA; `hidden={!isOpen}`.
+- [ ] Header file; < 250 baris.
+- [ ] `npm run build` lulus.
+
+### Task 8.4: Wiring + transisi
+
+**Files:** Modify `src/App.tsx` (dan `src/components/SceneSeam.tsx` bila perlu).
+
+- [ ] Pasang `<Kabar isOpen={isLetterOpen} />` di antara `Photos` dan `Candle`; `<WaReply isOpen={isLetterOpen} />` setelah `Candle`.
+- [ ] Jika batas scene terasa kaku, tambah `SceneSeam` tipis agar menyambung (sesuai Phase 5C), tanpa parallax/loop.
+- [ ] `npm run build` lulus.
+
+### Task 8.5: Dokumen + reduced-motion + gate
+
+**Files:** Modify `DESIGN.md`, `PRD.md`, `README.md`, `PHASES.md`.
+
+- [ ] Pastikan reduced-motion: reveal pesan langsung, tanpa transform.
+- [ ] `DESIGN.md`: catat scene Kabar dan Balan WA + aturan motion terbatasnya.
+- [ ] `PRD.md`: tandai FR-14 dan FR-15 terisi.
+- [ ] `README.md`: sebutkan Kabar dan Balan WA.
+- [ ] Delivery Gate: `npm run lint`, `typecheck`, `test`, `build` lulus; cek 320 sampai 1440 tanpa overflow; tanpa error console; tanpa request pihak ketiga saat load.
+
+### Acceptance (Phase 8)
+
+- [ ] Kabar menampilkan 3 pilihan; memilih satu menampakkan pesan pengirim yang tepat.
+- [ ] Balan WA membuka `wa.me/6287792290998?text=...` saat diklik.
+- [ ] Keyboard (Tab/Enter/Space), focus ring, `aria-live`, dan reduced-motion benar.
+- [ ] Tidak ada overflow di 320px; tidak ada request pihak ketiga saat halaman dibuka.
+- [ ] Tidak ada konten personal yang dikarang (semua teks dari pengirim).
+- [ ] Tidak ada dependency baru; JS tetap < 150 KB gzip; Delivery Gate antislop PASS.
+
+### Review Fokus (hal yang belum dicover test, paling mungkin bikin masalah)
+
+- Pesan yang muncul harus cocok dengan pilihan yang diklik (jangan terbalik/bergeser).
+- `encodeURIComponent` pada pre-fill WA (spasi dan tanda baca tidak merusak URL).
+- Nomor WA dalam format `wa.me` (tanpa `0`, dengan kode negara `62`).
+- `hidden`/`isOpen` konsisten: scene tidak muncul dan tidak tersembunyi setengah.
+- Reduced motion: reveal tanpa transform, semua tetap lengkap.
+
+**Dependensi:** Phase 7 (pola section + konten) dan teks dari pengirim.
