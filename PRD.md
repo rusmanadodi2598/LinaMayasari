@@ -1,6 +1,6 @@
 # PRD: Kartu Ulang Tahun 31 Desember 2026
 
-**Status:** Konten inti, musik, dan Phase 5 terisi; menunggu QA dan deploy. Phase 7 (autoplay musik pada gesture pertama + gerak api mengikuti beat) dikerjakan, verifikasi browser pending. Draft Phase 8 (Kabar + Balan WA) dikerjakan, verifikasi browser pending.
+**Status:** Konten inti, musik, dan Phase 5 terisi; menunggu QA dan deploy. Phase 7 (autoplay + api mengikuti beat) dan Phase 8 (Kabar + Balan WA) dikerjakan, verifikasi browser pending. Phase 9 (tekstur kertas + cahaya lilin + ingat pilihan) dikerjakan, verifikasi browser pending.
 **Tanggal PRD:** 6 Desember 2026
 **Penerima:** Lina Mayasari
 **Pengirim:** Dodi Rusmana
@@ -135,6 +135,15 @@ Di antara scene foto dan lilin, satu pertanyaan singkat dengan tiga pilihan (Ket
 
 **FR-15 Balan via WhatsApp (Phase 8 selesai)**
 Di paling bawah setelah lilin, satu tombol yang membuka percakapan WhatsApp dengan pengirim (`wa.me/6287792290998`) dengan pesan pre-fill dari pengirim. Terbuka hanya saat diklik, bukan saat halaman dimuat.
+
+**FR-16 Tekstur kertas (Phase 9 selesai)**
+Panel surat memakai grain halus (CSS/SVG, tanpa gambar) agar terasa seperti kertas. Statis, tidak mengganggu kontras atau reduced-motion.
+
+**FR-17 Cahaya lilin (Phase 9 selesai)**
+Selama lilin menyala, layar sedikit menghangat (vignette amber transparan). Saat lilin ditiup, cahaya memudar. Dengan reduced-motion, perubahan langsung tanpa transisi.
+
+**FR-18 Ingat pilihan Kabar (Phase 9 selesai)**
+Pilihan Kabar disimpan di `localStorage` dan ditampilkan lagi saat halaman dibuka ulang. Nilai divalidasi terhadap pilihan yang dikenal; tidak ada pelacakan atau request jaringan.
 
 ## 10. Non-functional requirements
 

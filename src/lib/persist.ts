@@ -1,0 +1,53 @@
+/**
+ * @file      src/lib/persist.ts
+ * @for       Menyimpan dan membaca pilihan Kabar secara lokal.
+ * @uses      TypeScript, localStorage
+ * @reason    Agar kartu mengingat pilihan penerima tanpa jaringan.
+ * @author    Dodi Rusmana <rusmanadodi@kentangtech.com>
+ * @layer     lib
+ * @stability experimental
+ * @since     2026-12-08
+ */
+
+type StorageLike = Pick<Storage, 'getItem' | 'setItem'>
+
+export const KABAR_STORAGE_KEY = 'kabar-choice'
+
+function defaultStorage(): StorageLike | null {
+  try {
+    if (typeof localStorage === 'undefined') return null
+    return localStorage
+  } catch {
+    return null
+  }
+}
+
+/**
+ * Membaca pilihan Kabar tersimpan; hanya nilai yang ada di `validIds`.
+ * Mengembalikan null bila tidak ada, tidak dikenal, atau storage gagal.
+ */
+export function loadKabarChoice(
+  validIds: readonly string[],
+  storage: StorageLike | null = defaultStorage(),
+): string | null {
+  if (storage === null || validIds.length === 0) return null
+
+  try {
+    const raw = storage.getItem(KABAR_STORAGE_KEY)
+    if (raw === null) return null
+    return validIds.includes(raw) ? raw : null
+  } catch {
+    return null
+  }
+}
+
+/** Menyimpan pilihan Kabar; aman bila storage melempar (mode privat). */
+export function saveKabarChoice(id: string, storage: StorageLike | null = defaultStorage()): void {
+  if (storage === null) return
+
+  try {
+    storage.setItem(KABAR_STORAGE_KEY, id)
+  } catch {
+    // Penyimpanan lokal mungkin tidak tersedia; abaikan dengan aman.
+  }
+}

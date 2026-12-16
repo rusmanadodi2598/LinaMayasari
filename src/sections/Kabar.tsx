@@ -11,14 +11,22 @@
 import { useState } from 'react'
 import { SceneSeam } from '../components/SceneSeam'
 import { card } from '../content/card'
+import { loadKabarChoice, saveKabarChoice } from '../lib/persist'
 
 type Props = {
   isOpen: boolean
 }
 
+const CHOICE_IDS = card.kabar.choices.map((choice) => choice.id)
+
 export function Kabar({ isOpen }: Props) {
-  const [selected, setSelected] = useState<string | null>(null)
+  const [selected, setSelected] = useState<string | null>(() => loadKabarChoice(CHOICE_IDS))
   const active = card.kabar.choices.find((choice) => choice.id === selected) ?? null
+
+  function choose(id: string) {
+    setSelected(id)
+    saveKabarChoice(id)
+  }
 
   return (
     <section
@@ -43,7 +51,7 @@ export function Kabar({ isOpen }: Props) {
               <button
                 key={choice.id}
                 type="button"
-                onClick={() => setSelected(choice.id)}
+                onClick={() => choose(choice.id)}
                 aria-pressed={isActive}
                 className={`min-h-11 cursor-pointer border px-5 py-2 text-sm transition-[color,border-color,background-color] ${
                   isActive

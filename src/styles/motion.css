@@ -1,0 +1,178 @@
+/*
+ * @file      src/styles/motion.css
+ * @for       Keyframe dan utilitas gerak kartu.
+ * @uses      token warna dan animasi dari src/index.css
+ * @reason    Menjaga index.css di bawah batas baris; gerak terpisah dari token.
+ * @author    Dodi Rusmana <rusmanadodi@kentangtech.com>
+ * @layer     style
+ * @stability experimental
+ * @since     2026-12-08
+ */
+
+@keyframes smoke-rise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0) scale(0.9);
+  }
+  18% {
+    opacity: 0.65;
+  }
+  55% {
+    opacity: 0.3;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(10px, -34px, 0) scale(1.12);
+  }
+}
+
+@keyframes flame-sway {
+  0%,
+  100% {
+    transform: rotate(-3deg) translateX(-0.6px);
+  }
+  30% {
+    transform: rotate(1.2deg) translateX(0.4px);
+  }
+  55% {
+    transform: rotate(3.2deg) translateX(0.8px);
+  }
+  80% {
+    transform: rotate(-0.8deg) translateX(-0.3px);
+  }
+}
+
+@keyframes flame-flicker {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1, 1);
+  }
+  22% {
+    opacity: 0.9;
+    transform: scale(0.97, 1.05);
+  }
+  48% {
+    opacity: 0.96;
+    transform: scale(1.03, 0.96);
+  }
+  72% {
+    opacity: 0.87;
+    transform: scale(0.99, 1.03);
+  }
+}
+
+@keyframes flame-core {
+  0%,
+  100% {
+    opacity: 0.5;
+    transform: translate(0, 0) scale(1);
+  }
+  35% {
+    opacity: 0.68;
+    transform: translate(0.4px, -0.8px) scale(1.05, 0.95);
+  }
+  70% {
+    opacity: 0.58;
+    transform: translate(-0.3px, 0.4px) scale(0.97, 1.04);
+  }
+}
+
+.flame-core {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: flame-core 1.2s ease-in-out infinite;
+}
+
+/* Beat-reactive flame pulse, active only when motion is allowed. */
+@media (prefers-reduced-motion: no-preference) {
+  .beat-scale {
+    transform: scale(calc(1 + var(--beat, 0) * 0.16));
+    transform-origin: center bottom;
+  }
+}
+
+@keyframes kabar-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .kabar-reveal {
+    animation: kabar-reveal 0.35s ease-out;
+  }
+}
+
+.paper-grain {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 140px 140px;
+  opacity: 0.35;
+  mix-blend-mode: multiply;
+}
+
+.candle-warmth {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 80% 62% at 50% 72%,
+    rgba(231, 180, 92, 0.12),
+    transparent 70%
+  );
+  opacity: 1;
+}
+
+.candle-warmth--off {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .candle-warmth {
+    transition: opacity 0.7s ease-out;
+  }
+}
+
+@keyframes glow-breathe {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(0.94);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes unlock-meteor {
+  0% {
+    opacity: 0;
+    transform: translate3d(-14vw, -8vh, 0) rotate(-18deg) scaleX(0.7);
+  }
+  12% {
+    opacity: 0.9;
+  }
+  70% {
+    opacity: 0.55;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(112vw, 24vh, 0) rotate(-18deg) scaleX(1);
+  }
+}
+
+.unlock-meteor {
+  animation: unlock-meteor 1.4s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+  transform-origin: right center;
+}

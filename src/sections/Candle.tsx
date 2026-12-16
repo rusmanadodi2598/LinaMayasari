@@ -63,6 +63,7 @@ export function Candle({ isOpen }: Props) {
         className="pointer-events-none absolute inset-x-0 top-1/2 mx-auto h-64 w-64 -translate-y-1/2 rounded-full bg-amber/5 blur-3xl"
         aria-hidden="true"
       />
+      <div aria-hidden="true" className={`candle-warmth ${isBlown ? 'candle-warmth--off' : ''}`} />
       <div className="relative mx-auto flex max-w-xl flex-col items-center border-t border-ivory/10 pt-16 text-center sm:pt-24">
         <h2 id="candle-title" className="font-display text-3xl text-ivory sm:text-4xl">
           Satu cahaya terakhir

@@ -95,38 +95,44 @@ export function Letter({ isOpen, sectionRef }: Props) {
           initial={false}
           animate={open}
           variants={paper}
-          className="origin-top px-6 py-16 sm:px-10 sm:py-24"
+          className="relative origin-top px-6 py-16 sm:px-10 sm:py-24"
         >
-          <div className="relative h-12 w-12" aria-hidden="true">
-            <m.span
-              variants={sealTop}
-              className="absolute inset-0 rounded-full bg-amber"
-              style={{ clipPath: 'inset(0% 0% 50% 0%)' }}
-            />
-            <m.span
-              variants={sealBottom}
-              className="absolute inset-0 rounded-full bg-amber"
-              style={{ clipPath: 'inset(50% 0% 0% 0%)' }}
-            />
-            <m.span
-              variants={sealLabel}
-              className="absolute inset-0 flex items-center justify-center font-display text-xs text-ink"
-            >
-              31.12
-            </m.span>
-          </div>
-
-          <m.div initial={false} animate={open} variants={body}>
-            <h2 id="letter-title" className="mt-8 font-display text-4xl leading-tight sm:text-5xl">
-              {card.greeting}
-            </h2>
-            <div className="mt-8 space-y-5 text-base leading-relaxed text-ink/80">
-              {card.paragraphs.map((paragraph) => (
-                <p key={paragraph}>{paragraph}</p>
-              ))}
+          <div className="paper-grain" aria-hidden="true" />
+          <div className="relative z-10">
+            <div className="relative h-12 w-12" aria-hidden="true">
+              <m.span
+                variants={sealTop}
+                className="absolute inset-0 rounded-full bg-amber"
+                style={{ clipPath: 'inset(0% 0% 50% 0%)' }}
+              />
+              <m.span
+                variants={sealBottom}
+                className="absolute inset-0 rounded-full bg-amber"
+                style={{ clipPath: 'inset(50% 0% 0% 0%)' }}
+              />
+              <m.span
+                variants={sealLabel}
+                className="absolute inset-0 flex items-center justify-center font-display text-xs text-ink"
+              >
+                31.12
+              </m.span>
             </div>
-            <p className="mt-12 font-display text-xl">{card.sender}</p>
-          </m.div>
+
+            <m.div initial={false} animate={open} variants={body}>
+              <h2
+                id="letter-title"
+                className="mt-8 font-display text-4xl leading-tight sm:text-5xl"
+              >
+                {card.greeting}
+              </h2>
+              <div className="mt-8 space-y-5 text-base leading-relaxed text-ink/80">
+                {card.paragraphs.map((paragraph) => (
+                  <p key={paragraph}>{paragraph}</p>
+                ))}
+              </div>
+              <p className="mt-12 font-display text-xl">{card.sender}</p>
+            </m.div>
+          </div>
         </m.div>
       </m.div>
     </section>

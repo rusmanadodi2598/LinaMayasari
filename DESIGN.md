@@ -82,6 +82,14 @@ Dua scene baru: **Kabar** di antara foto dan lilin, dan **Balan** di paling bawa
 - Kabar: satu pertanyaan dengan tiga pilihan (Ketenangan, Keberanian, Keberuntungan); memilih satu menampakkan satu pesan dari pengirim. Reveal pesan sekali dengan transisi singkat, dan di `prefers-reduced-motion` langsung tampil tanpa transform.
 - Balan: satu tombol membuka percakapan WhatsApp dengan pengirim (terbuka saat diklik, bukan saat halaman dimuat). Menutup kartu sebagai komunikasi dua arah.
 
+## Fase 9: Tekstur kertas, cahaya lilin, dan pilihan yang diingat
+
+Tiga sentuhan halus yang menambah kehidupan tanpa menambah loop dekoratif.
+
+- **Tekstur kertas:** panel surat memakai grain halus (SVG inline, blend multiply) agar terasa seperti kertas. Statis, di bawah teks, tanpa mengubah kontras.
+- **Cahaya lilin:** saat lilin menyala, area lilin sedikit hangat; saat ditiup memudar. Di `prefers-reduced-motion` perubahannya langsung.
+- **Pilihan diingat:** pilihan Kabar disimpan lokal dan tampil lagi saat dibuka ulang, tanpa jaringan.
+
 ## Copy voice
 
 - Bahasa Indonesia, akrab, langsung.

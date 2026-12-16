@@ -537,3 +537,104 @@ Nilai konten:
 - Reduced motion: reveal tanpa transform, semua tetap lengkap.
 
 **Dependensi:** Phase 7 (pola section + konten) dan teks dari pengirim.
+
+## Phase 9: Tekstur kertas, cahaya lilin, dan pilihan yang diingat
+
+**Status 2026-12-08:** kode selesai, verifikasi browser pending. Tekstur kertas (`.paper-grain` di `Letter.tsx`), cahaya lilin (`.candle-warmth` di `Candle.tsx`), dan `persist.ts` (`loadKabarChoice`/`saveKabarChoice`, diuji 9 kasus, dipakai `Kabar.tsx`) terpasang. Lint, typecheck, test (85), dan build lulus (JS 116.94 KB gzip); grain diposisikan di bawah teks dengan opacity 0.35 sehingga kontras tetap lulus AA.
+
+### Ruang lingkup
+
+- **9B Tekstur kertas** pada panel surat (CSS/SVG, tanpa gambar).
+- **9C Cahaya lilin** menghangatkan layar selama lilin menyala, memudar saat ditiup.
+- **9D Pilihan Kabar diingat** secara lokal (localStorage, divalidasi).
+
+Di luar lingkup: A (navigasi scene), E (satu bintang di akhir, butuh teks), F (konstelasi), mikrofon, lightbox, dan loop dekoratif.
+
+### Keputusan yang disetujui
+
+- Paket B+C+D; A/E/F ditunda.
+- Kertas: overlay grain lewat SVG feTurbulence inline (data URI), opacity rendah, `pointer-events:none`, statis (bukan animasi) sehingga aman untuk reduced-motion.
+- Cahaya: overlay radial amber di area section lilin (absolute), opacity rendah, hanya saat `isOpen && !isBlown`; transisi singkat, dan di reduced-motion langsung.
+- Ingat pilihan: `localStorage` key `kabar-choice`, divalidasi terhadap id yang dikenal; tanpa network/tracking.
+- Tanpa dependency baru.
+
+### Global Constraints (berlaku di semua task)
+
+- Vite 8 / React 19 / TS strict; dilarang `any` dan `@ts-ignore`.
+- Tidak menambah dependency npm. JS awal tetap < 150 KB gzip.
+- File source < 250 baris, header wajib.
+- Layer satu arah: `app -> section -> component -> hook/lib`; konten di `src/content`.
+- `prefers-reduced-motion` dihormati; keyboard + `aria`; tap target >= 44px; kontras AA.
+- Copy Bahasa Indonesia; tanpa em dash; tanpa emoji dekoratif.
+- Konten personal dari pengirim, jangan dikarang.
+
+### Interface (kontrak antar-task)
+
+- `src/lib/persist.ts`:
+  - `export const KABAR_STORAGE_KEY = 'kabar-choice'`
+  - `export function loadKabarChoice(validIds: readonly string[]): string | null`
+  - `export function saveKabarChoice(id: string): void`
+- `src/index.css`: `.paper-grain` (overlay grain), `.candle-warmth` (overlay warmth).
+- `src/sections/Letter.tsx`: tambah overlay `.paper-grain` pada panel surat.
+- `src/sections/Candle.tsx`: tambah overlay `.candle-warmth` yang mengikuti `isBlown`.
+- `src/sections/Kabar.tsx`: `selected` diinisialisasi dari `loadKabarChoice(...)`; `saveKabarChoice(id)` saat memilih.
+
+### Task 9.1: Persistensi pilihan Kabar (test-first)
+
+**Files:** Create `src/lib/persist.ts`, `src/lib/persist.test.ts`.
+
+- [ ] Tulis test tabel dulu: id valid -> dikembalikan; id tidak dikenal -> null; key kosong -> null; nilai rusak -> null; `validIds` kosong -> null; `localStorage` melempar -> null (dibungkus try/catch).
+- [ ] Implementasi `loadKabarChoice`/`saveKabarChoice` dengan guard `typeof localStorage` dan try/catch.
+- [ ] `npm run test` lulus; file < 250 baris.
+
+### Task 9.2: Tekstur kertas pada surat
+
+**Files:** Modify `src/sections/Letter.tsx`, `src/index.css`.
+
+- [ ] Tambah overlay `.paper-grain` (SVG feTurbulence data URI, opacity rendah, `pointer-events:none`, `z-index` di bawah teks).
+- [ ] Pastikan teks tetap di atas grain dan kontras AA tidak turun di bawah ambang.
+- [ ] `npm run build` lulus.
+
+### Task 9.3: Cahaya lilin menghangatkan layar
+
+**Files:** Modify `src/sections/Candle.tsx`, `src/index.css`.
+
+- [ ] Tambah overlay `.candle-warmth` (fixed, radial amber, opacity rendah, `pointer-events:none`), tampil saat lilin menyala dan memudar saat `isBlown`.
+- [ ] Transisi singkat; di `prefers-reduced-motion` tanpa transisi (langsung).
+- [ ] Tidak menutupi kontrol (pointer-events none) dan tidak menggeser layout.
+- [ ] `npm run build` lulus.
+
+### Task 9.4: Sambungkan persistensi ke Kabar
+
+**Files:** Modify `src/sections/Kabar.tsx`.
+
+- [ ] Inisialisasi `selected` lewat `loadKabarChoice(card.kabar.choices.map(c => c.id))`.
+- [ ] Simpan `saveKabarChoice(id)` saat tombol dipilih.
+- [ ] Pilihan tersimpan tampil saat halaman dibuka ulang; nilai invalid diabaikan.
+- [ ] `npm run build` lulus.
+
+### Task 9.5: Dokumen + reduced-motion + gate
+
+**Files:** Modify `DESIGN.md`, `PRD.md`, `README.md` bila perlu.
+
+- [ ] `DESIGN.md`: catat tekstur kertas, cahaya lilin, dan pilihan yang diingat.
+- [ ] `PRD.md`: tandai FR-16, FR-17, FR-18 terisi.
+- [ ] Delivery Gate: `lint`, `typecheck`, `test`, `build` lulus; cek 320 sampai 1440 tanpa overflow; reduced-motion diverifikasi; tanpa request eksternal.
+
+### Acceptance (Phase 9)
+
+- [ ] Surat punya grain halus dan teks tetap lulus AA.
+- [ ] Saat lilin menyala layar sedikit hangat; saat ditiup memudar; reduced-motion tanpa transisi.
+- [ ] Pilihan Kabar tersimpan dan tampil lagi saat dibuka ulang; nilai invalid diabaikan tanpa crash.
+- [ ] Tanpa dependency baru; JS < 150 KB gzip; tanpa request eksternal.
+- [ ] Keyboard, focus, dan reduced-motion tetap benar; Delivery Gate antislop PASS.
+
+### Review Fokus (paling mungkin bikin masalah)
+
+- `localStorage` melempar (mode privat) -> try/catch, UI tetap jalan.
+- Nilai lama/invalid -> tidak crash, fallback ke hint.
+- Grain menutupi teks atau menurunkan kontras -> overlay di bawah teks, kontras dicek.
+- Overlay warmth menutupi kontrol -> `pointer-events:none`.
+- Reduced motion: transisi warmth/grain tidak aneh, konten tetap lengkap.
+
+**Dependensi:** Phase 8 (section Kabar) dan Phase 3 (panel surat).
