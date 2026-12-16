@@ -20,7 +20,3 @@ Kartu ulang tahun personal untuk Lina Mayasari, 31 Desember 2026. Satu halaman s
 - Lilin yang bisa ditiup, dengan satu momen perayaan.
 - Musik yang mulai pada interaksi pertama dan menggerakkan api lilin mengikuti beat.
 - Penutup untuk membalas lewat WhatsApp.
-
-## Deploy
-
-Build statis bisa di-deploy ke Vercel, Netlify, atau GitHub Pages. Kode sumber: `git@github.com:rusmanadodi2598/LinaMayasari.git`.
