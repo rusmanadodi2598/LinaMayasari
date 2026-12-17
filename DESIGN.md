@@ -101,7 +101,7 @@ Tiga hal yang membuat kartu terasa bisa dijawab dan dibagikan, tanpa dependency 
 ## Fase 11: Gestur tiup dan drift foto
 
 - **Gestur tiup:** di scene lilin, geser ke atas di api memadamkan lilin, melengkapi tombol "Tiup lilin" yang tetap menjadi kontrol utama untuk keyboard dan pembaca layar. Area api memakai `touch-action: none` agar swipe tidak menggulir halaman. Tidak menambah loop.
-- **Drift foto:** foto paling depan di korsel ber-drift Ken Burns sangat halus (zoom 1.02 ke 1.05, 12 detik, alternate). Ini **pengecualian ambient** dengan pola sama seperti denyut beat: loop terbatas satu elemen, hanya di `prefers-reduced-motion: no-preference`, dan mati total saat reduced-motion. Melonggarkan aturan "tidak ada loop tanpa henti" untuk satu aksen ambient pada foto aktif saja.
+- **Drift foto:** foto paling depan di korsel ber-drift Ken Burns sangat halus (zoom 1 ke 1.05, 12 detik, alternate). Ini **pengecualian ambient** dengan pola sama seperti denyut beat: loop terbatas satu elemen, hanya di `prefers-reduced-motion: no-preference`, dan mati total saat reduced-motion. Melonggarkan aturan "tidak ada loop tanpa henti" untuk satu aksen ambient pada foto aktif saja.
 
 ## Copy voice
 

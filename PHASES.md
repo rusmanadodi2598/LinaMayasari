@@ -749,7 +749,7 @@ Di luar lingkup: A (navigasi scene), E (satu bintang di akhir, butuh teks), F (k
 ### Ruang lingkup
 
 - **F1 Gestur tiup.** Di scene lilin, geser ke atas di api memadamkan lilin, melengkapi tombol "Tiup lilin" yang tetap menjadi kontrol utama dan aksesibel. Logika murni `src/lib/blow.ts` (diuji TDD, 8 kasus), hook `src/hooks/useBlowGesture.ts`, dan `touch-none` agar swipe tidak menggulir halaman.
-- **F2 Drift foto.** Foto paling depan di korsel ber-drift Ken Burns (zoom 1.02 ke 1.05, 12 detik, alternate). Satu elemen, hanya di `prefers-reduced-motion: no-preference`. Logika indeks `src/lib/active.ts` (diuji TDD, 5 kasus), hook `src/hooks/useActivePhoto.ts`, kelas `photo-card--drift`.
+- **F2 Drift foto.** Foto paling depan di korsel ber-drift Ken Burns (zoom 1 ke 1.05, 12 detik, alternate). Satu elemen, hanya di `prefers-reduced-motion: no-preference`. Logika indeks `src/lib/active.ts` (diuji TDD, 5 kasus), hook `src/hooks/useActivePhoto.ts`, kelas `photo-card--drift`.
 
 ### Keputusan yang disetujui
 

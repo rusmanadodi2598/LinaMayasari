@@ -158,7 +158,7 @@ Saat musik berputar, lima batang kecil mengikuti pita frekuensi lagu di dekat ko
 Di scene lilin, geser ke atas di api memadamkan lilin; tombol "Tiup lilin" tetap kontrol utama dan aksesibel. Swipe memakai ambang perpindahan, kecepatan, dan durasi (diuji TDD, 8 kasus). `touch-action: none` menahan scroll halaman selama swipe. Di `prefers-reduced-motion` gestur tetap bekerja karena meniup adalah perubahan state, bukan motion.
 
 **FR-23 Drift Ken Burns foto aktif (Phase 11 selesai)**
-Foto paling depan di korsel ber-drift Ken Burns halus (zoom 1.02 ke 1.05, 12 detik, alternate), hanya satu elemen, hanya di `prefers-reduced-motion: no-preference`, dan statis saat reduced-motion. Indeks foto aktif ditentukan IntersectionObserver dengan `pickMostVisible` (diuji TDD, 5 kasus).
+Foto paling depan di korsel ber-drift Ken Burns halus (zoom 1 ke 1.05, 12 detik, alternate), hanya satu elemen, hanya di `prefers-reduced-motion: no-preference`, dan statis saat reduced-motion. Indeks foto aktif ditentukan IntersectionObserver dengan `pickMostVisible` (diuji TDD, 5 kasus).
 
 ## 10. Non-functional requirements
 

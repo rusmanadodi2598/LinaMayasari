@@ -187,7 +187,7 @@
 
 @keyframes photo-drift {
   from {
-    transform: scale(1.02);
+    transform: scale(1);
   }
   to {
     transform: scale(1.05);
@@ -195,7 +195,8 @@
 }
 
 /* Loop terbatas satu elemen (pengecualian ambient, pola sama seperti beat):
-   hanya foto aktif, hanya saat motion diizinkan. */
+   hanya foto aktif, hanya saat motion diizinkan. Mulai dari scale(1) supaya
+   tidak ada lompatan saat kartu menjadi aktif. */
 @media (prefers-reduced-motion: no-preference) {
   .photo-card--drift img {
     animation: photo-drift 12s ease-in-out infinite alternate;
