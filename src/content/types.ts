@@ -41,7 +41,6 @@ export type KabarChoice = {
 
 export type Kabar = {
   question: string
-  hint: string
   choices: KabarChoice[]
 }
 

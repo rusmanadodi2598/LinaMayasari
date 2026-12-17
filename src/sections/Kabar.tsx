@@ -65,7 +65,7 @@ export function Kabar({ isOpen }: Props) {
           })}
         </div>
 
-        <div aria-live="polite" className="mt-8 min-h-24">
+        <div aria-live="polite" className="mt-8">
           {active ? (
             <p
               key={active.id}
@@ -73,9 +73,7 @@ export function Kabar({ isOpen }: Props) {
             >
               {active.message}
             </p>
-          ) : (
-            <p className="mx-auto max-w-md text-sm text-muted">{card.kabar.hint}</p>
-          )}
+          ) : null}
         </div>
       </div>
     </section>

@@ -77,7 +77,6 @@ export const card = {
     'Lilinnya sudah padam, tapi tahunnya baru saja menyala. Semoga tahun ke-27 ini baik kepadamu, Lina.',
   kabar: {
     question: 'Tahun ke-27 ini, yang mana yang paling kamu harapkan?',
-    hint: 'Pilih salah satu. Ada kata untukmu.',
     choices: [
       {
         id: 'ketenangan',

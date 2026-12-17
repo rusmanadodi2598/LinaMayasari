@@ -39,9 +39,8 @@ describe('card content', () => {
 })
 
 describe('kabar content', () => {
-  it('has a question and a hint', () => {
+  it('has a question', () => {
     expect(card.kabar.question.trim()).not.toBe('')
-    expect(card.kabar.hint.trim()).not.toBe('')
   })
 
   it('has exactly three choices with unique ids and non-empty text', () => {
