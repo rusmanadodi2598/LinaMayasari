@@ -184,3 +184,21 @@
     transition: height 90ms linear;
   }
 }
+
+@keyframes photo-drift {
+  from {
+    transform: scale(1.02);
+  }
+  to {
+    transform: scale(1.05);
+  }
+}
+
+/* Loop terbatas satu elemen (pengecualian ambient, pola sama seperti beat):
+   hanya foto aktif, hanya saat motion diizinkan. */
+@media (prefers-reduced-motion: no-preference) {
+  .photo-card--drift img {
+    animation: photo-drift 12s ease-in-out infinite alternate;
+    will-change: transform;
+  }
+}
