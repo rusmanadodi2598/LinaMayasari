@@ -8,10 +8,11 @@
  * @stability experimental
  * @since     2026-12-17
  */
-import { useEffect, useRef } from 'react'
+
 import type { RefObject } from 'react'
-import { classifyBlowGesture } from '../lib/blow'
+import { useEffect, useRef } from 'react'
 import type { SwipeSample } from '../lib/blow'
+import { classifyBlowGesture } from '../lib/blow'
 
 export function useBlowGesture(
   ref: RefObject<HTMLElement | null>,

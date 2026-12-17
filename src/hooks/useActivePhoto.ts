@@ -8,8 +8,9 @@
  * @stability experimental
  * @since     2026-12-17
  */
-import { useEffect, useRef, useState } from 'react'
+
 import type { RefObject } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { pickMostVisible } from '../lib/active'
 
 const THRESHOLDS = [0, 0.25, 0.5, 0.75, 1]
