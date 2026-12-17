@@ -30,7 +30,7 @@ cd deployment/docker
 LINAMAYASARI_NETWORK=kentangtech-stack_kentangtech-network docker compose up -d --build
 
 # 2. Pasang vhost publik di nginx bersama, lalu reload
-cp ../nginx/linamayasari.kentangtech.com.conf /home/rusmanadodi/nginx/conf.d/
+cp ../nginx/linamayasari.kentangtech.com.conf /home/rusmanadodi/kentangtech-stack/nginx/conf.d/
 docker exec kentangtech-nginx nginx -t && docker exec kentangtech-nginx nginx -s reload
 
 # 3. Smoke
@@ -45,6 +45,7 @@ curl -sI https://linamayasari.kentangtech.com/ | head -3
   `LINAMAYASARI_NETWORK` ke nama yang benar.
 - **Resource**: batas `0.3 vCPU / 256 MB` berlaku untuk container yang
   berjalan. Tahap `npm run build` memakai resource host (bukan batas ini).
-- **TLS**: sertifikat di-issu via certbot (lihat komentar di vhost conf).
+- **TLS**: memakai shared Cloudflare Origin CA cert (`*.kentangtech.com`) di
+  `/home/rusmanadodi/kentangtech-stack/certs/live/kentangtech.com/`; tidak perlu certbot.
 - **Port 8091** hanya di-network bersama (DNS `linamayasari:8091`), tidak
   di-publish ke host.
