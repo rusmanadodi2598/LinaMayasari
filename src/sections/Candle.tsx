@@ -12,6 +12,7 @@ import confetti from 'canvas-confetti'
 import { useRef, useState } from 'react'
 import { SceneSeam } from '../components/SceneSeam'
 import { card } from '../content/card'
+import { useBlowGesture } from '../hooks/useBlowGesture'
 
 type Props = {
   isOpen: boolean
@@ -24,6 +25,9 @@ function prefersReducedMotion(): boolean {
 export function Candle({ isOpen }: Props) {
   const [isBlown, setIsBlown] = useState(false)
   const hasCelebrated = useRef(false)
+  const figureRef = useRef<HTMLDivElement>(null)
+
+  useBlowGesture(figureRef, !isBlown, handleBlow)
 
   function handleBlow() {
     if (isBlown) {
@@ -72,7 +76,11 @@ export function Candle({ isOpen }: Props) {
           Satu tiupan kecil untuk menutup tahun.
         </p>
 
-        <div className="relative mt-16 flex flex-col items-center" aria-hidden="true">
+        <div
+          ref={figureRef}
+          className={`relative mt-16 flex flex-col items-center ${isBlown ? '' : 'touch-none'}`}
+          aria-hidden="true"
+        >
           <div className="relative h-56 aspect-[48/220] sm:h-64">
             <div
               className={`absolute -bottom-2 left-1/2 h-10 w-40 -translate-x-1/2 rounded-[50%] bg-[radial-gradient(ellipse_at_center,rgba(231,180,92,0.28),transparent_70%)] blur-xl transition-opacity duration-500 ${
@@ -200,6 +208,9 @@ export function Candle({ isOpen }: Props) {
           <p className="mt-4 font-display text-xs text-amber">31.12</p>
         </div>
 
+        {!isBlown ? (
+          <p className="mt-5 text-xs text-muted">Seret ke atas di api untuk meniup.</p>
+        ) : null}
         <button
           type="button"
           onClick={handleBlow}
