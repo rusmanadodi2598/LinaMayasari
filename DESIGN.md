@@ -55,7 +55,7 @@ Stempel tanggal **31.12** dalam Fraunces. Muncul kecil di sudut surat, di label 
 1. **Langit malam.** Tanggal besar, countdown tenang, status kapan surat terbuka.
 2. **Surat.** Panel ivory, teks ink, satu segel amber. Muncul saat hari tiba.
 3. **Foto kenangan.** Korsel sampul game dengan bingkai ivory 4:5, crop tengah, caption kecil, dan panah di tepi layar. Hanya foto asli.
-4. **Satu cahaya terakhir.** Lilin tipis dengan api SVG, tombol "Tiup lilin", satu burst confetti pada tiupan pertama, lalu pesan penutup. Bisa dinyalakan lagi tanpa confetti kedua.
+4. **Satu cahaya terakhir.** Lilin tipis dengan api SVG, tombol "Tiup lilin" atau geser ke atas di api, satu burst confetti pada tiupan pertama, lalu pesan penutup. Bisa dinyalakan lagi tanpa confetti kedua.
 
 ## Phase 5 (5A, 5B, dan 5C selesai)
 
@@ -97,6 +97,11 @@ Tiga hal yang membuat kartu terasa bisa dijawab dan dibagikan, tanpa dependency 
 - **Tulis pesanmu:** kolom opsional di panel balas, gaya surat, tanpa border tebal. Isinya digabung ke pesan WhatsApp; draft diingat di perangkat.
 - **Visualizer musik:** lima batang amber tipis di dekat tombol musik, mengikuti pita frekuensi lagu. Hanya bergerak saat musik memutar; jeda atau reduced-motion membuatnya diam.
 - **Bagikan kartu:** satu tombol di sebelah kirim. Web Share di ponsel, salin tautan di desktop, dan tautan cadangan bila keduanya tidak tersedia. Tautan yang dibagikan tanpa `?preview`.
+
+## Fase 11: Gestur tiup dan drift foto
+
+- **Gestur tiup:** di scene lilin, geser ke atas di api memadamkan lilin, melengkapi tombol "Tiup lilin" yang tetap menjadi kontrol utama untuk keyboard dan pembaca layar. Area api memakai `touch-action: none` agar swipe tidak menggulir halaman. Tidak menambah loop.
+- **Drift foto:** foto paling depan di korsel ber-drift Ken Burns sangat halus (zoom 1.02 ke 1.05, 12 detik, alternate). Ini **pengecualian ambient** dengan pola sama seperti denyut beat: loop terbatas satu elemen, hanya di `prefers-reduced-motion: no-preference`, dan mati total saat reduced-motion. Melonggarkan aturan "tidak ada loop tanpa henti" untuk satu aksen ambient pada foto aktif saja.
 
 ## Copy voice
 
