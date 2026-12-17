@@ -105,6 +105,19 @@ export const card = {
     whatsappNumber: '6287792290998',
     prefilledText:
       'Hai Dodi, terima kasih untuk kartu ini. Detail-detailnya benar-benar membuatku merasa dipikirkan.',
+    draft: {
+      label: 'Tulis pesanmu',
+      hint: 'Opsional. Pesanmu akan ikut terkirim lewat WhatsApp.',
+      placeholder: 'Tulis apa yang ingin kamu sampaikan ke Dodi…',
+      maxLength: 300,
+    },
+    share: {
+      label: 'Bagikan kartu',
+      shareText: 'Sebuah kartu ulang tahun untukmu, dari Dodi.',
+      copied: 'Tautan kartu disalin ke papan klip.',
+      failed: 'Gagal membagikannya otomatis. Salin tautan di bawah ini.',
+      manualHint: 'Tautan kartu:',
+    },
   },
   music: {
     src: '/music/selamat-ulang-tahun.mp3',

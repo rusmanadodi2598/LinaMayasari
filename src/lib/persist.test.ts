@@ -9,7 +9,14 @@
  * @since     2026-12-08
  */
 import { describe, expect, it } from 'vitest'
-import { KABAR_STORAGE_KEY, loadKabarChoice, saveKabarChoice } from './persist'
+import {
+  BALAS_DRAFT_KEY,
+  KABAR_STORAGE_KEY,
+  loadBalasDraft,
+  loadKabarChoice,
+  saveBalasDraft,
+  saveKabarChoice,
+} from './persist'
 
 type MemStorage = Pick<Storage, 'getItem' | 'setItem'>
 
@@ -75,5 +82,50 @@ describe('saveKabarChoice', () => {
 
   it('tidak apa-apa saat storage null', () => {
     expect(() => saveKabarChoice('x', null)).not.toThrow()
+  })
+})
+
+describe('draft balasan', () => {
+  it('menyimpan lalu membaca draft', () => {
+    const storage = makeStorage()
+    saveBalasDraft('halo Dodi', storage)
+    expect(loadBalasDraft(storage)).toBe('halo Dodi')
+  })
+
+  it('memakai key balas-draft', () => {
+    const storage = makeStorage()
+    saveBalasDraft('a', storage)
+    expect(storage.getItem(BALAS_DRAFT_KEY)).toBe('a')
+  })
+
+  it('mengembalikan string kosong saat belum ada draft', () => {
+    expect(loadBalasDraft(makeStorage())).toBe('')
+  })
+
+  it('memotong draft sangat panjang di 300 karakter', () => {
+    const storage = makeStorage()
+    saveBalasDraft('x'.repeat(500), storage)
+    expect(loadBalasDraft(storage)).toHaveLength(300)
+  })
+
+  it('aman saat storage null', () => {
+    expect(loadBalasDraft(null)).toBe('')
+    expect(() => saveBalasDraft('x', null)).not.toThrow()
+  })
+
+  it('aman saat storage melempar', () => {
+    const getBoom = {
+      getItem: () => {
+        throw new Error('denied')
+      },
+    }
+    expect(loadBalasDraft(getBoom as unknown as MemStorage)).toBe('')
+
+    const setBoom = {
+      setItem: () => {
+        throw new Error('denied')
+      },
+    }
+    expect(() => saveBalasDraft('x', setBoom as unknown as MemStorage)).not.toThrow()
   })
 })

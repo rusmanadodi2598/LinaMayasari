@@ -17,3 +17,20 @@ export function toWhatsAppUrl(number: string, text: string): string {
   if (text === '') return base
   return `${base}?text=${encodeURIComponent(text)}`
 }
+
+const SEPARATOR = '\n\n'
+
+/**
+ * Menggabungkan draft penerima ke prefill pengirim.
+ * Draft kosong atau hanya spasi menghasilkan prefill saja.
+ * Total hasil dijaga tidak melewati `maxLen` (draft yang dipotong, bukan prefill).
+ */
+export function composeReply(prefill: string, draft: string, maxLen: number): string {
+  const trimmed = draft.trim()
+  if (trimmed === '') return prefill
+
+  const budget = Math.max(0, maxLen - prefill.length - SEPARATOR.length)
+  if (budget === 0) return prefill
+
+  return `${prefill}${SEPARATOR}${trimmed.slice(0, budget)}`
+}

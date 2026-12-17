@@ -50,6 +50,23 @@ export type WaReply = {
   note: string
   whatsappNumber: string
   prefilledText: string
+  draft: ReplyDraft
+  share: ReplyShare
+}
+
+export type ReplyDraft = {
+  label: string
+  hint: string
+  placeholder: string
+  maxLength: number
+}
+
+export type ReplyShare = {
+  label: string
+  shareText: string
+  copied: string
+  failed: string
+  manualHint: string
 }
 
 export type CardContent = {

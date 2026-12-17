@@ -9,7 +9,7 @@
  * @since     2026-12-08
  */
 import { describe, expect, it } from 'vitest'
-import { toWhatsAppUrl } from './wa'
+import { composeReply, toWhatsAppUrl } from './wa'
 
 const cases: [string, string, string, string][] = [
   ['tanpa teks', '6287792290998', '', 'https://wa.me/6287792290998'],
@@ -28,5 +28,26 @@ describe('toWhatsAppUrl', () => {
     expect(url).toBe(
       'https://wa.me/6287792290998?text=baris%20baru%0Akarakter%20khusus%20%26%20%40%20%23',
     )
+  })
+})
+
+const composeCases: [string, string, string, number, string][] = [
+  ['draft kosong hanya prefill', 'Hai', '', 100, 'Hai'],
+  ['draft hanya spasi diabaikan', 'Hai', '   ', 100, 'Hai'],
+  ['draft ditambahkan setelah prefill', 'Hai', 'apa kabar', 100, 'Hai\n\napa kabar'],
+  ['draft di-trim di kedua ujung', 'Hai', '  apa kabar  ', 100, 'Hai\n\napa kabar'],
+  ['draft dipotong agar pas maxLen', 'Hai', 'abcdefghij', 8, 'Hai\n\nabc'],
+  ['prefill penuh membuat draft dibuang', 'Hai', 'abc', 5, 'Hai'],
+]
+
+describe('composeReply', () => {
+  it.each(composeCases)('%s', (_label, prefill, draft, maxLen, expected) => {
+    expect(composeReply(prefill, draft, maxLen)).toBe(expected)
+  })
+
+  it('tidak melewati maxLen untuk draft sangat panjang', () => {
+    const result = composeReply('Hai', 'x'.repeat(5000), 300)
+    expect(result.length).toBeLessThanOrEqual(300)
+    expect(result.startsWith('Hai\n\n')).toBe(true)
   })
 })

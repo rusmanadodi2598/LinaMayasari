@@ -638,3 +638,104 @@ Di luar lingkup: A (navigasi scene), E (satu bintang di akhir, butuh teks), F (k
 - Reduced motion: transisi warmth/grain tidak aneh, konten tetap lengkap.
 
 **Dependensi:** Phase 8 (section Kabar) dan Phase 3 (panel surat).
+
+## Phase 10: Balas dengan pesan sendiri, visualizer musik, dan bagikan kartu
+
+**Status:** Kode selesai. Verifikasi browser (320 sampai 414) selesai untuk fitur baru. Deploy menunggu.
+
+**Tujuan:** Memberi penerima tiga sentuhan akhir kartu: menulis balasan sendiri lalu mengirimkannya, membagikan kartu, dan melihat musik berdenyut lewat visualizer. Semuanya memakai API native tanpa dependency baru.
+
+**Keputusan:** Paket I1 + I2 + I4. I3 (foto Ken Burns) dan I5 (ritual harapan) tidak masuk scope fase ini; dicatat sebagai ide lanjutan.
+
+### Ruang lingkup
+
+- I1: kolom "Tulis pesanmu" (opsional) yang digabung ke prefill WhatsApp; draft disimpan di `localStorage`.
+- I4: tombol "Bagikan kartu" dengan Web Share API, fallback clipboard, lalu fallback manual. Tautan yang dibagikan bersih (tanpa `?preview`, tanpa hash).
+- I2: visualizer musik lima pita di kontrol musik, memakai `AnalyserNode` yang sudah ada; statis saat `prefers-reduced-motion`.
+
+### Task 10.1: Gabungkan draft ke teks WhatsApp (test-first)
+
+**Files:** Modify `src/lib/wa.ts`, `src/lib/wa.test.ts`.
+
+- [ ] Tulis test tabel `composeReply(prefill, draft, maxLen)`: draft kosong -> prefill; ada draft -> `prefill + "\n\n" + draft`; draft hanya spasi -> prefill; draft terlalu panjang -> dipotong agar total <= maxLen; prefill mendekati maxLen -> draft dipotong ke 0 tanpa error.
+- [ ] Implementasi dengan `trim()`, batas `maxLen`, tanpa `any`.
+- [ ] `npm run test` lulus.
+
+### Task 10.2: Mode berbagi (test-first)
+
+**Files:** Create `src/lib/share.ts`, `src/lib/share.test.ts`.
+
+- [ ] Tulis test tabel `resolveShareMode`: `canShare` -> `share`; `canCopy` saja -> `clipboard`; keduanya tidak -> `manual`.
+- [ ] Tulis test tabel `cleanShareUrl`: `?preview=1` hilang; hash hilang; URL bersih tetap; input tidak valid dikembalikan apa adanya.
+- [ ] `npm run test` lulus; file < 250 baris.
+
+### Task 10.3: Level pita visualizer (test-first)
+
+**Files:** Create `src/lib/bands.ts`, `src/lib/bands.test.ts`.
+
+- [ ] Tulis test tabel `bandLevels(data, bands)`: `bands <= 0` -> `[]`; data kosong -> nol; semua 255 -> 1; rata-rata tiap pita; pita terakhir mengambil sisa bin; data lebih pendek dari `bands` tetap panjang `bands`.
+- [ ] Normalisasi byte 0-255 ke rentang [0, 1].
+- [ ] `npm run test` lulus; file < 250 baris.
+
+### Task 10.4: Simpan draft balasan (test-first)
+
+**Files:** Modify `src/lib/persist.ts`, `src/lib/persist.test.ts`.
+
+- [ ] Tambah `BALAS_DRAFT_KEY = 'balas-draft'`, `loadBalasDraft(storage)`, `saveBalasDraft(text, storage)`.
+- [ ] Test tabel: roundtrip; kosong -> `''`; storage melempar -> aman; teks melebihi batas dipotong.
+- [ ] `npm run test` lulus.
+
+### Task 10.5: Konten dan tipe
+
+**Files:** Modify `src/content/types.ts`, `src/content/card.ts`.
+
+- [ ] Tambah `ReplyDraft` dan `ReplyShare` pada `WaReply` (label, hint, placeholder, maxLength, label bagikan, umpan balik).
+- [ ] Isi copy Bahasa Indonesia, tanpa em dash, tanpa emoji.
+- [ ] `satisfies` tetap; build gagal bila field hilang.
+
+### Task 10.6: Visualizer musik
+
+**Files:** Modify `src/hooks/AudioProvider.tsx`, `src/components/MusicControl.tsx`, `src/styles/motion.css`.
+
+- [ ] `AudioProvider` membaca `getByteFrequencyData` di tick yang sama dan menulis `--vis-0` sampai `--vis-4`.
+- [ ] Batang hanya tampil saat musik memutar dan bukan reduced-motion; tinggi dari `var(--vis-i)`.
+- [ ] Transisi batang hanya di `prefers-reduced-motion: no-preference`.
+- [ ] `npm run build` lulus; file < 250 baris.
+
+### Task 10.7: UI balas dan bagikan
+
+**Files:** Modify `src/sections/WaReply.tsx`.
+
+- [ ] `<label>` + `<textarea>` dengan `maxLength`, inisialisasi `loadBalasDraft`, `onChange` -> `saveBalasDraft`.
+- [ ] Tautan WA memakai `composeReply`; kosong -> perilaku lama.
+- [ ] Tombol "Bagikan kartu": `resolveShareMode` -> share / clipboard / manual; `try/catch` untuk batal share; umpan balik di `aria-live`.
+- [ ] Semua kontrol 44 x 44 px, fokus terlihat, tanpa overflow 320 sampai 1440.
+- [ ] File < 250 baris; `npm run build` lulus.
+
+### Task 10.8: Dokumen dan gate
+
+**Files:** Modify `DESIGN.md`, `PRD.md`, `PHASES.md`.
+
+- [ ] `DESIGN.md`: catat kolom tulis dan tombol bagikan di panel balas.
+- [ ] `PRD.md`: FR-19 dan FR-20 ditandai selesai setelah eksekusi.
+- [ ] Delivery Gate: lint, typecheck, test, build lulus; tanpa request eksternal; JS < 150 KB gzip.
+
+### Acceptance (Phase 10)
+
+- [ ] Penerima bisa menulis pesan opsional; pesan ikut terkirim lewat WhatsApp; draft tersimpan saat reload.
+- [ ] "Bagikan kartu" berfungsi di HP (share sheet), desktop (salin tautan), dan fallback manual; selalu ada umpan balik.
+- [ ] Saat musik memutar, visualizer berdenyut mengikuti lagu; saat jeda atau `prefers-reduced-motion` ia statis dan tidak mengganggu.
+- [ ] Tautan dibagikan bersih (tanpa `?preview`, tanpa hash).
+- [ ] Tanpa dependency baru; tanpa crash bila share/clipboard/storage tidak tersedia.
+- [ ] Keyboard, focus, reduced-motion, tap target, dan kontras tetap benar.
+
+### Review Fokus
+
+- `navigator.share` batal (`AbortError`) tidak boleh dianggap gagal atau memunculkan error.
+- Clipboard ditolak -> fallback manual tampil, bukan tombol mati.
+- Draft sangat panjang -> dipotong, tidak merusak URL WhatsApp.
+- `?preview=1` tidak ikut terbagi.
+- Visualizer tidak menambah loop baru; hanya mengikuti rAF audio yang sudah ada dan berhenti saat jeda.
+- Storage melempar -> UI tetap jalan.
+
+**Dependensi:** Phase 8 (panel balas) dan Phase 9 (persistensi lokal).

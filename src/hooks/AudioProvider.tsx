@@ -13,6 +13,7 @@ import type { ReactNode } from 'react'
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react'
 import { card } from '../content/card'
 import { armAutoplay } from '../lib/autoplay'
+import { bandLevels } from '../lib/bands'
 import { nextBeatLevel, rmsFromTimeDomain } from '../lib/beat'
 
 export type AudioEngine = {
@@ -28,6 +29,8 @@ const AudioEngineContext = createContext<AudioEngine | null>(null)
 // createMediaElementSource hanya boleh dipanggil sekali per elemen audio,
 // jadi reuse graph tetap valid saat React StrictMode mem-mount ulang efek.
 const BEAT_FFT = 1024
+const VIS_COUNT = 5
+const VIS_VARS = ['--vis-0', '--vis-1', '--vis-2', '--vis-3', '--vis-4']
 let sharedContext: AudioContext | null = null
 let sharedAnalyser: AnalyserNode | null = null
 
@@ -79,6 +82,9 @@ export function AudioProvider({ children }: { children: ReactNode }) {
     }
     levelRef.current = 0
     document.documentElement.style.setProperty('--beat', '0')
+    for (let i = 0; i < VIS_COUNT; i += 1) {
+      document.documentElement.style.setProperty(VIS_VARS[i], '0')
+    }
   }, [])
 
   const startLoop = useCallback(() => {
@@ -87,15 +93,20 @@ export function AudioProvider({ children }: { children: ReactNode }) {
     const analyser = sharedAnalyser
     if (!analyser) return
     const data = new Float32Array(analyser.fftSize)
+    const freq = new Uint8Array(analyser.frequencyBinCount)
     samplesRef.current = data
 
     function tick(): void {
       const current = sharedAnalyser
-      const buffer = samplesRef.current
-      if (!current || !buffer) return
-      current.getFloatTimeDomainData(buffer)
-      levelRef.current = nextBeatLevel(levelRef.current, rmsFromTimeDomain(buffer))
+      if (!current) return
+      current.getFloatTimeDomainData(data)
+      levelRef.current = nextBeatLevel(levelRef.current, rmsFromTimeDomain(data))
       document.documentElement.style.setProperty('--beat', levelRef.current.toFixed(3))
+      current.getByteFrequencyData(freq)
+      const levels = bandLevels(freq, VIS_COUNT)
+      for (let i = 0; i < VIS_COUNT; i += 1) {
+        document.documentElement.style.setProperty(VIS_VARS[i], String(levels[i] ?? 0))
+      }
       rafRef.current = requestAnimationFrame(tick)
     }
 

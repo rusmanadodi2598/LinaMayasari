@@ -12,6 +12,8 @@
 type StorageLike = Pick<Storage, 'getItem' | 'setItem'>
 
 export const KABAR_STORAGE_KEY = 'kabar-choice'
+export const BALAS_DRAFT_KEY = 'balas-draft'
+const DRAFT_MAX = 300
 
 function defaultStorage(): StorageLike | null {
   try {
@@ -47,6 +49,28 @@ export function saveKabarChoice(id: string, storage: StorageLike | null = defaul
 
   try {
     storage.setItem(KABAR_STORAGE_KEY, id)
+  } catch {
+    // Penyimpanan lokal mungkin tidak tersedia; abaikan dengan aman.
+  }
+}
+
+/** Membaca draft balasan penerima; mengembalikan string kosong bila tidak ada atau gagal. */
+export function loadBalasDraft(storage: StorageLike | null = defaultStorage()): string {
+  if (storage === null) return ''
+
+  try {
+    return storage.getItem(BALAS_DRAFT_KEY) ?? ''
+  } catch {
+    return ''
+  }
+}
+
+/** Menyimpan draft balasan; memotong di batas aman, tidak melempar saat storage gagal. */
+export function saveBalasDraft(text: string, storage: StorageLike | null = defaultStorage()): void {
+  if (storage === null) return
+
+  try {
+    storage.setItem(BALAS_DRAFT_KEY, text.slice(0, DRAFT_MAX))
   } catch {
     // Penyimpanan lokal mungkin tidak tersedia; abaikan dengan aman.
   }

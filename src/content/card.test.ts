@@ -74,3 +74,22 @@ describe('whatsapp reply content', () => {
     expect(card.reply.prefilledText.trim()).not.toBe('')
   })
 })
+
+describe('reply draft and share content', () => {
+  it('has a draft field with label, hint, placeholder, and a positive limit', () => {
+    const draft = card.reply.draft
+    expect(draft.label.trim()).not.toBe('')
+    expect(draft.hint.trim()).not.toBe('')
+    expect(draft.placeholder.trim()).not.toBe('')
+    expect(draft.maxLength).toBeGreaterThan(0)
+  })
+
+  it('has share copy for the main action and every fallback state', () => {
+    const share = card.reply.share
+    expect(share.label.trim()).not.toBe('')
+    expect(share.shareText.trim()).not.toBe('')
+    expect(share.copied.trim()).not.toBe('')
+    expect(share.failed.trim()).not.toBe('')
+    expect(share.manualHint.trim()).not.toBe('')
+  })
+})

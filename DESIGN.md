@@ -90,6 +90,14 @@ Tiga sentuhan halus yang menambah kehidupan tanpa menambah loop dekoratif.
 - **Cahaya lilin:** saat lilin menyala, area lilin sedikit hangat; saat ditiup memudar. Di `prefers-reduced-motion` perubahannya langsung.
 - **Pilihan diingat:** pilihan Kabar disimpan lokal dan tampil lagi saat dibuka ulang, tanpa jaringan.
 
+## Fase 10: Balasan personal, visualizer, dan berbagi
+
+Tiga hal yang membuat kartu terasa bisa dijawab dan dibagikan, tanpa dependency baru.
+
+- **Tulis pesanmu:** kolom opsional di panel balas, gaya surat, tanpa border tebal. Isinya digabung ke pesan WhatsApp; draft diingat di perangkat.
+- **Visualizer musik:** lima batang amber tipis di dekat tombol musik, mengikuti pita frekuensi lagu. Hanya bergerak saat musik memutar; jeda atau reduced-motion membuatnya diam.
+- **Bagikan kartu:** satu tombol di sebelah kirim. Web Share di ponsel, salin tautan di desktop, dan tautan cadangan bila keduanya tidak tersedia. Tautan yang dibagikan tanpa `?preview`.
+
 ## Copy voice
 
 - Bahasa Indonesia, akrab, langsung.

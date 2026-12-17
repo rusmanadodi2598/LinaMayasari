@@ -176,3 +176,11 @@
   animation: unlock-meteor 1.4s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
   transform-origin: right center;
 }
+
+/* Visualizer musik: tinggi batang digerakkan dari variabel --vis-* (JS).
+   Transisi hanya saat pengguna tidak meminta reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .vis-bar {
+    transition: height 90ms linear;
+  }
+}

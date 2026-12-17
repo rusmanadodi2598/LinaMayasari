@@ -145,6 +145,15 @@ Selama lilin menyala, layar sedikit menghangat (vignette amber transparan). Saat
 **FR-18 Ingat pilihan Kabar (Phase 9 selesai)**
 Pilihan Kabar disimpan di `localStorage` dan ditampilkan lagi saat halaman dibuka ulang. Nilai divalidasi terhadap pilihan yang dikenal; tidak ada pelacakan atau request jaringan.
 
+**FR-19 Tulis pesan sendiri (Phase 10 selesai)**
+Di bagian balas, satu kolom opsional untuk penerima menulis pesannya sendiri. Pesan digabung ke teks WhatsApp setelah prefill pengirim, dibatasi panjangnya, dan disimpan di `localStorage` sebagai draft. Kolom kosong berarti hanya prefill yang terkirim.
+
+**FR-20 Bagikan kartu (Phase 10 selesai)**
+Satu tombol "Bagikan kartu" memakai Web Share API bila tersedia, lalu clipboard, lalu fallback manual (tautan ditampilkan untuk disalin). Tautan yang dibagikan bersih: tanpa query `?preview` dan tanpa hash. Umpan balik ditampilkan dan bisa dibaca pembaca layar.
+
+**FR-21 Visualizer musik (Phase 10 selesai)**
+Saat musik berputar, lima batang kecil mengikuti pita frekuensi lagu di dekat kontrol musik. Bergerak hanya saat musik aktif; saat jeda atau `prefers-reduced-motion` ia statis dan tidak menambah loop.
+
 ## 10. Non-functional requirements
 
 **Performance**
