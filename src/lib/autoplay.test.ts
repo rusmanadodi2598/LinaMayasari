@@ -16,24 +16,33 @@ describe('armAutoplay', () => {
     const target = new EventTarget()
     const onTrigger = vi.fn()
     armAutoplay(target, onTrigger)
-    target.dispatchEvent(new Event('pointerdown'))
-    target.dispatchEvent(new Event('pointerdown'))
+    target.dispatchEvent(new Event('click'))
+    target.dispatchEvent(new Event('click'))
     target.dispatchEvent(new Event('keydown'))
     expect(onTrigger).toHaveBeenCalledTimes(1)
   })
 
-  it('memicu lewat keyboard dan sentuhan', () => {
+  it('memicu lewat keyboard dan klik', () => {
     const keyboard = new EventTarget()
     const onKeyboard = vi.fn()
     armAutoplay(keyboard, onKeyboard)
     keyboard.dispatchEvent(new Event('keydown'))
     expect(onKeyboard).toHaveBeenCalledTimes(1)
 
-    const touch = new EventTarget()
-    const onTouch = vi.fn()
-    armAutoplay(touch, onTouch)
-    touch.dispatchEvent(new Event('touchstart'))
-    expect(onTouch).toHaveBeenCalledTimes(1)
+    const pointer = new EventTarget()
+    const onPointer = vi.fn()
+    armAutoplay(pointer, onPointer)
+    pointer.dispatchEvent(new Event('click'))
+    expect(onPointer).toHaveBeenCalledTimes(1)
+  })
+
+  it('pointerdown dan touchstart tidak memicu (bukan aktivasi audio yang diandalkan)', () => {
+    const target = new EventTarget()
+    const onTrigger = vi.fn()
+    armAutoplay(target, onTrigger)
+    target.dispatchEvent(new Event('pointerdown'))
+    target.dispatchEvent(new Event('touchstart'))
+    expect(onTrigger).not.toHaveBeenCalled()
   })
 
   it('tidak memanggil apa pun sebelum ada gesture', () => {

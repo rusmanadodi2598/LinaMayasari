@@ -71,7 +71,7 @@ Catatan: meteor hidup di momen kedatangan, bukan saat surat terbuka. Phase 5 sel
 
 ## Fase 7: musik dan gerak beat
 
-Musik mulai otomatis pada interaksi pengguna pertama (tap, scroll, atau tekan), bukan saat halaman dimuat, karena semua browser memblokir autoplay audio yang berbunyi tanpa interaksi. Sembari berputar, api lilin berdenyut halus mengikuti energi lagu lewat Web Audio API (`AnalyserNode`), tanpa dependency baru.
+Musik mulai otomatis pada interaksi pengguna pertama (klik, ketuk, atau tekan tombol keyboard), bukan saat halaman dimuat, karena semua browser memblokir autoplay audio yang berbunyi tanpa interaksi. Sembari berputar, api lilin berdenyut halus mengikuti energi lagu lewat Web Audio API (`AnalyserNode`), tanpa dependency baru.
 
 Pengecualian "loop terbatas": denyut hanya berjalan saat musik aktif, berhenti saat jeda, dan dimatikan total saat `prefers-reduced-motion` (transform hanya di media `no-preference`). Ini melonggarkan aturan "tidak ada loop tanpa henti" untuk satu aksen ambient, bukan untuk seluruh halaman.
 

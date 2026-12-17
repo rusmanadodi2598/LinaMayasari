@@ -69,6 +69,7 @@ function ensureGraph(audio: HTMLAudioElement): void {
 export function AudioProvider({ children }: { children: ReactNode }) {
   const audioRef = useRef<HTMLAudioElement>(null)
   const rafRef = useRef<number | null>(null)
+  const playRef = useRef(false)
   const levelRef = useRef(0)
   const samplesRef = useRef<Float32Array<ArrayBuffer> | null>(null)
   const [isPlaying, setIsPlaying] = useState(false)
@@ -115,13 +116,22 @@ export function AudioProvider({ children }: { children: ReactNode }) {
 
   const play = useCallback(() => {
     const audio = audioRef.current
-    if (!audio) return
+    if (!audio || playRef.current || !audio.paused) return
+    playRef.current = true
     setHasError(false)
     ensureGraph(audio)
-    audio.play().catch(() => {
-      setIsPlaying(false)
-      setHasError(true)
-    })
+    audio
+      .play()
+      .then(() => {
+        playRef.current = false
+      })
+      .catch((error: unknown) => {
+        playRef.current = false
+        // AbortError berarti permintaan play dipotong (mis. gesture berikutnya), bukan error nyata.
+        if (error instanceof DOMException && error.name === 'AbortError') return
+        setIsPlaying(false)
+        setHasError(true)
+      })
   }, [])
 
   const pause = useCallback(() => {
@@ -132,14 +142,21 @@ export function AudioProvider({ children }: { children: ReactNode }) {
     const audio = audioRef.current
     if (!audio) return
     const onPlay = () => {
+      playRef.current = false
       setIsPlaying(true)
+      // Bila context sempat tertahan saat play diminta, coba lanjutkan sekali lagi.
+      if (sharedContext && sharedContext.state === 'suspended') {
+        void sharedContext.resume()
+      }
       startLoop()
     }
     const onPause = () => {
+      playRef.current = false
       setIsPlaying(false)
       stopLoop()
     }
     const onError = () => {
+      playRef.current = false
       setIsPlaying(false)
       setHasError(true)
       stopLoop()

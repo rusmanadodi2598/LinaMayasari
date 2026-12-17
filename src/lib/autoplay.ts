@@ -9,11 +9,13 @@
  * @since     2026-12-08
  */
 
-const GESTURE_EVENTS = ['pointerdown', 'keydown', 'touchstart'] as const
+const GESTURE_EVENTS = ['click', 'keydown'] as const
 
 /**
  * Memasang listener di `target` untuk gesture pertama. Saat event datang,
  * semua listener dilepas lalu `onTrigger` dipanggil sekali.
+ * `click` dan `keydown` dipakai karena keduanya adalah user-activation
+ * yang diakui semua browser untuk memulai audio (pointerdown tidak selalu).
  * Mengembalikan fungsi pembersih yang aman dipanggil berulang.
  */
 export function armAutoplay(target: EventTarget, onTrigger: () => void): () => void {

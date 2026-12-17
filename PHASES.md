@@ -364,7 +364,7 @@ Di luar lingkup: lightbox foto, tiup dengan mikrofon, dan fitur baru lain di lua
 - [ ] Pindahkan elemen `<audio>` ke `AudioProvider` (satu sumber audio; `preload="none"`, `loop`). MusicControl tidak lagi punya audio sendiri.
 - [ ] Saat `play()`: buat `AudioContext` + `MediaElementSource` + `AnalyserNode` **sekali** (lazy, `fftSize: 1024`); hubungkan source -> analyser -> destination. `resume()` context.
 - [ ] Saat music berputar: loop `requestAnimationFrame` membaca `getFloatTimeDomainData` -> hitung RMS -> `nextBeatLevel` -> tulis `--beat` ke `:root`. Saat `pause()`: batalkan rAF dan set `--beat: 0`.
-- [ ] Auto-arm autoplay: provider memasang listener gesture pertama (`pointerdown`, `keydown`, `touchstart`) sekali; saat event pertama, jika ada `card.music` dan belum playing, panggil `play()`.
+- [ ] Auto-arm autoplay: provider memasang listener gesture pertama (`click`, `keydown`) sekali; saat event pertama, jika ada `card.music` dan belum playing, panggil `play()`. `pointerdown`/`touchstart` tidak dipakai karena bukan aktivasi audio yang diandalkan semua browser.
 - [ ] State `isPlaying` dan `hasError` (dari `onError` audio) diekspos.
 - [ ] Jika `prefers-reduced-motion`: tetap putar musik, tapi jangan jalankan rAF / jangan set `--beat` (tetap 0).
 - [ ] Test: autoplay terpicu sekali oleh satu gesture dan tidak oleh yang berikutnya; saat disabled tidak terpicu; tidak ada `any`.
