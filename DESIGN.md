@@ -1,124 +1,132 @@
-# DESIGN.md
+# DESIGN.md: 31 Desember, tanggal yang dilingkari
 
-**Proyek:** Kartu ulang tahun untuk Lina Mayasari
-**Tanggal target:** 31 Desember 2026
-**Status:** Arah desain terkunci, menunggu konten asli
+**Proyek:** Kartu ulang tahun untuk Lina Mayasari, dari Dodi Rusmana
 
-## Design Read
+**Tanggal:** 31 Desember 2026, 00.00 WIB (`Asia/Jakarta`)
 
-Reading this as: a personal birthday keepsake for one recipient, opened on a phone at the end of the year, in a cinematic night-sky editorial style, dial ENERGY 2 / RHYTHM 2 / MOTION 2.
+**Status:** Gaya doodle art disetujui. Hitung mundur wajib dipertahankan. Redesign belum diterapkan di aplikasi. Perilaku kartu tetap mengacu ke [PRD.md](PRD.md); riwayat pengerjaan ada di [PHASES.md](PHASES.md).
 
 ## Konsep
 
-"31 Desember" bukan sekadar tanggal. Ini hari terakhir tahun, dan hari ulang tahunnya. Kartu dibangun dari urutan itu: langit malam yang menunggu, surat yang terbuka saat harinya tiba, foto kenangan, lalu satu cahaya terakhir yang dia tiup.
+Bayangkan halaman terakhir kalender. Seseorang sudah melingkari angka **31** dengan pena. Ujung garisnya bertumpuk sedikit di kanan atas. Saat Lina membuka surat, lengkung yang sama muncul di segel, lalu di bawah nama pengirim. Di akhir kartu, lengkung itu menjadi asap lilin.
 
-Pengalaman ini punya satu poros: tanggal. Semua elemen lain melayani tanggal itu.
+Sampulnya biru malam, bagian dalamnya kertas gading. Di atas latar gelap, gambar seperti dibuat dengan pena gel putih. Di kertas, penanya berganti tinta biru tua. Biarkan bagian tengah surat bersih. Perhatian pertama jatuh pada tanggal, lalu pada tulisan Dodi.
 
-## Palette
+**ENERGY 2 / RHYTHM 2 / MOTION 2.** Satu gambar utama per bagian. Sampul lapang, surat tenang, foto berdekatan, lalu ruang kosong di sekitar lilin. Gerak hanya menandai perubahan yang bisa dirasakan Lina.
 
-| Token | Nilai | Fungsi |
+## Cara menggambar
+
+| Unsur | Aturan gambar | Batas pemakaian |
 |---|---|---|
-| `--ink` | `#0A101C` | Latar malam, warna dasar |
-| `--ink-2` | `#111A2B` | Permukaan sekunder, kartu gelap |
-| `--ivory` | `#F4EBDD` | Teks utama, kertas surat |
-| `--muted` | `#B9C1D0` | Teks sekunder |
-| `--amber` | `#E7B45C` | Satu aksen: cahaya lilin, fokus, momen perayaan |
+| Lingkar tanggal | Oval sedikit miring. Tarik satu kali, lewati titik awal sebentar, lalu angkat pena. Sisakan jarak dari angka. | Lingkari `31` saja. Titik amber dan `12` tetap di luar. |
+| Bintang dan meteor | Empat ujung tak sama panjang. Ekor meteor berupa dua garis lengkung, satu lebih pendek. | Satu gugus kecil di sudut kosong sampul. Jangan menabur bintang di belakang teks. |
+| Garis bawah | Satu sapuan dangkal yang naik sedikit di ujung kanan. | Di bawah nama pengirim atau jawaban Kabar yang dipilih. Jangan menggarisbawahi satu paragraf. |
+| Kertas dan foto | Satu lipatan sudut atau selotip dengan dua ujung bergerigi. | Di tepi bingkai, bukan di atas foto. Biarkan sebagian bingkai polos. |
+| Api dan asap | Tiga gurat pendek mengitari api. Setelah padam, satu garis asap mengulang lengkung tanggal. | Gurat hilang bersama api. Sisakan ruang untuk pesan penutup. |
 
-Alasan: navy mendekati hitam memberi ruang bagi satu titik cahaya. Ivory terasa seperti kertas, bukan putih layar. Amber adalah warna api, bukan aksen teknologi. Tidak ada gradien biru ke ungu. Tidak ada glow di semua elemen.
+Gunakan SVG lokal dengan `stroke="currentColor"`, `fill="none"`, ujung dan sambungan bulat. Tebal garis utama 2 px, detail 1,5 px. Buat ketidakteraturan lewat bentuk kurva, bukan filter, garis putus-putus acak, atau posisi yang berubah setiap render. Maksimal dua aksen kecil di sekitar gambar utama.
 
-Kontras: semua pasangan teks diverifikasi dengan `contrast-check.py` sebelum rilis. Pasangan awal: ivory di atas ink, muted di atas ink, ink di atas amber.
+Contoh goresan untuk `31`. Pasang SVG di dalam pembungkus angka yang berukuran mengikuti teks. Beri ruang di sekeliling angka dan sebelum titik. Angka tetap teks HTML, bukan bagian dari SVG.
 
-## Tipografi
+```svg
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 96"
+     preserveAspectRatio="none" aria-hidden="true" focusable="false"
+     fill="none" stroke="currentColor" stroke-width="2"
+     stroke-linecap="round" stroke-linejoin="round" pointer-events="none">
+  <path vector-effect="non-scaling-stroke"
+        d="M94 10 C62 -1 8 10 5 48 C1 84 47 101 89 83 C123 69 126 22 91 12 Q78 8 64 10" />
+</svg>
+```
 
-- **Fraunces** (variable, display). Alasan: serif dengan karakter editorial dan sedikit kelembutan, cocok untuk surat dan angka tanggal besar. Bukan pilihan default Inter atau Space Grotesk.
-- **Instrument Sans** (variable, body dan UI). Alasan: bersih, mudah dibaca di ukuran kecil, dan terasa kontemporer tanpa menjadi font default yang generik.
+Semua coretan dekoratif mengikuti contoh itu: tidak menerima klik atau fokus, tidak dibacakan, dan tidak membawa informasi yang hanya tersedia di gambar. Jangan memutar teks, foto, tombol, atau area sentuh agar terlihat buatan tangan.
 
-Aturan:
+## Warna dan bahan
 
-- Angka countdown memakai `font-variant-numeric: tabular-nums` agar tidak bergeser.
-- Tidak ada monospace untuk estetika terminal.
-- Tidak ada uppercase dengan letter-spacing lebar sebagai label dekoratif.
-- Skala fluid dengan `clamp()`; ukuran mobile lebih kecil dari desktop.
+Pakai token Tailwind di [`src/index.css`](src/index.css). Warna pena mengikuti permukaan. Amber menandai tanggal, segel, api, dan interaksi penting.
 
-## Dials
+| Token | Nilai | Peran |
+|---|---|---|
+| `--color-ink` | `#0A101C` | Sampul malam, latar setelah surat, tinta di kertas |
+| `--color-ink-2` | `#111A2B` | Bidang gelap saat foto belum tersedia |
+| `--color-ivory` | `#F4EBDD` | Kertas surat, bingkai foto, pena terang di malam hari |
+| `--color-muted` | `#B9C1D0` | Keterangan waktu dan teks pendamping pada latar gelap saja |
+| `--color-amber` | `#E7B45C` | Titik `31.12`, segel bertulisan ink, api, fokus di latar gelap |
 
-- **ENERGY 2.** Cukup berani untuk terasa sinematik, tidak berteriak. Satu fokus per layar.
-- **RHYTHM 2.** Konsisten dengan beberapa jeda: hero gelap dan lapang, surat ivory yang intim, strip foto yang padat, penutup yang sunyi.
-- **MOTION 2.** Gerak di momen kunci: detik countdown, surat terbuka, lilin padam. Tidak ada parallax di semua section, tidak ada loop tanpa henti.
+**Kontras WCAG pada warna solid:** ivory dan ink 16,10:1; muted di ink 10,51:1; amber dan ink 10,04:1; muted di ink-2 9,62:1. Amber di ivory hanya 1,60:1. Di kertas, pakai ink untuk teks, garis kontrol dan fokus. Segel amber boleh berada di kertas karena dekoratif, dengan tulisan ink.
 
-## Motif identitas
+Pertahankan tekstur kertas statis di bawah isi surat. Batasi bayangan pada tepi lembar yang terangkat. `SceneSeam` menyambung bidang gelap dan terang dengan gradasi tipis setinggi 96 px, tanpa teks di atasnya. Cahaya hangat hanya di dekat sumbu lilin. Hindari efek kaca, kilau di setiap tombol, dan pola kertas bergaris di belakang paragraf.
 
-Stempel tanggal **31.12** dalam Fraunces. Muncul kecil di sudut surat, di label lilin, dan di penutup. Amber dipakai di tiga momen: segel surat, api lilin, dan focus ring. Tidak disebar ke semua tombol dan kartu. Langit statis, dengan satu meteor saat kedatangan, bukan loop.
+## Huruf dan tata letak
 
-## Struktur halaman
+Kesan tulisan tangan datang dari gambar di sekitar huruf. Pertahankan dua font lokal yang sudah ada agar nama, pesan panjang, dan kontrol mudah dibaca di ponsel.
 
-1. **Langit malam.** Tanggal besar, countdown tenang, status kapan surat terbuka.
-2. **Surat.** Panel ivory, teks ink, satu segel amber. Muncul saat hari tiba.
-3. **Foto kenangan.** Korsel sampul game dengan bingkai ivory 4:5, crop tengah, caption kecil, dan panah di tepi layar. Hanya foto asli.
-4. **Satu cahaya terakhir.** Lilin tipis dengan api SVG, tombol "Tiup lilin", satu burst confetti pada tiupan pertama, lalu pesan penutup. Bisa dinyalakan lagi tanpa confetti kedua.
+| Elemen | Font | Ukuran / tinggi baris |
+|---|---|---|
+| `31.12` | Fraunces Variable | `clamp(4rem, 22vw, 13rem)` / 1; sediakan ruang untuk oval |
+| Salam dan judul bagian | Fraunces Variable | `clamp(1.75rem, 5vw, 3rem)` / 1,15 |
+| Nama pengirim dan penutup | Fraunces Variable | 20 sampai 24 px / 1,35 |
+| Isi surat dan kolom balasan | Instrument Sans Variable | 16 sampai 18 px / 1,65 |
+| Tombol, status, caption | Instrument Sans Variable | 14 sampai 16 px / 1,5 |
+| Angka hitung mundur | Instrument Sans Variable | 24 sampai 30 px / 1,2; `tabular-nums` |
 
-## Phase 5 (5A, 5B, dan 5C selesai)
+- **Ponsel:** satu kolom, tepi 20 px pada 320 px dan 24 px mulai 375 px. Jika ruang sempit, hilangkan bintang tambahan dulu. Jangan kecilkan isi surat atau sembunyikan tombol. Hitung mundur boleh menjadi dua baris berisi dua satuan per baris.
+- **Layar lebar:** pertahankan lebar baca surat maksimal 60ch. Sampul maksimal 48rem untuk blok tanggal, korsel boleh lebih lebar. Gunakan ruang kosong di tepi, jangan menggandakan doodle untuk mengisinya.
+- **Jarak:** 8 px antara label dan isian, 12 px antarkontrol, 20 px antarparagraf, 64 sampai 96 px antarbagian. Sediakan minimal 12 px antara gambar tepi dan teks isi. Jangan memotong garis fokus.
 
-Tiga lapisan, semuanya sekali jalan dan punya jalur reduced motion. 5A, 5B, dan 5C sudah dikerjakan.
+## Urutan kartu
 
-- **Kedatangan.** Saat countdown mencapai nol, digit countdown keluar 280 ms, tanggal `31.12` turun 700 ms, satu meteor 1,4 s melintas, titik amber berdenyut sekali, lalu pesan "Hari ini" dan tombol "Buka surat" masuk dengan stagger 120 ms. Halaman yang dibuka di hari H menjalankan sequence arrival sekali. Saat arsip, konten tampil langsung.
-- **Surat sebagai benda.** Segel `31.12` pecah menjadi dua bagian yang berotasi dan terpisah, kertas terangkat dari atas via clip-path 0,6 s (bukan scaleY, agar huruf Fraunces tetap utuh), bayangan tepi menguat, dan teks muncul satu kali. Saat ditutup, kertas terlipat kembali lebih singkat, 0,4 s.
-- **Suhu halaman.** Transisi gradient 96 px menyambung hero, surat, foto, dan lilin memakai palette ink/ivory/amber, statis tanpa parallax atau loop. Surat memakai tepi kertas `border-y border-amber/20` dan bayangan halus. Tidak ada parallax atau loop warna.
+### 1. Sampul malam · `Hero`, `BirthdayStatus`, `Countdown`, `MusicControl`
 
-Yang tidak berubah: palette, tipografi, dials, dan aturan motion. Semua sequence hanya berjalan sekali per transisi dan tidak menahan akses ke surat.
+Di kiri atas tulis “Kartu untuk Lina”, di kanan letakkan kontrol musik. Tanggal rata kiri di bagian tengah sampul setinggi minimal `100svh`. Satu gugus bintang mengimbangi tanggal di sisi kanan atas, jauh dari tombol musik. Di bawah tanggal ada kalimat pembuka, lalu status waktu. Pembaca layar mendengar “31 Desember 2026” sekali.
 
-Catatan: meteor hidup di momen kedatangan, bukan saat surat terbuka. Phase 5 selesai.
+| Waktu WIB | Yang terlihat |
+|---|---|
+| `before`, sebelum 31 Desember 2026 | Di bawah kalimat pembuka, tampilkan hitung mundur hari, jam, menit, dan detik dengan pemisah titik amber. Perbarui tiap detik, `aria-live="off"`. Cantumkan waktu buka dalam WIB. Sembunyikan tombol surat. |
+| `today`, sepanjang 31 Desember 2026 | Satu meteor melintas di atas tanggal. Tampilkan status hari ini dan “Buka surat”. Meteor tidak berulang saat surat dibuka. |
+| `after`, mulai 1 Januari 2027 | Tanggal dan oval tetap ada. Tampilkan catatan arsip dan akses ke surat tanpa hitung mundur atau animasi kedatangan. |
 
-## Fase 7: musik dan gerak beat
+Bila musik tersedia, pertahankan pemutaran pada interaksi pertama, bukan saat halaman dimuat atau digulir. Tampilkan label “Putar musik” atau “Jeda musik”. Lima batang visualizer menyerupai gurat pena pendek. Jika audio gagal, jelaskan kendalanya tanpa menghalangi surat.
 
-Musik mulai otomatis pada interaksi pengguna pertama (klik, ketuk, atau tekan tombol keyboard), bukan saat halaman dimuat, karena semua browser memblokir autoplay audio yang berbunyi tanpa interaksi. Sembari berputar, api lilin berdenyut halus mengikuti energi lagu lewat Web Audio API (`AnalyserNode`), tanpa dependency baru.
+### 2. Surat · `Letter`
 
-Pengecualian "loop terbatas": denyut hanya berjalan saat musik aktif, berhenti saat jeda, dan dimatikan total saat `prefers-reduced-motion` (transform hanya di media `no-preference`). Ini melonggarkan aturan "tidak ada loop tanpa henti" untuk satu aksen ambient, bukan untuk seluruh halaman.
+Segel `31.12` memakai dua lengkung yang sedikit berbeda. Saat dibuka, kedua bagian terpisah dan lembar gading terbuka dari atas. Salam, paragraf, dan nama pengirim rata kiri. Setelah nama, beri satu sapuan tinta pendek. Tidak ada hiasan di sela paragraf.
 
-## Fase 8: Kabar dan Balan WhatsApp
+Fokus berpindah ke awal surat. “Tutup surat” mengembalikan fokus ke tombol pembuka. Saat tertutup, isi surat dan semua bagian berikutnya tidak masuk urutan Tab.
 
-Dua scene baru: **Kabar** di antara foto dan lilin, dan **Balan** di paling bawah.
+### 3. Foto kenangan · `Photos`, `PhotoCarousel`, `PhotoFrame`
 
-- Kabar: satu pertanyaan dengan tiga pilihan (Ketenangan, Keberanian, Keberuntungan); memilih satu menampakkan satu pesan dari pengirim. Reveal pesan sekali dengan transisi singkat, dan di `prefers-reduced-motion` langsung tampil tanpa transform.
-- Balan: satu tombol membuka percakapan WhatsApp dengan pengirim (terbuka saat diklik, bukan saat halaman dimuat). Menutup kartu sebagai komunikasi dua arah.
+Pertahankan korsel horizontal bergaya deretan sampul, rasio foto 4:5, bingkai gading, caption di bawah. Tambahkan selotip gambar tangan pada sudut bingkai pertama. Jangan menutupi wajah atau mewarnai ulang foto. Panah navigasi berada di tepi layar, sejajar tengah foto, dengan batas tombol yang jelas. Coretan dekoratif tidak boleh menyerupai panah navigasi.
 
-## Fase 9: Tekstur kertas, cahaya lilin, dan pilihan yang diingat
+Geser bebas di ponsel, satu halaman per klik panah. Hanya jalur foto yang bergulir horizontal. Pertahankan ruang foto selama memuat, gunakan `alt` asli dan tampilkan keterangan pengganti bila gambar gagal. Jangan membuat foto pengganti.
 
-Tiga sentuhan halus yang menambah kehidupan tanpa menambah loop dekoratif.
+### 4. Satu kabar · `Kabar`
 
-- **Tekstur kertas:** panel surat memakai grain halus (SVG inline, blend multiply) agar terasa seperti kertas. Statis, di bawah teks, tanpa mengubah kontras.
-- **Cahaya lilin:** saat lilin menyala, area lilin sedikit hangat; saat ditiup memudar. Di `prefers-reduced-motion` perubahannya langsung.
-- **Pilihan diingat:** pilihan Kabar disimpan lokal dan tampil lagi saat dibuka ulang, tanpa jaringan.
+Tampilkan pertanyaan dan tiga pilihan: Ketenangan, Keberanian, Keberuntungan. Biarkan tombol turun baris bila perlu. Sebelum ada pilihan, area pesan kosong. Beri garis bawah dan `aria-pressed="true"` pada pilihan aktif. Tampilkan satu pesan terkait di `aria-live="polite"`. Pilihan valid yang tersimpan lokal mendapat penanda yang sama saat kartu dibuka lagi.
 
-## Fase 10: Balasan personal, visualizer, dan berbagi
+### 5. Satu cahaya terakhir · `Candle`
 
-Tiga hal yang membuat kartu terasa bisa dijawab dan dibagikan, tanpa dependency baru.
+Di sini komposisi beralih ke tengah. Gambar satu lilin ramping, nyala amber, dan stempel kecil `31.12`. Saat “Tiup lilin” ditekan, padamkan api dan cahaya, munculkan asap, lalu tampilkan pesan penutup. Confetti hanya pada tiupan pertama. “Nyalakan lagi” mengembalikan api tanpa mengulang perayaan.
 
-- **Tulis pesanmu:** kolom opsional di panel balas, gaya surat, tanpa border tebal. Isinya digabung ke pesan WhatsApp; draft diingat di perangkat.
-- **Visualizer musik:** lima batang amber tipis di dekat tombol musik, mengikuti pita frekuensi lagu. Hanya bergerak saat musik memutar; jeda atau reduced-motion membuatnya diam.
-- **Bagikan kartu:** satu tombol di sebelah kirim. Web Share di ponsel, salin tautan di desktop, dan tautan cadangan bila keduanya tidak tersedia. Tautan yang dibagikan tanpa `?preview`.
+### 6. Balas ke Dodi · `WaReply`
 
-## Copy voice
+Garis lipatan amplop kecil di atas judul menandai tempat membalas. Label tetap terlihat di atas kolom opsional. Kolom rata kiri dan polos, tanpa gambar di area ketik. Pertahankan batas karakter dan draf lokal. Pesan kosong memakai teks bawaan pengirim. WhatsApp hanya terbuka setelah tautannya dipilih.
 
-- Bahasa Indonesia, akrab, langsung.
-- Detail nyata dari pengirim, bukan kalimat ucapan generik.
-- Tidak ada em dash. Tidak ada buzzword. Tidak ada emoji dekoratif.
-- Placeholder ditulis jelas: `[PESAN DARI PENGIRIM]`, `[FOTO 1]`, `[CAPTION 1]`.
+“Bagikan kartu” adalah aksi sekunder. Gunakan Web Share, lalu salin tautan bila tidak tersedia, lalu tampilkan tautan untuk disalin manual. Buang parameter pratinjau dan hash. Beri umpan balik yang bisa dibaca pembaca layar. Membatalkan panel berbagi bukan kegagalan.
 
-## Yang tidak dipakai
+## Interaksi dan gerak
 
-- Balon, kue kartun, confetti di seluruh halaman.
-- Gradien ungu, glassmorphism, glow di semua kartu.
-- Bento grid, fake terminal, badge dekoratif.
-- Animasi fade-up di setiap elemen.
-- Statistik atau testimoni palsu. Ini kartu personal, bukan landing page.
+- **Kontrol:** bidang sentuh minimal 44 × 44 px. Aksi utama memakai bidang ivory dan teks ink di malam hari. Aksi sekunder memakai garis ivory dan label. Saat diarahkan, tebalkan garis ke dalam tanpa menggeser isi. Fokus keyboard berupa outline solid 2 px, offset 3 px, amber di malam hari dan ink di kertas. Jangan memakai garis doodle sebagai satu-satunya indikator fokus.
+- **Kedatangan:** saat hitung mundur habis, angka timer keluar 280 ms, tanggal bergerak 700 ms, meteor melintas 1,4 detik dan titik amber berdenyut sekali. Jeda masuk antarelemen status 120 ms. Jika langsung datang pada hari H, lewati keluarnya timer. Jangan menahan klik, fokus, atau gulir.
+- **Surat:** buka 600 ms, tutup 400 ms, mengikuti `src/lib/letter.ts`. Gunakan `clip-path` agar bentuk huruf tidak berubah. Coretan ikut kertas, tidak menunggu animasi menggambar satu per satu.
+- **Musik:** gerak mengikuti irama hanya pada api yang menyala dan visualizer selama lagu diputar. Hentikan saat dijeda. Bintang, selotip, dan garis pena tidak bergoyang.
+- **`prefers-reduced-motion: reduce`:** tampilkan hasil akhir langsung. Tanpa gerak tanggal, meteor melintas, transformasi segel, asap bergerak, partikel, denyut api atau visualizer bergerak. Status, pesan dan semua kontrol tetap tersedia.
 
-## Alasan keputusan (R-31)
+## Pemeriksaan saat implementasi
 
-- Navy: malam terakhir tahun adalah panggungnya; warna terang akan memecah suasana.
-- Ivory: surat harus terasa seperti kertas yang bisa disentuh, bukan UI.
-- Amber: satu sumber cahaya, satu aksen; dipakai di api dan fokus.
-- Fraunces: huruf surat, bukan huruf produk.
-- Instrument Sans: label dan body tetap jelas di ponsel.
-- Satu kolom: kartu dibaca seperti surat, bukan dashboard.
-- Motion terbatas: setiap gerak menandai momen, bukan mengisi ruang.
+- [ ] Uji `before`, `today`, `after`, pergantian tengah malam WIB, serta pratinjau. Membuka dan menutup surat tidak mengulang kedatangan.
+- [ ] Pada 320, 375, 768 dan 1440 px serta zoom 200%, oval tidak memotong angka, tombol dan label tidak bertumpuk, halaman tidak bergulir ke samping.
+- [ ] Uji Tab, Enter, Space pada tombol, fokus kembali setelah menutup surat, serta pembaca layar. Lepas semua SVG dekoratif: isi dan urutan tindakan harus tetap jelas.
+- [ ] Periksa warna hasil render termasuk tekstur, transparansi dan status aktif. Minimum 4,5:1 untuk teks biasa, 3:1 untuk teks besar, batas kontrol penting dan fokus.
+- [ ] Uji tanpa animasi, tanpa audio, saat foto gagal, dan saat penyimpanan atau berbagi tidak tersedia. Pesan kesalahan berbahasa Indonesia dan memberi langkah berikutnya.
+- [ ] Ambil teks, caption dan foto dari pengirim melalui `src/content/`. Jangan menambah kenangan, ucapan generik, emoji dekoratif, atau tanda pisah panjang.
+- [ ] Tanggal tetap teks utama untuk LCP. Font dan gambar lokal, foto di bawah lipatan dimuat secara lazy, tanpa pustaka gambar baru atau permintaan pihak ketiga saat halaman dibuka. Target JS awal di bawah 150 KB gzip.
