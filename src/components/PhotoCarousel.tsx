@@ -10,6 +10,7 @@
  */
 import { useEffect, useRef, useState } from 'react'
 import type { Photo } from '../content/types'
+import { useActivePhoto } from '../hooks/useActivePhoto'
 import { PhotoFrame } from './PhotoFrame'
 
 type Props = {
@@ -24,6 +25,7 @@ export function PhotoCarousel({ photos }: Props) {
   const [canPrev, setCanPrev] = useState(false)
   const [canNext, setCanNext] = useState(photos.length > 1)
   const trackRef = useRef<HTMLUListElement>(null)
+  const activeIndex = useActivePhoto(trackRef, photos.length)
 
   useEffect(() => {
     const track = trackRef.current
@@ -80,7 +82,9 @@ export function PhotoCarousel({ photos }: Props) {
               key={photo.id}
               aria-roledescription="slide"
               aria-label={`Foto ${index + 1} dari ${photos.length}`}
-              className="photo-card shrink-0 transition-transform duration-300 ease-out hover:-translate-y-1"
+              className={`photo-card shrink-0 transition-transform duration-300 ease-out hover:-translate-y-1 ${
+                index === activeIndex ? 'photo-card--drift' : ''
+              }`}
             >
               <PhotoFrame photo={photo} index={index} />
             </li>

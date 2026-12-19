@@ -740,6 +740,46 @@ Di luar lingkup: A (navigasi scene), E (satu bintang di akhir, butuh teks), F (k
 
 **Dependensi:** Phase 8 (panel balas) dan Phase 9 (persistensi lokal).
 
+## Phase 11: Gestur tiup dan drift foto
+
+**Status:** 2026-12-17. Kode selesai. Lint, typecheck, test (129), dan build lulus; render headless Chrome menunjukkan tepat satu kartu ber-drift. Verifikasi browser manual (swipe di api dan geser korsel) pending di perangkat.
+
+**Tujuan:** Memberi kartu rasa sentuh. Meniup lilin lewat gestur geser ke atas di api, dan gerak Ken Burns halus pada foto aktif. Tanpa dependency baru.
+
+### Ruang lingkup
+
+- **F1 Gestur tiup.** Di scene lilin, geser ke atas di api memadamkan lilin, melengkapi tombol "Tiup lilin" yang tetap menjadi kontrol utama dan aksesibel. Logika murni `src/lib/blow.ts` (diuji TDD, 8 kasus), hook `src/hooks/useBlowGesture.ts`, dan `touch-none` agar swipe tidak menggulir halaman.
+- **F2 Drift foto.** Foto paling depan di korsel ber-drift Ken Burns (zoom 1 ke 1.05, 12 detik, alternate). Satu elemen, hanya di `prefers-reduced-motion: no-preference`. Logika indeks `src/lib/active.ts` (diuji TDD, 5 kasus), hook `src/hooks/useActivePhoto.ts`, kelas `photo-card--drift`.
+
+### Keputusan yang disetujui
+
+- D1 Goyangan HP (DeviceMotion): tidak masuk fase ini; jadi follow-up.
+- D2 Drift Ken Burns: masuk, dengan catatan pengecualian ambient di DESIGN.md.
+- D3 Chime: ditunda; jadi follow-up.
+
+### Follow-up (di luar fase ini)
+
+- Goyangan HP (DeviceMotion) untuk meniup lilin.
+- Chime pendek di momen kunci (surat terbuka dan lilin ditiup).
+
+### Global Constraints
+
+- Vite 8 / React 19 / TS strict; dilarang `any` dan `@ts-ignore`.
+- Tanpa dependency npm baru; JS awal < 150 KB gzip.
+- File source < 250 baris, header wajib.
+- Layer `app -> section -> component -> hook/lib`; logika murni di `src/lib` diuji TDD.
+- `prefers-reduced-motion` dihormati; keyboard dan fokus tetap; tap target >= 44px.
+- Copy penerima Bahasa Indonesia; tanpa em dash; tanpa emoji dekoratif.
+
+### Acceptance
+
+- Tiup lilin bekerja lewat keyboard (tombol), swipe mouse, dan swipe sentuh; halaman tidak ikut menggulir saat swipe di api.
+- Drift hanya pada satu foto aktif; statis di reduced-motion; tidak menambah overflow 320 sampai 1440.
+- `npm run lint`, `typecheck`, `test`, `build` lulus; tanpa error console.
+- Delivery Gate antislop PASS.
+
+**Dependensi:** Phase 10 dan komponen lilin serta korsel yang sudah ada.
+
 ## Phase 12: Redesign Doodle Art
 
 **Tujuan:** menerapkan arah doodle art di DESIGN.md ke UI tanpa mengubah perilaku kartu: tiga state waktu, hitung mundur, surat, foto, Kabar, lilin, musik, balasan, dan bagikan tetap bekerja.

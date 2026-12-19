@@ -154,6 +154,12 @@ Satu tombol "Bagikan kartu" memakai Web Share API bila tersedia, lalu clipboard,
 **FR-21 Visualizer musik (Phase 10 selesai)**
 Saat musik berputar, lima batang kecil mengikuti pita frekuensi lagu di dekat kontrol musik. Bergerak hanya saat musik aktif; saat jeda atau `prefers-reduced-motion` ia statis dan tidak menambah loop.
 
+**FR-22 Gestur tiup (Phase 11 selesai)**
+Di scene lilin, geser ke atas di api memadamkan lilin; tombol "Tiup lilin" tetap kontrol utama dan aksesibel. Swipe memakai ambang perpindahan, kecepatan, dan durasi (diuji TDD, 8 kasus). `touch-action: none` menahan scroll halaman selama swipe. Di `prefers-reduced-motion` gestur tetap bekerja karena meniup adalah perubahan state, bukan motion.
+
+**FR-23 Drift Ken Burns foto aktif (Phase 11 selesai)**
+Foto paling depan di korsel ber-drift Ken Burns halus (zoom 1 ke 1.05, 12 detik, alternate), hanya satu elemen, hanya di `prefers-reduced-motion: no-preference`, dan statis saat reduced-motion. Indeks foto aktif ditentukan IntersectionObserver dengan `pickMostVisible` (diuji TDD, 5 kasus).
+
 ## 10. Non-functional requirements
 
 **Performance**
@@ -222,3 +228,5 @@ Saat musik berputar, lima batang kecil mengikuti pita frekuensi lagu di dekat ko
 ## 13. Di luar scope
 
 Buku tamu, backend, unggah foto oleh pengunjung, video, 3D, pembayaran, analytics, dan halaman publik tambahan.
+
+Ide lanjutan (di luar fase 11): goyangan HP (DeviceMotion) untuk meniup lilin, dan chime pendek di momen kunci (surat terbuka dan lilin ditiup).

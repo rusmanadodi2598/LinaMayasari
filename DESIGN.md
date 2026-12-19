@@ -95,7 +95,7 @@ Fokus berpindah ke awal surat. “Tutup surat” mengembalikan fokus ke tombol p
 
 ### 3. Foto kenangan · `Photos`, `PhotoCarousel`, `PhotoFrame`
 
-Pertahankan korsel horizontal bergaya deretan sampul, rasio foto 4:5, bingkai gading, caption di bawah. Tambahkan selotip gambar tangan pada sudut bingkai pertama. Jangan menutupi wajah atau mewarnai ulang foto. Panah navigasi berada di tepi layar, sejajar tengah foto, dengan batas tombol yang jelas. Coretan dekoratif tidak boleh menyerupai panah navigasi.
+Pertahankan korsel horizontal bergaya deretan sampul, rasio foto 4:5, bingkai gading, caption di bawah. Tambahkan selotip gambar tangan pada sudut bingkai pertama. Jangan menutupi wajah atau mewarnai ulang foto. Foto paling depan boleh ber-drift Ken Burns halus (zoom 1 ke 1.05, 12 detik, alternate); ini pengecualian ambient seperti denyut beat: satu elemen, hanya `prefers-reduced-motion: no-preference`, dan statis saat reduced-motion. Panah navigasi berada di tepi layar, sejajar tengah foto, dengan batas tombol yang jelas. Coretan dekoratif tidak boleh menyerupai panah navigasi.
 
 Geser bebas di ponsel, satu halaman per klik panah. Hanya jalur foto yang bergulir horizontal. Pertahankan ruang foto selama memuat, gunakan `alt` asli dan tampilkan keterangan pengganti bila gambar gagal. Jangan membuat foto pengganti.
 
@@ -105,7 +105,7 @@ Tampilkan pertanyaan dan tiga pilihan: Ketenangan, Keberanian, Keberuntungan. Bi
 
 ### 5. Satu cahaya terakhir · `Candle`
 
-Di sini komposisi beralih ke tengah. Gambar satu lilin ramping, nyala amber, dan stempel kecil `31.12`. Saat “Tiup lilin” ditekan, padamkan api dan cahaya, munculkan asap, lalu tampilkan pesan penutup. Confetti hanya pada tiupan pertama. “Nyalakan lagi” mengembalikan api tanpa mengulang perayaan.
+Di sini komposisi beralih ke tengah. Gambar satu lilin ramping, nyala amber, dan stempel kecil `31.12`. Saat “Tiup lilin” ditekan atau api digeser ke atas, padamkan api dan cahaya, munculkan asap, lalu tampilkan pesan penutup. Confetti hanya pada tiupan pertama. “Nyalakan lagi” mengembalikan api tanpa mengulang perayaan.
 
 ### 6. Balas ke Dodi · `WaReply`
 
@@ -130,3 +130,8 @@ Garis lipatan amplop kecil di atas judul menandai tempat membalas. Label tetap t
 - [ ] Uji tanpa animasi, tanpa audio, saat foto gagal, dan saat penyimpanan atau berbagi tidak tersedia. Pesan kesalahan berbahasa Indonesia dan memberi langkah berikutnya.
 - [ ] Ambil teks, caption dan foto dari pengirim melalui `src/content/`. Jangan menambah kenangan, ucapan generik, emoji dekoratif, atau tanda pisah panjang.
 - [ ] Tanggal tetap teks utama untuk LCP. Font dan gambar lokal, foto di bawah lipatan dimuat secara lazy, tanpa pustaka gambar baru atau permintaan pihak ketiga saat halaman dibuka. Target JS awal di bawah 150 KB gzip.
+
+## Fase 11: Gestur tiup dan drift foto
+
+- **Gestur tiup:** di scene lilin, geser ke atas di api memadamkan lilin tanpa menggulir halaman (`touch-action: none`). Tombol "Tiup lilin" tetap kontrol utama untuk keyboard dan pembaca layar; gestur tetap bekerja di reduced-motion karena tiup adalah perubahan state, bukan motion.
+- **Drift foto:** foto paling depan di korsel ber-drift Ken Burns halus (zoom 1 ke 1.05, 12 detik, alternate). Satu elemen saja; hanya aktif di `prefers-reduced-motion: no-preference`.
