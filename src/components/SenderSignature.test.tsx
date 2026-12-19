@@ -34,5 +34,9 @@ for (const name of CASES) {
     it('tidak berisi NaN', () => {
       expect(markup).not.toContain('NaN')
     })
+
+    it('memakai warna ivory untuk latar malam', () => {
+      expect(markup).toContain('text-ivory')
+    })
   })
 }

@@ -42,6 +42,10 @@ for (const [state, reduced] of CASES) {
       expect(markup).toContain('text-ink')
     })
 
+    it('piringan amber menutup loop doodle', () => {
+      expect(markup).toContain('var(--color-amber) 77%')
+    })
+
     it('tidak berisi NaN', () => {
       expect(markup).not.toContain('NaN')
     })

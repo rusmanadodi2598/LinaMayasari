@@ -18,7 +18,7 @@ export type LetterSealProps = {
 
 const HALF = 'absolute inset-0'
 const AMBER_FIELD = {
-  background: 'radial-gradient(circle, var(--color-amber) 61%, transparent 62%)',
+  background: 'radial-gradient(circle, var(--color-amber) 77%, transparent 79%)',
 }
 
 export function sealDurations(reduced: boolean) {

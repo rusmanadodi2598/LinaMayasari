@@ -68,10 +68,10 @@ export function Letter({ isOpen, sectionRef }: Props) {
       hidden={hidden}
       tabIndex={-1}
       aria-labelledby="letter-title"
-      className="relative border-y border-amber/20 bg-ivory text-ink"
+      className="relative border-y border-ivory/10 bg-ink text-ivory"
     >
-      <SceneSeam edge="top" tone="shade" />
-      <SceneSeam edge="bottom" tone="shade" />
+      <SceneSeam edge="top" tone="warm" />
+      <SceneSeam edge="bottom" tone="warm" />
       <m.div
         initial={false}
         animate={open}
@@ -84,7 +84,6 @@ export function Letter({ isOpen, sectionRef }: Props) {
           variants={paper}
           className="relative origin-top px-6 py-16 sm:px-10 sm:py-24"
         >
-          <div className="paper-grain" aria-hidden="true" />
           <div className="relative z-10">
             <LetterSeal open={open} reduced={reduced} />
 
@@ -95,7 +94,7 @@ export function Letter({ isOpen, sectionRef }: Props) {
               >
                 {card.greeting}
               </h2>
-              <div className="mt-8 space-y-5 text-base leading-relaxed text-ink/80">
+              <div className="mt-8 space-y-5 text-base leading-relaxed text-ivory/80">
                 {card.paragraphs.map((paragraph) => (
                   <p key={paragraph}>{paragraph}</p>
                 ))}
