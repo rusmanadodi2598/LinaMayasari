@@ -50,5 +50,5 @@ Phase 12A sudah menyiapkan `DoodleTape` dan `DoodleArrow`, tetapi belum dipakai 
 ## Kontras
 
 - Caption `text-ink/70` di atas ivory: dihitung ulang dengan `contrast-check.py` saat QA; target >= 4,5:1.
-- Panah: ikon dekoratif di dalam tombol ber-`aria-label`; batas tombol `border-ivory/30` di atas ink dan ikon `text-ivory` tetap terbaca.
+- Panah: ikon dekoratif di dalam tombol ber-`aria-label`; batas tombol `border-ivory/40` di atas ink 3,42:1 (di atas 3:1 untuk batas kontrol) dan ikon `text-ivory` tetap terbaca.
 - Selotip dekoratif dan `aria-hidden`, boleh di bawah 3:1.

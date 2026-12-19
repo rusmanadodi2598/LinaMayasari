@@ -42,6 +42,7 @@ describe('PhotoCarousel dengan beberapa foto', () => {
   it('kontainer panah memakai kelas photo-arrows dan tombol tetap 44 px', () => {
     expect(markup).toContain('photo-arrows')
     expect(markup).toContain('h-11 w-11')
+    expect(markup).toContain('border-ivory/40')
     expect(markup).toContain('aria-label="Foto sebelumnya"')
     expect(markup).toContain('aria-label="Foto berikutnya"')
   })

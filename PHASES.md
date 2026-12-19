@@ -843,7 +843,7 @@ Di luar lingkup: A (navigasi scene), E (satu bintang di akhir, butuh teks), F (k
 **Files:** ubah `src/components/PhotoFrame.tsx`, `src/components/PhotoCarousel.tsx`, `src/index.css`; tambah `src/components/PhotoFrame.test.tsx`, `src/components/PhotoCarousel.test.tsx`; ubah `PHASES.md`, `DESIGN.md`, `PRD.md`.
 
 - [x] Selotip `DoodleTape` (pena ivory, miring 6°) di sudut kiri atas bingkai foto pertama saja, di tepi bingkai bukan di atas foto; track korsel diberi `pt-8` agar tidak terpotong.
-- [x] Tombol panah korsel memakai `DoodleArrow` (kiri dicerminkan) di dalam tombol 44 px berbatas jelas; kontainer panah sejajar tengah foto lewat `.photo-arrows` dan `--photo-card-w`.
+- [x] Tombol panah korsel memakai `DoodleArrow` (kiri dicerminkan) di dalam tombol 44 px berbatas jelas; kontainer panah sejajar tengah foto lewat `.photo-arrows` dan `--photo-card-w`; batas tombol dinaikkan ke `border-ivory/40` (3,42:1 di atas ink).
 - [x] Caption Instrument Sans 14 px, line-height 1,5, tanpa doodle tambahan.
 - [x] `npm run lint`, `typecheck`, `test`, `build` lulus; QA browser 320 sampai 1440.
 

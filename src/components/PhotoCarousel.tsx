@@ -101,7 +101,7 @@ export function PhotoCarousel({ photos }: Props) {
             disabled={!canPrev}
             aria-label="Foto sebelumnya"
             aria-controls="galeri-foto"
-            className="pointer-events-auto flex h-11 w-11 cursor-pointer items-center justify-center border border-ivory/30 bg-ink/85 text-ivory shadow-[0_12px_30px_-12px_rgba(0,0,0,0.9)] transition-[color,border-color,opacity] hover:border-amber hover:text-amber disabled:pointer-events-none disabled:opacity-30"
+            className="pointer-events-auto flex h-11 w-11 cursor-pointer items-center justify-center border border-ivory/40 bg-ink/85 text-ivory shadow-[0_12px_30px_-12px_rgba(0,0,0,0.9)] transition-[color,border-color,opacity] hover:border-amber hover:text-amber disabled:pointer-events-none disabled:opacity-30"
           >
             <DoodleArrow className="h-5 w-6 -scale-x-100" />
           </button>
@@ -111,7 +111,7 @@ export function PhotoCarousel({ photos }: Props) {
             disabled={!canNext}
             aria-label="Foto berikutnya"
             aria-controls="galeri-foto"
-            className="pointer-events-auto flex h-11 w-11 cursor-pointer items-center justify-center border border-ivory/30 bg-ink/85 text-ivory shadow-[0_12px_30px_-12px_rgba(0,0,0,0.9)] transition-[color,border-color,opacity] hover:border-amber hover:text-amber disabled:pointer-events-none disabled:opacity-30"
+            className="pointer-events-auto flex h-11 w-11 cursor-pointer items-center justify-center border border-ivory/40 bg-ink/85 text-ivory shadow-[0_12px_30px_-12px_rgba(0,0,0,0.9)] transition-[color,border-color,opacity] hover:border-amber hover:text-amber disabled:pointer-events-none disabled:opacity-30"
           >
             <DoodleArrow className="h-5 w-6" />
           </button>
