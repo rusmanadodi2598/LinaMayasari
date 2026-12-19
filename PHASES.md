@@ -930,7 +930,7 @@ Di luar lingkup: A (navigasi scene), E (satu bintang di akhir, butuh teks), F (k
 
 **Tujuan:** memperkuat karakter buku sketsa sesuai mockup yang disetujui: tulisan tangan untuk label, coretan stabilo, polaroid & selotip bervariasi, cap pos, arsir, doodle margin, bibir amplop terbuka; plus cleanup atribusi pengirim menjadi satu.
 
-**Status:** Sebagian (15A sampai 15D selesai 2026-12-19; 15E dan 15F belum).
+**Status:** Sebagian (15A sampai 15E selesai 2026-12-19; 15F belum).
 
 | Sub-fase | Fokus | Status |
 |---|---|---|
@@ -938,7 +938,7 @@ Di luar lingkup: A (navigasi scene), E (satu bintang di akhir, butuh teks), F (k
 | 15B | Sampul & surat: hapus pengirim di footer, doodle margin, anotasi tombol, cap pos, drop cap, highlight, tanda tangan Caveat, arsir | Selesai |
 | 15C | Foto: polaroid miring, bayangan stiker, selotip bervariasi, stempel tanggal | Selesai |
 | 15D | Kabar: highlight kutipan, kartu shadow + sketsa kedua, nomor section | Selesai |
-| 15E | Gerak bibir amplop (`LETTER_FLAP_MS`) | Belum |
+| 15E | Gerak bibir amplop (`LETTER_FLAP_MS`) | Selesai |
 | 15F | Dokumen & QA rilis lanjutan | Belum |
 
 **Dokumen:** `docs/superpowers/specs/2026-12-19-doodle-advanced-design.md`, `docs/superpowers/plans/2026-12-19-doodle-advanced.md`, `docs/doodle-art/mockup-advanced/`, screenshot `docs/doodle-art/screenshots/advanced-*.png`.
@@ -947,10 +947,12 @@ Di luar lingkup: A (navigasi scene), E (satu bintang di akhir, butuh teks), F (k
 - [x] 15B Sampul & surat (termasuk cleanup pengirim jadi satu: hanya tanda tangan surat)
 - [x] 15C Foto polaroid & selotip
 - [x] 15D Kabar & nomor section
-- [ ] 15E Bibir amplop
+- [x] 15E Bibir amplop
 - [ ] 15F Dokumen & QA rilis
 
 **Catatan cleanup yang sudah dikerjakan lebih awal:** footer `Hero` tidak lagi menampilkan "Dari Dodi Rusmana" (blok kanan dihapus); nama pengirim hanya di `SenderSignature`.
+
+**15E (selesai 2026-12-19):** `src/components/EnvelopeFlap.tsx` (svg `viewBox 140 110`: badan + bibir terpisah, isian `ink-2`, garis ivory, hati amber; pembungkus `m.div` memudar keluar 0,22 dtk di 0,34 dtk; kelas `envelope-flap` / `--open` diatur lewat CSS + dua `requestAnimationFrame` supaya transisi tetap jalan setelah section keluar dari `hidden`), `src/styles/motion.css` (`.envelope-flap` transform-box view-box, transform-origin 70px 24px, transisi buka 0,24 dtk, tutup 0,18 dtk + jeda 0,18 dtk), `src/sections/Letter.tsx` (flap sebelum kertas; kertas/body/shadow delay `FLAP_S`), `src/lib/letter.ts` (`LETTER_FLAP_MS = 240`, `LETTER_OPEN_TOTAL_MS = 840`), `src/App.tsx` (lompatan ke surat `behavior: 'instant'` agar flap terlihat), tes `EnvelopeFlap.test.tsx` + `letter.test.ts` + `Letter.test.tsx` (**315 tes / 26 file**). QA: rotasi sampel 0° → -36° → -68° → -88° → -105° (selesai ~348 ms), transform-origin `70px 24px`, amplop opacity 1 → 0 dalam ~450 ms, kertas `clip-path` 100% → 0% selesai di ~1,1 dtk, fokus pindah ke `#surat`, reduced-motion: opacity 0 & `inset(0%)` seketika tanpa flap; overflow 0 di 375; 0 error konsol; build 126,65 KB gzip.
 
 **15D (selesai 2026-12-19):** `src/sections/Kabar.tsx` (`DoodleHighlight` pada `card.kabar.questionHighlight` lewat `renderQuestion`; kartu pilihan `shadow-sticker-amber` + outline sketsa kedua lewat `before:`; `DoodleNumber` 04), `src/sections/{Letter,Candle,WaReply}.tsx` dan `src/components/PhotoCarousel.tsx` (nomor 02/03/05/06 di kiri judul, wrapper `hidden min-[480px]:inline-flex`), `src/content/{types,card}.ts` (`questionHighlight: 'harapkan'`), tes `Kabar.test.tsx`, `Letter.test.tsx`, `PhotoCarousel.test.tsx`, `Candle.test.tsx`, `WaReply.test.tsx`, `card.test.tsx` (**307 tes / 25 file**). QA: highlight `rgb(231, 180, 92)`; kartu memakai shadow amber 4px; `::before` border ivory 40% rotate -0,9°; nomor 02–06 tampil di desktop dan `display:none` di 375; 1 kartu + `stamp-in` setelah memilih; overflow 0; 0 error konsol; build 126,32 KB gzip.
 

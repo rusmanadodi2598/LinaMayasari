@@ -18,13 +18,14 @@ import { DoodlePostmark } from '../components/doodle/DoodlePostmark'
 import { DoodleSpark } from '../components/doodle/DoodleSpark'
 import { DoodleStar } from '../components/doodle/DoodleStar'
 import { DoodleUnderline } from '../components/doodle/DoodleUnderline'
+import { EnvelopeFlap } from '../components/EnvelopeFlap'
 import { LetterFrame } from '../components/LetterFrame'
 import { LetterSeal } from '../components/LetterSeal'
 import { SceneSeam } from '../components/SceneSeam'
 import { SenderSignature } from '../components/SenderSignature'
 import { card } from '../content/card'
 import { useLetterOpening } from '../hooks/useLetterOpening'
-import { LETTER_CLOSE_MS, LETTER_OPEN_MS } from '../lib/letter'
+import { LETTER_CLOSE_MS, LETTER_FLAP_MS, LETTER_OPEN_MS } from '../lib/letter'
 import { revealDelay } from '../lib/reveal'
 
 type Props = {
@@ -34,6 +35,7 @@ type Props = {
 
 const OPEN_S = LETTER_OPEN_MS / 1000
 const CLOSE_S = LETTER_CLOSE_MS / 1000
+const FLAP_S = LETTER_FLAP_MS / 1000
 
 function renderLead(paragraph: string, highlight: string) {
   const at = highlight ? paragraph.indexOf(highlight) : -1
@@ -66,8 +68,14 @@ export function Letter({ isOpen, sectionRef }: Props) {
   const open = isOpen ? 'open' : 'closed'
 
   const cardShadow = {
-    closed: { boxShadow: '0 -2px 28px 0 rgba(10,16,28,0)' },
-    open: { boxShadow: '0 -2px 28px 0 rgba(10,16,28,0.22)' },
+    closed: {
+      boxShadow: '0 -2px 28px 0 rgba(10,16,28,0)',
+      transition: { duration: reduced ? 0 : CLOSE_S },
+    },
+    open: {
+      boxShadow: '0 -2px 28px 0 rgba(10,16,28,0.22)',
+      transition: { duration: reduced ? 0 : OPEN_S, delay: reduced ? 0 : FLAP_S },
+    },
   }
 
   const paper = {
@@ -79,7 +87,11 @@ export function Letter({ isOpen, sectionRef }: Props) {
     open: {
       clipPath: 'inset(0% 0% 0% 0%)',
       y: 0,
-      transition: { duration: reduced ? 0 : OPEN_S, ease: [0.22, 1, 0.36, 1] as const },
+      transition: {
+        duration: reduced ? 0 : OPEN_S,
+        delay: reduced ? 0 : FLAP_S,
+        ease: [0.22, 1, 0.36, 1] as const,
+      },
     },
   }
 
@@ -90,7 +102,7 @@ export function Letter({ isOpen, sectionRef }: Props) {
       y: 0,
       transition: {
         duration: reduced ? 0 : 0.5,
-        delay: reduced ? 0 : 0.1,
+        delay: reduced ? 0 : FLAP_S + 0.1,
         ease: [0.22, 1, 0.36, 1] as const,
       },
     },
@@ -113,6 +125,7 @@ export function Letter({ isOpen, sectionRef }: Props) {
         variants={cardShadow}
         className="relative z-10 mx-auto max-w-2xl"
       >
+        <EnvelopeFlap open={open} reduced={reduced} />
         <DoodleHatch className="absolute top-[46%] -left-20 hidden w-[112px] rotate-[-5deg] text-amber opacity-70 min-[1024px]:block" />
         <DoodlePostmark className="absolute -top-14 right-3 w-[98px] rotate-[-8deg] text-amber opacity-85 md:-top-20 md:-right-5 md:w-[152px]" />
         <DoodlePostlines className="pointer-events-none absolute -top-5 right-[112px] hidden w-[64px] rotate-[3deg] text-amber opacity-60 md:block md:right-[164px] md:w-[74px]" />

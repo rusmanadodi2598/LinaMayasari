@@ -4,7 +4,7 @@
 
 **Tanggal:** 31 Desember 2026, 00.00 WIB (`Asia/Jakarta`)
 
-**Status:** Gaya doodle art disetujui. Hitung mundur wajib dipertahankan. Phase 12A sampai 12F selesai: sampul, surat (versi malam), galeri foto, Kabar, lilin, dan balasan sudah memakai doodle; QA rilis lulus (`docs/qa/2026-12-19-12f-release.md`). Phase 13 menghidupkan gerak doodle; Phase 14 menghidupkan amplop. Phase 15 (doodle lanjutan: tulisan tangan, polaroid, cap pos, arsir, bibir amplop) arahnya disetujui lewat mockup dan sedang berjalan (**15A–15D selesai**); spesifikasi di `docs/superpowers/specs/2026-12-19-doodle-advanced-design.md`. Perilaku kartu tetap mengacu ke [PRD.md](PRD.md); riwayat pengerjaan ada di [PHASES.md](PHASES.md).
+**Status:** Gaya doodle art disetujui. Hitung mundur wajib dipertahankan. Phase 12A sampai 12F selesai: sampul, surat (versi malam), galeri foto, Kabar, lilin, dan balasan sudah memakai doodle; QA rilis lulus (`docs/qa/2026-12-19-12f-release.md`). Phase 13 menghidupkan gerak doodle; Phase 14 menghidupkan amplop. Phase 15 (doodle lanjutan: tulisan tangan, polaroid, cap pos, arsir, bibir amplop) arahnya disetujui lewat mockup dan sedang berjalan (**15A–15E selesai**); spesifikasi di `docs/superpowers/specs/2026-12-19-doodle-advanced-design.md`. Perilaku kartu tetap mengacu ke [PRD.md](PRD.md); riwayat pengerjaan ada di [PHASES.md](PHASES.md).
 
 ## Konsep
 
@@ -117,7 +117,7 @@ Blok balasan dibingkai bingkai sketsa ivory (`DoodleFrame`) dan dibuka dengan am
 
 - **Kontrol:** bidang sentuh minimal 44 × 44 px. Aksi utama memakai bidang ivory dan teks ink di malam hari. Aksi sekunder memakai garis ivory dan label. Saat diarahkan, tebalkan garis ke dalam tanpa menggeser isi. Fokus keyboard berupa outline solid 2 px, offset 3 px, warna amber. Jangan memakai garis doodle sebagai satu-satunya indikator fokus.
 - **Kedatangan:** saat hitung mundur habis, angka timer keluar 280 ms, tanggal bergerak 700 ms, meteor melintas 1,4 detik dan titik amber berdenyut sekali. Jeda masuk antarelemen status 120 ms. Jika langsung datang pada hari H, lewati keluarnya timer. Jangan menahan klik, fokus, atau gulir.
-- **Surat:** buka 600 ms, tutup 400 ms, mengikuti `src/lib/letter.ts`. Gunakan `clip-path` agar bentuk huruf tidak berubah. Coretan ikut panel, tidak menunggu animasi menggambar satu per satu.
+- **Surat:** buka total 840 ms: bibir amplop kecil di tepi atas panel berputar 0° ke -105° dalam 240 ms (`LETTER_FLAP_MS`, sumbu 70/24 viewBox 140 x 110), lalu kertas naik 600 ms (`LETTER_OPEN_MS`) dengan `clip-path` agar bentuk huruf tidak berubah dan amplop kecil memudar (0,34 dtk, selesai sebelum 0,6 dtk). Tutup 400 ms: kertas melipat dulu, amplop muncul lagi dan bibirnya menutup menyusul (jeda 0,18 dtk). Reduced-motion: tanpa flap, kertas langsung terbuka. Coretan ikut panel, tidak menunggu animasi menggambar satu per satu.
 - **Musik:** gerak mengikuti irama hanya pada api yang menyala dan visualizer selama lagu diputar. Hentikan saat dijeda. Bintang, selotip, dan garis pena tidak bergoyang.
 - **`prefers-reduced-motion: reduce`:** tampilkan hasil akhir langsung. Tanpa gerak tanggal, meteor melintas, transformasi segel, asap bergerak, partikel, denyut api atau visualizer bergerak. Status, pesan dan semua kontrol tetap tersedia.
 
@@ -146,7 +146,7 @@ Animasi terasa seperti pena yang menggambar di kertas, bukan boneka yang melompa
 - **Bingkai dan siluet:** hanya naik halus lewat `.reveal`.
 - **Cap kartu:** kartu Kabar yang dipilih memakai `stamp-in` 0,34 detik (1,06 → 0,98 → 1 dengan sedikit putaran). Tanpa `fill-mode` agar transform inline framer-motion (animasi keluar) tidak tertahan.
 - **Sapuan kecil:** panah tombol utama dan panah galeri bergeser 2–4 px saat hover; kartu foto miring 0,5° dan terangkat saat hover; kartu Kabar miring 0,6° saat hover dan mengecil saat ditekan.
-- **Gulir halus:** `scroll-behavior: smooth` hanya di `prefers-reduced-motion: no-preference`, sehingga buka surat dan lompatan fokus terasa mengalir.
+- **Gulir halus:** `scroll-behavior: smooth` hanya di `prefers-reduced-motion: no-preference`. Pengecualian: lompatan ke surat saat "Buka surat" memakai `behavior: 'instant'` agar bibir amplop dan kertas naik terlihat langsung, bukan tertutup gulir.
 - **Jeda masuk:** delay bertingkat lewat variabel CSS `--reveal-delay` (`revealDelay(ms)`), mis. spark 0 ms, judul 80 ms, bawah judul 200 ms, pilihan 220 ms, kartu foto 70 ms per indeks.
 
 ## Fase 14: Kotak surat hidup
@@ -155,7 +155,7 @@ Animasi terasa seperti pena yang menggambar di kertas, bukan boneka yang melompa
 - **Sentuhan:** saat penunjuk diarahkan ke pembungkus `.envelope-live`, amplop melompat kecil sekali (`envelope-hop` 0,7 detik: naik 5 px, ayun kiri-kanan) lalu kembali bergoyang. Di layar sentuh tanpa hover, goyangan tetap terlihat.
 - **Goresan tidak bentrok:** path amplop tetap memakai `doodle-line` + `pathLength=1` untuk garis pena saat terlihat; animasi transform berada di grup dalam, jadi tidak bertabrakan dengan `reveal` di svg.
 
-## Fase 15: Doodle lanjutan (15A sampai 15D selesai; 15E dan 15F menyusul)
+## Fase 15: Doodle lanjutan (15A sampai 15E selesai; 15F menyusul)
 
 Detail lengkap ada di `docs/superpowers/specs/2026-12-19-doodle-advanced-design.md`; rencana kerja di `docs/superpowers/plans/2026-12-19-doodle-advanced.md`; mockup di `docs/doodle-art/mockup-advanced/index.html`.
 

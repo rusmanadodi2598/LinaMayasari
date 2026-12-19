@@ -43,6 +43,12 @@ describe('Letter', () => {
     expect(markup).toContain('font-hand')
   })
 
+  it('menampilkan amplop kecil yang bibirnya terbuka sebelum surat naik', () => {
+    expect(markup).toContain('M12 30Q70 26 128 30L130 92Q70 97 10 92Z')
+    expect(markup).toContain('M12 30Q70 27 128 30L73 62Q70 65 67 62Z')
+    expect(markup).toContain('envelope-flap')
+  })
+
   it('menampilkan nomor section tulisan tangan 02', () => {
     expect(markup).toContain('>02<')
   })

@@ -356,3 +356,17 @@
       envelope-float 4.4s ease-in-out 0.7s infinite;
   }
 }
+
+/* Bibir amplop kecil yang terbuka di atas panel surat (Phase 15E).
+   Sumbu putar di garis lipat atas (viewBox 140 x 110). */
+.envelope-flap {
+  transform-box: view-box;
+  transform-origin: 70px 24px;
+  /* Menutup: menyusul setelah kertas turun. Membuka: pakai aturan --open di bawah. */
+  transition: transform 0.18s ease-in-out 0.18s;
+}
+
+.envelope-flap--open {
+  transform: rotate(-105deg);
+  transition: transform 0.24s cubic-bezier(0.3, 0.7, 0.3, 1);
+}

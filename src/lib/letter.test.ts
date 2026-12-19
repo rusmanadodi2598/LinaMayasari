@@ -9,7 +9,13 @@
  * @since     2026-12-07
  */
 import { describe, expect, it } from 'vitest'
-import { isLetterHidden, LETTER_CLOSE_MS, LETTER_OPEN_MS } from './letter'
+import {
+  isLetterHidden,
+  LETTER_CLOSE_MS,
+  LETTER_FLAP_MS,
+  LETTER_OPEN_MS,
+  LETTER_OPEN_TOTAL_MS,
+} from './letter'
 
 const cases: [string, boolean, boolean, boolean, boolean][] = [
   ['tertutup, tidak melipat, gerak penuh', false, false, false, true],
@@ -37,5 +43,12 @@ describe('durasi surat', () => {
     expect(LETTER_CLOSE_MS).toBeGreaterThanOrEqual(300)
     expect(LETTER_CLOSE_MS).toBeLessThanOrEqual(400)
     expect(LETTER_CLOSE_MS).toBeLessThan(LETTER_OPEN_MS)
+  })
+
+  it('flap amplop 200 sampai 300 ms dan total buka tetap di bawah 1 detik', () => {
+    expect(LETTER_FLAP_MS).toBeGreaterThanOrEqual(200)
+    expect(LETTER_FLAP_MS).toBeLessThanOrEqual(300)
+    expect(LETTER_OPEN_TOTAL_MS).toBe(LETTER_FLAP_MS + LETTER_OPEN_MS)
+    expect(LETTER_OPEN_TOTAL_MS).toBeLessThan(1000)
   })
 })
