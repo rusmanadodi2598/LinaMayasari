@@ -4,7 +4,7 @@
 
 **Tanggal:** 31 Desember 2026, 00.00 WIB (`Asia/Jakarta`)
 
-**Status:** Gaya doodle art disetujui. Hitung mundur wajib dipertahankan. Phase 12A sampai 12F selesai: sampul, surat (versi malam), galeri foto, Kabar, lilin, dan balasan sudah memakai doodle; QA rilis lulus (`docs/qa/2026-12-19-12f-release.md`). Phase 13 menghidupkan gerak doodle: garis digambar saat terlihat, kartu dicap, panah bergeser halus. Perilaku kartu tetap mengacu ke [PRD.md](PRD.md); riwayat pengerjaan ada di [PHASES.md](PHASES.md).
+**Status:** Gaya doodle art disetujui. Hitung mundur wajib dipertahankan. Phase 12A sampai 12F selesai: sampul, surat (versi malam), galeri foto, Kabar, lilin, dan balasan sudah memakai doodle; QA rilis lulus (`docs/qa/2026-12-19-12f-release.md`). Phase 13 menghidupkan gerak doodle; Phase 14 menghidupkan amplop. Phase 15 (doodle lanjutan: tulisan tangan, polaroid, cap pos, arsir, bibir amplop) arahnya sudah disetujui lewat mockup dan masih **draf**; spesifikasi di `docs/superpowers/specs/2026-12-19-doodle-advanced-design.md`. Perilaku kartu tetap mengacu ke [PRD.md](PRD.md); riwayat pengerjaan ada di [PHASES.md](PHASES.md).
 
 ## Konsep
 
@@ -154,3 +154,15 @@ Animasi terasa seperti pena yang menggambar di kertas, bukan boneka yang melompa
 - **Goyang pelan:** badan amplop (grup `envelope-body`, viewBox 52 x 42, sumbu putar 25/21) bergoyang `rotate -12,5° ↔ -7,5°` sambil naik sampai 1,6 px, periode 4,4 detik. Ini satu-satunya loop diam di sampul dan di blok balasan. Saat reduce, amplop diam pada kemiringan -10°.
 - **Sentuhan:** saat penunjuk diarahkan ke pembungkus `.envelope-live`, amplop melompat kecil sekali (`envelope-hop` 0,7 detik: naik 5 px, ayun kiri-kanan) lalu kembali bergoyang. Di layar sentuh tanpa hover, goyangan tetap terlihat.
 - **Goresan tidak bentrok:** path amplop tetap memakai `doodle-line` + `pathLength=1` untuk garis pena saat terlihat; animasi transform berada di grup dalam, jadi tidak bertabrakan dengan `reveal` di svg.
+
+## Fase 15: Doodle lanjutan (draf, arah disetujui lewat mockup)
+
+Detail lengkap ada di `docs/superpowers/specs/2026-12-19-doodle-advanced-design.md`; rencana kerja di `docs/superpowers/plans/2026-12-19-doodle-advanced.md`; mockup di `docs/doodle-art/mockup-advanced/index.html`.
+
+- **Atribusi pengirim satu kali:** nama pengirim hanya tampil di tanda tangan surat (`SenderSignature`). Footer sampul hanya status tanggal; tidak ada label "Dari …" lain di halaman.
+- **Tulisan tangan:** font Caveat (`--font-hand`) hanya untuk label pendek: nomor section, stempel tanggal, catatan pinggir, tanda tangan. Paragraf, caption panjang, dan judul tetap Fraunces / Instrument Sans.
+- **Coretan stabilo:** blok amber solid dengan teks ink (10,04:1), tepi miring bergerigi, dipakai di satu frasa surat dan satu kata kutipan Kabar.
+- **Kertas dan kolase:** polaroid berotasi bergantian, tiga motif selotip (amber garis, muted titik, ivory polos), bayangan stiker keras, outline sketsa kedua di kartu pilihan.
+- **Cap pos dan arsir:** cap pos bundar dengan teks netral "KARTU ULANG TAHUN · 31 · 12 · 2026 · 00.00 WIB" (tanpa nama kota) plus tiga garis gelombang; arsir hatching amber di sudut surat dan bawah ilustrasi sampul.
+- **Doodle pengisi:** busur putus-putus, bintang kecil, dan busur titik di margin sampul; disembunyikan di ponsel.
+- **Bibir amplop:** 240 ms flap terbuka sebelum kertas naik 600 ms saat "Buka surat"; reduced-motion tanpa flap.
