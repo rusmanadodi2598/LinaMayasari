@@ -1,7 +1,7 @@
 /**
  * @file      src/components/PhotoFrame.tsx
  * @for       Menampilkan satu foto kenangan atau placeholder-nya.
- * @uses      React, src/content/types.ts
+ * @uses      React, src/content/types.ts, src/components/doodle/DoodleTape.tsx
  * @reason    Menjaga bingkai, caption, dan fallback foto konsisten.
  * @author    Dodi Rusmana <rusmanadodi@kentangtech.com>
  * @layer     component
@@ -10,6 +10,7 @@
  */
 import { useState } from 'react'
 import type { Photo } from '../content/types'
+import { DoodleTape } from './doodle/DoodleTape'
 
 type Props = {
   photo: Photo
@@ -21,7 +22,10 @@ export function PhotoFrame({ photo, index }: Props) {
   const label = `[FOTO ${index + 1}]`
 
   return (
-    <figure className="flex h-full flex-col bg-ivory p-2 pb-3 text-ink">
+    <figure className="relative flex h-full flex-col bg-ivory p-2 pb-3 text-ink">
+      {index === 0 ? (
+        <DoodleTape className="absolute -top-6 left-6 w-20 -rotate-6 text-ivory" />
+      ) : null}
       <div className="aspect-[4/5] shrink-0 overflow-hidden bg-ink-2">
         {photo.src !== null && !failed ? (
           <img
