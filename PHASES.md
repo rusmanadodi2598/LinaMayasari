@@ -1037,3 +1037,26 @@ Di luar lingkup: A (navigasi scene), E (satu bintang di akhir, butuh teks), F (k
 - [x] Reduced motion: semua loop `animation-name: none`, angka `none`, konten opacity 1, overflow 0.
 - [x] Overflow horizontal 0 px di 320, 360, 375, 414, 768, 1024, 1366, 1440; 0 error konsol; 0 permintaan eksternal.
 - [x] antislop Delivery Gate (mode during): PASS; rincian di laporan QA.
+
+## Phase 19: Panel surat tidak bocor saat muat pertama + font siap sebelum render (selesai 2026-12-19)
+
+**Masalah 1 (amplop kecil dan cap pos mengintip):** di buka pertama dan refresh, panel surat sempat tampil ±400 ms lalu hilang. Probe DOM: cold load `#surat` dilepas dari `hidden` di 234 ms dan disembunyikan lagi di 595 ms; refresh 108 ms sampai 486 ms. Selama itu tinggi halaman melonjak 900 → 1862 px dan `EnvelopeFlap`, `DoodlePostlines`, serta `DoodlePostmark` terlihat di tepi bawah viewport (cap pos di y = 804 pada viewport 900 px). Saat menekan "Tutup surat", panel juga sempat tersembunyi satu frame lalu muncul lagi untuk melipat. Penyebab: `useLetterOpening` menganggap muat pertama sebagai "baru ditutup" dan menahan `closing=true` selama `LETTER_CLOSE_MS` (400 ms).
+
+**Masalah 2 (font berganti saat refresh):** frame pertama setelah refresh (117 ms) menampilkan judul `31.12` dengan font fallback (Fraunces belum siap), lalu pada 133 ms berganti ke Fraunces dan teks bergeser (CLS 0,0089).
+
+**Perbaikan:**
+- `src/lib/letter.ts`: tambah `shouldHoldLetterClose(wasOpen, isOpen, reduced)` yang hanya true saat surat berubah dari terbuka ke tertutup (dan bukan reduced-motion).
+- `src/hooks/useLetterOpening.ts`: status tahanan diturunkan saat render dari perubahan `isOpen` (state `{ prevOpen, closing }`), timer pelepas 400 ms tetap di effect. Muat pertama (`prevOpen` false) tidak menahan panel; menutup surat tetap menampilkan lipatan 400 ms tanpa kedip.
+- `src/lib/fonts.ts` (baru): `FONT_LOAD_QUERIES` (Fraunces 400, Fraunces italic 400, Instrument Sans 400, Caveat 400), `FONT_WAIT_TIMEOUT_MS = 400`, `waitForFonts(fonts, timeoutMs)` memakai Font Loading API dengan `Promise.race` batas waktu dan fallback aman bila font gagal.
+- `src/main.tsx`: `createRoot().render` dijalankan setelah `waitForFonts(document.fonts)` selesai.
+- Tes: `src/lib/letter.test.ts` +5 kasus `shouldHoldLetterClose`; `src/lib/fonts.test.ts` (baru) 10 tes (4 kueri, tanpa API, semua termuat, batas waktu, ditolak, batas default).
+
+**Files:** tambah `src/lib/fonts.ts`, `src/lib/fonts.test.ts`, `docs/superpowers/specs/2026-12-19-letter-leak-fix-design.md`, `docs/qa/2026-12-19-19-letter-leak-font.md`, screenshot `docs/doodle-art/screenshots/fix19-01-sampul-refresh-1366.png` dan `fix19-02-bawah-sebelum-sesudah.png`; ubah `src/lib/letter.ts`, `src/lib/letter.test.ts`, `src/hooks/useLetterOpening.ts`, `src/main.tsx`, `DESIGN.md`, `PRD.md`, `PHASES.md`.
+
+- [x] Gerbang statis: `npm run lint` 99 file lulus, `npm run typecheck` lulus, `npm test` **356 tes / 30 file** lulus, `npm run build` `index-BuGYrS1P.js` 390,85 kB (**127,30 kB gzip**), CSS `index-DgbTReP2.css` 58,75 kB (11,98 kB gzip).
+- [x] Probe DOM cold load & reload: `#surat` tetap `hidden` sepanjang 2,2 dtk (satu log `hidden: true`), `docH` tetap 900, `postmarkVisible: false`; refresh saat surat terbuka: `hidden: true`, `docH: 900`, `scrollY: 0`.
+- [x] Buka surat: `hidden: false`; cap pos `stamp-in` (skala 1,06 → `matrix(1)`); bibir amplop `70px 24px` berputar sampai -105°; paragraf reveal 1,00 (0,99 pada 1,4 dtk pertama). Tutup surat: 150 ms setelah klik `hidden: false`, `clip-path: inset(0% 0% 26,5%)` (melipat); `hidden` baru true ±390–400 ms setelah klik; buka lagi berhasil.
+- [x] Font: pada frame hero pertama (`document.fonts.status: loaded`, Fraunces/Caveat/Instrument Sans `check` true, `h1` fontFamily `"Fraunces Variable", Georgia, serif`); refresh cold 116 ms, reload 57–61 ms. Screencast refresh final: frame 83 ms sudah lengkap dan Fraunces, selisih antar frame berikutnya 0,02–0,04 (hanya loop); cold load: konten 188 ms lengkap, CLS 0.
+- [x] Reduced motion: buka surat 60 ms → `hidden: false`, `clip: inset(0%)`; tutup 60 ms → `hidden: true` (tanpa tahanan).
+- [x] Regresi: 0 `.reveal` di hero, 4 angka opacity 1 tanpa tick saat first paint, tick detik mulai setelah 1,2 dtk, loop Phase 17 utuh, reveal surat tetap bertahap, overflow 0 px di 320–1440, 0 error konsol, 0 permintaan eksternal.
+- [x] antislop Delivery Gate (mode during): PASS; rincian di laporan QA.

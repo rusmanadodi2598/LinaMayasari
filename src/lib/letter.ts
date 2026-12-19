@@ -19,3 +19,16 @@ export function isLetterHidden(isOpen: boolean, closing: boolean, reduced: boole
   if (reduced) return !isOpen
   return !isOpen && !closing
 }
+
+/**
+ * Panel surat hanya ditahan sesaat setelah ditutup dari keadaan terbuka.
+ * Muat pertama (surat belum pernah dibuka) tidak boleh memicu tahanan, supaya
+ * amplop kecil dan cap pos di atas panel tidak sempat terlihat lalu hilang.
+ */
+export function shouldHoldLetterClose(
+  wasOpen: boolean,
+  isOpen: boolean,
+  reduced: boolean,
+): boolean {
+  return wasOpen && !isOpen && !reduced
+}

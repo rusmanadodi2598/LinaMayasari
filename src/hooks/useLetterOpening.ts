@@ -9,25 +9,30 @@
  * @since     2026-12-07
  */
 import { useEffect, useState } from 'react'
-import { isLetterHidden, LETTER_CLOSE_MS } from '../lib/letter'
+import { isLetterHidden, LETTER_CLOSE_MS, shouldHoldLetterClose } from '../lib/letter'
 
 type LetterOpening = {
   hidden: boolean
 }
 
 export function useLetterOpening(isOpen: boolean, reduced: boolean): LetterOpening {
-  const [closing, setClosing] = useState(false)
+  const [state, setState] = useState({ prevOpen: isOpen, closing: false })
+
+  // Tahanan diturunkan saat render ketika isOpen berubah, bukan di effect:
+  // surat yang baru ditutup tidak sempat hilang satu frame lalu muncul lagi
+  // untuk melipat, dan muat pertama (prevOpen false) tidak pernah menahan.
+  if (state.prevOpen !== isOpen) {
+    setState({ prevOpen: isOpen, closing: shouldHoldLetterClose(state.prevOpen, isOpen, reduced) })
+  }
 
   useEffect(() => {
-    if (isOpen || reduced) {
-      setClosing(false)
-      return
-    }
+    if (!state.closing) return
 
-    setClosing(true)
-    const id = window.setTimeout(() => setClosing(false), LETTER_CLOSE_MS)
+    const id = window.setTimeout(() => {
+      setState((current) => ({ ...current, closing: false }))
+    }, LETTER_CLOSE_MS)
     return () => window.clearTimeout(id)
-  }, [isOpen, reduced])
+  }, [state.closing])
 
-  return { hidden: isLetterHidden(isOpen, closing, reduced) }
+  return { hidden: isLetterHidden(isOpen, state.closing, reduced) }
 }
