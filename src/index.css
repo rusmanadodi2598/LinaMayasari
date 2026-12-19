@@ -25,19 +25,16 @@
   --animate-glow-breathe: glow-breathe 4s ease-in-out infinite;
 }
 
-.photo-carousel {
-  --photo-card-w: clamp(11rem, 58vw, 18rem);
-}
-
-.photo-arrows {
-  top: 2.5rem;
-  height: calc((var(--photo-card-w) - 1rem) * 1.25);
-}
-
 .photo-track {
-  padding-left: 1.5rem;
-  padding-right: 1.5rem;
+  --photo-gap: 1.375rem;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - 2 * var(--photo-gap)) / 3);
+  gap: var(--photo-gap);
+  padding: 1.5rem 0 0.75rem;
+  overflow-x: auto;
   overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
   scrollbar-width: none;
 }
 
@@ -46,17 +43,19 @@
 }
 
 .photo-card {
-  width: var(--photo-card-w);
+  scroll-snap-align: start;
 }
 
-@media (min-width: 40rem) {
-  .photo-carousel {
-    --photo-card-w: clamp(15rem, 23vw, 17rem);
-  }
-
+@media (max-width: 940px) {
   .photo-track {
-    padding-left: max(0.5rem, calc((100% - 64rem) / 2));
-    padding-right: max(2.5rem, calc((100% - 64rem) / 2));
+    grid-auto-columns: calc((100% - var(--photo-gap)) / 2);
+  }
+}
+
+@media (max-width: 740px) {
+  .photo-track {
+    --photo-gap: 0.9375rem;
+    grid-auto-columns: min(83%, 19.0625rem);
   }
 }
 

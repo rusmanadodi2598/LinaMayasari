@@ -4,7 +4,7 @@
 
 **Tanggal:** 31 Desember 2026, 00.00 WIB (`Asia/Jakarta`)
 
-**Status:** Gaya doodle art disetujui. Hitung mundur wajib dipertahankan. Phase 12A sampai 12D selesai: sampul, surat (versi malam), dan foto sudah memakai doodle; section lain belum diubah. Perilaku kartu tetap mengacu ke [PRD.md](PRD.md); riwayat pengerjaan ada di [PHASES.md](PHASES.md).
+**Status:** Gaya doodle art disetujui. Hitung mundur wajib dipertahankan. Phase 12A sampai 12D selesai: sampul, surat (versi malam), dan galeri foto sudah memakai doodle; section lain belum diubah. Perilaku kartu tetap mengacu ke [PRD.md](PRD.md); riwayat pengerjaan ada di [PHASES.md](PHASES.md).
 
 ## Konsep
 
@@ -95,7 +95,7 @@ Fokus berpindah ke awal surat. “Tutup surat” mengembalikan fokus ke tombol p
 
 ### 3. Foto kenangan · `Photos`, `PhotoCarousel`, `PhotoFrame`
 
-Pertahankan korsel horizontal bergaya deretan sampul, rasio foto 4:5, bingkai gading, caption di bawah. Tambahkan selotip gambar tangan pada sudut bingkai pertama. Jangan menutupi wajah atau mewarnai ulang foto. Foto paling depan boleh ber-drift Ken Burns halus (zoom 1 ke 1.05, 12 detik, alternate); ini pengecualian ambient seperti denyut beat: satu elemen, hanya `prefers-reduced-motion: no-preference`, dan statis saat reduced-motion. Panah navigasi memakai panah doodle di dalam tombol berbatas jelas, berada di tepi layar, sejajar tengah foto. Coretan dekoratif tidak boleh menyerupai panah navigasi. Caption memakai line-height 1,5 tanpa hiasan tambahan.
+Korsel horizontal tiga bingkai per layar di desktop, dua di tablet, dan satu setengah kartu di ponsel; setiap kartu adalah bingkai kertas gading dengan foto 4:5, caption 15 px di bawah, dan berhenti pada tiap kartu saat digulir. Judul “Foto kenangan” memakai Fraunces dengan kata “kenangan” italic amber. Di kanan judul ada dua tombol bundar 44 px berisi panah doodle. Selotip amber bergerigi berada di tengah tepi atas bingkai pertama saja. Jangan menutupi wajah atau mewarnai ulang foto. Foto paling depan boleh ber-drift Ken Burns halus (zoom 1 ke 1.05, 12 detik, alternate); ini pengecualian ambient seperti denyut beat: satu elemen, hanya `prefers-reduced-motion: no-preference`, dan statis saat reduced-motion. Panah navigasi hanya tombol di baris judul; coretan dekoratif lain tidak boleh menyerupai panah navigasi.
 
 Geser bebas di ponsel, satu halaman per klik panah. Hanya jalur foto yang bergulir horizontal. Pertahankan ruang foto selama memuat, gunakan `alt` asli dan tampilkan keterangan pengganti bila gambar gagal. Jangan membuat foto pengganti.
 
