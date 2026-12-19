@@ -40,6 +40,7 @@ export const card = {
       alt: 'Potret close-up perempuan berhijab putih, tangan di dekat dagu, dengan tirai merah di latar belakang.',
       caption:
         'Di depan tirai merah itu, putihnya hijabmu jadi yang paling tenang menonjol. Tatapanmu menyimpan jeda yang sepertinya sengaja kamu rawat.',
+      dateLabel: '06 · 12 · 2026',
     },
     {
       id: 'foto-2',
@@ -49,6 +50,7 @@ export const card = {
       alt: 'Potret perempuan berhijab hitam di depan dinding hijau.',
       caption:
         'Hijau dinding dan hitam hijabmu bertemu rapi, seolah warna apa pun memang pantas kamu kenakan. Ada ketegasan di matamu yang bikin foto ini sulit dilewati begitu saja.',
+      dateLabel: '06 · 12 · 2026',
     },
     {
       id: 'foto-3',
@@ -58,6 +60,7 @@ export const card = {
       alt: 'Perempuan berhijab hitam memegang boneka Doraemon biru besar.',
       caption:
         'Boneka besar itu kamu peluk santai, dan justru di situ sisi paling menyenangkan darimu kelihatan. Serius di wajah, hangat di cara memeluknya.',
+      dateLabel: '06 · 12 · 2026',
     },
     {
       id: 'foto-4',
@@ -67,6 +70,7 @@ export const card = {
       alt: 'Potret perempuan berhijab biru dengan filter telinga kelinci dan kumis kucing.',
       caption:
         'Filter kelinci dan kumis kucing itu konyol, tapi kamu tetap punya cara membuat konyol jadi menggemaskan. Foto ini bikin orang yang melihatnya ikut tersenyum.',
+      dateLabel: '06 · 12 · 2026',
     },
     {
       id: 'foto-5',
@@ -76,6 +80,7 @@ export const card = {
       alt: 'Perempuan berhijab hitam dan topi camo memegang replika senapan di latar hijau.',
       caption:
         'Topi camo dan senapan replika itu membuat gayamu beda dari biasanya. Sisi berani yang jarang tampil, kali ini terlihat jelas.',
+      dateLabel: '06 · 12 · 2026',
     },
   ],
   closing:

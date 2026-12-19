@@ -65,12 +65,12 @@
 
 **Files:** `src/components/PhotoFrame.tsx`, `src/components/PhotoFrame.test.tsx`, `src/components/PhotoCarousel.tsx`, `src/components/PhotoCarousel.test.tsx`, `src/index.css` (jika perlu), `src/content/card.ts` (`dateLabel`).
 
-- [ ] `PhotoFrame`: figure polaroid padding `14px 14px 52px`, `box-shadow: var(--shadow-sticker)`.
-- [ ] Rotasi per indeks `[-2.6, 1.8, -1.1, 2.2, -1.8]` via `--tilt`; hover rotasi netral 0 + terangkat (tetap di dalam track `overflow-x: auto`).
-- [ ] `PhotoCarousel`: `DoodleTape` memakai `variant` berurutan `index % 3`, posisi `-top-[15px]`, rotasi selang-seling, lebar 104 × 30; menggantikan tape tunggal amber yang sekarang.
-- [ ] Stempel tanggal tangan (`dateLabel` dari content, `text-ink/70`, Caveat 20 px) di bawah caption; tidak tampil bila kosong.
-- [ ] Caption panjang tetap Instrument Sans 15 px; update tes yang menyebut kelas lama (grep test tree untuk string lama sebelum edit).
-- [ ] `npm run lint`, `typecheck`, `test`, `build` lulus.
+- [x] `PhotoFrame`: figure polaroid padding `14px 14px 52px`, `box-shadow: var(--shadow-sticker)`.
+- [x] Rotasi per indeks `[-2.6, 1.8, -1.1, 2.2, -1.8]` via `--tilt`; hover rotasi netral 0 + terangkat (tetap di dalam track `overflow-x: auto`).
+- [x] `PhotoCarousel`: `DoodleTape` memakai `variant` berurutan `index % 3`, posisi `-top-[15px]`, rotasi selang-seling, lebar 104 × 30; menggantikan tape tunggal amber yang sekarang.
+- [x] Stempel tanggal tangan (`dateLabel` dari content, `text-ink/70`, Caveat 20 px) di bawah caption; tidak tampil bila kosong.
+- [x] Caption panjang tetap Instrument Sans 15 px; update tes yang menyebut kelas lama (grep test tree untuk string lama sebelum edit).
+- [x] `npm run lint`, `typecheck`, `test`, `build` lulus.
 
 ## Task 15D: Kabar dan nomor section
 

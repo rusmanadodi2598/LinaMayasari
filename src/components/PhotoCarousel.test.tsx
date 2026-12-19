@@ -57,6 +57,17 @@ describe('PhotoCarousel dengan beberapa foto', () => {
     expect(markup).toContain('photo-track')
   })
 
+  it('kartu miring bergantian lewat --tilt dan hover menegakkan kartu', () => {
+    const tilted = renderToStaticMarkup(
+      <PhotoCarousel photos={[makePhoto('a'), makePhoto('b'), makePhoto('c')]} />,
+    )
+    expect(tilted).toContain('--tilt:-2.6deg')
+    expect(tilted).toContain('--tilt:1.8deg')
+    expect(tilted).toContain('rotate-[var(--tilt)]')
+    expect(tilted).toContain('hover:rotate-0')
+    expect(tilted).toContain('hover:-translate-y-1')
+  })
+
   it('tidak berisi NaN', () => {
     expect(markup).not.toContain('NaN')
   })

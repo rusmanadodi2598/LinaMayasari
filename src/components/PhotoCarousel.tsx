@@ -8,7 +8,7 @@
  * @stability experimental
  * @since     2026-12-07
  */
-import { useEffect, useRef, useState } from 'react'
+import { type CSSProperties, useEffect, useRef, useState } from 'react'
 import type { Photo } from '../content/types'
 import { useActivePhoto } from '../hooks/useActivePhoto'
 import { revealDelay } from '../lib/reveal'
@@ -18,6 +18,8 @@ import { PhotoFrame } from './PhotoFrame'
 type Props = {
   photos: Photo[]
 }
+
+const TILTS = ['-2.6deg', '1.8deg', '-1.1deg', '2.2deg', '-1.8deg']
 
 function prefersReducedMotion(): boolean {
   return window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -115,10 +117,15 @@ export function PhotoCarousel({ photos }: Props) {
                 key={photo.id}
                 aria-roledescription="slide"
                 aria-label={`Foto ${index + 1} dari ${photos.length}`}
-                className={`photo-card reveal transition-transform duration-300 ease-out hover:-translate-y-1 hover:-rotate-[0.5deg] ${
+                className={`photo-card reveal rotate-[var(--tilt)] transition-transform duration-300 ease-out hover:-translate-y-1 hover:rotate-0 ${
                   index === activeIndex ? 'photo-card--drift' : ''
                 }`}
-                style={revealDelay(index * 70)}
+                style={
+                  {
+                    ...revealDelay(index * 70),
+                    '--tilt': TILTS[index % TILTS.length],
+                  } as CSSProperties
+                }
               >
                 <PhotoFrame photo={photo} index={index} />
               </li>
