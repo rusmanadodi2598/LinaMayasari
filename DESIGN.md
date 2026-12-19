@@ -4,7 +4,7 @@
 
 **Tanggal:** 31 Desember 2026, 00.00 WIB (`Asia/Jakarta`)
 
-**Status:** Gaya doodle art disetujui. Hitung mundur wajib dipertahankan. Fondasi komponen doodle tersedia (Phase 12A); UI belum diubah. Perilaku kartu tetap mengacu ke [PRD.md](PRD.md); riwayat pengerjaan ada di [PHASES.md](PHASES.md).
+**Status:** Gaya doodle art disetujui. Hitung mundur wajib dipertahankan. Phase 12A dan 12B selesai: sampul malam sudah memakai doodle; section lain belum diubah. Perilaku kartu tetap mengacu ke [PRD.md](PRD.md); riwayat pengerjaan ada di [PHASES.md](PHASES.md).
 
 ## Konsep
 

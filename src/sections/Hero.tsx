@@ -1,7 +1,7 @@
 /**
  * @file      src/sections/Hero.tsx
  * @for       Menyusun scene langit malam, tanggal, dan status waktu.
- * @uses      React, Motion, src/components/BirthdayStatus.tsx, src/components/MusicControl.tsx, src/lib/date.ts
+ * @uses      React, Motion, src/components/BirthdayStatus.tsx, src/components/MusicControl.tsx, src/components/HeroDoodle.tsx, src/components/doodle/*, src/content/card.ts, src/lib/date.ts
  * @reason    Menjadi pembuka kartu dan tempat aksi utama sebelum surat.
  * @author    Dodi Rusmana <rusmanadodi@kentangtech.com>
  * @layer     section
@@ -11,8 +11,13 @@
 import { m, useReducedMotion } from 'motion/react'
 import type { RefObject } from 'react'
 import { BirthdayStatus } from '../components/BirthdayStatus'
+import { DoodleEnvelope } from '../components/doodle/DoodleEnvelope'
+import { DoodleOval } from '../components/doodle/DoodleOval'
+import { DoodleStar } from '../components/doodle/DoodleStar'
+import { HeroDoodle } from '../components/HeroDoodle'
 import { MusicControl } from '../components/MusicControl'
 import { SceneSeam } from '../components/SceneSeam'
+import { card } from '../content/card'
 import type { BirthdayPhase, Countdown } from '../lib/date'
 import type { UnlockMode } from '../lib/unlock'
 
@@ -26,8 +31,8 @@ type Props = {
 }
 
 function getFooterText(phase: BirthdayPhase): string {
-  if (phase === 'before') return '31 Desember 2026, 00:00 WIB.'
-  if (phase === 'today') return 'Hari ini. Surat dan foto sudah terbuka.'
+  if (phase === 'before') return '31 Desember 2026, 00.00 WIB.'
+  if (phase === 'today') return 'Surat dan foto sudah terbuka.'
   return 'Arsip 31 Desember 2026.'
 }
 
@@ -44,7 +49,7 @@ export function Hero({
   const animateDate = unlockMode !== 'idle' && !reduced
 
   return (
-    <section className="relative flex min-h-svh flex-col overflow-hidden px-6 py-10 sm:px-10 lg:px-16">
+    <section className="relative flex min-h-svh flex-col overflow-hidden px-[clamp(20px,6vw,100px)] pt-[clamp(24px,5vh,66px)] pb-[clamp(22px,5.2vh,64px)]">
       <SceneSeam edge="bottom" tone="ivory" />
       {showMeteor ? (
         <div
@@ -55,50 +60,66 @@ export function Hero({
         </div>
       ) : null}
 
-      <header className="relative z-10 flex items-start justify-between gap-4">
-        <p className="text-sm text-muted">Kartu untuk Lina</p>
+      <header className="relative z-10 flex flex-col items-start gap-2 min-[375px]:flex-row min-[375px]:items-center min-[375px]:justify-between min-[741px]:items-start">
+        <div className="flex items-center gap-2 font-display text-[17px] tracking-[-0.035em] text-ivory min-[375px]:gap-3 min-[741px]:text-xl">
+          <DoodleEnvelope className="w-[31px] min-[375px]:w-[34px] min-[741px]:w-11" />
+          <span>Kartu untuk {card.recipient}</span>
+        </div>
         <MusicControl />
       </header>
 
-      <div className="relative z-10 mx-auto flex w-full max-w-3xl flex-1 flex-col justify-center py-16">
-        <m.h1
-          key={unlockMode}
-          initial={animateDate ? { opacity: 0, y: 28 } : false}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-          className="font-display text-[clamp(5rem,26vw,15rem)] leading-[0.78] tracking-[-0.08em] text-ivory"
-        >
-          <span aria-hidden="true">
-            31
+      <div className="relative z-10 mx-auto flex w-full max-w-[1180px] flex-1 flex-col-reverse justify-center gap-1.5 py-3 min-[741px]:flex-row min-[741px]:items-center min-[741px]:justify-between min-[741px]:gap-0 min-[741px]:py-12">
+        <div className="relative w-full max-w-[395px] pl-[4%] min-[741px]:max-w-none min-[741px]:min-w-0 min-[741px]:flex-1 min-[741px]:pl-[2.6%]">
+          <m.h1
+            key={unlockMode}
+            initial={animateDate ? { opacity: 0, y: 28 } : false}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+            className="flex items-baseline font-display text-[clamp(5.6rem,26vw,8.25rem)] leading-none tracking-[-0.068em] text-ivory [font-weight:430] min-[741px]:text-[clamp(6.9rem,15.1vw,12.9rem)]"
+          >
+            <span aria-hidden="true" className="relative mr-[0.157em] inline-block">
+              31
+              <DoodleOval className="absolute top-[-8%] left-[-23%] h-[119%] w-[151%] text-amber" />
+            </span>
             <m.span
-              className="inline-block origin-bottom text-amber"
+              aria-hidden="true"
+              className="mx-[0.03em] text-amber"
               animate={animateDate ? { scale: [1, 1.6, 1] } : undefined}
               transition={{ duration: 0.6, delay: 0.35, ease: 'easeInOut' }}
             >
               .
             </m.span>
-            12
-          </span>
-          <span className="sr-only">31 Desember 2026</span>
-        </m.h1>
-        <p className="mt-8 max-w-lg text-balance font-display text-[clamp(1.5rem,3.2vw,2rem)] leading-[1.15] text-ivory/90">
-          Hari terakhir tahun ini adalah hari ulang tahunnya.
-        </p>
-        <BirthdayStatus
-          phase={phase}
-          countdown={countdown}
-          unlockMode={unlockMode}
-          isLetterOpen={isLetterOpen}
-          onToggleLetter={onToggleLetter}
-          buttonRef={buttonRef}
-        />
+            <span aria-hidden="true">12</span>
+            <span className="sr-only">31 Desember 2026</span>
+          </m.h1>
+          <p className="mt-[30px] mb-[25px] max-w-[30ch] text-balance font-display text-[clamp(1.31rem,5.8vw,1.8rem)] leading-[1.25] tracking-[-0.03em] text-ivory/90 min-[741px]:mt-[clamp(34px,4.2vw,64px)] min-[741px]:mb-[clamp(29px,3vw,46px)] min-[741px]:text-[clamp(1.56rem,2.65vw,2.38rem)]">
+            Hari terakhir tahun ini adalah <em className="text-amber">hari ulang tahunmu.</em>
+          </p>
+          <BirthdayStatus
+            phase={phase}
+            countdown={countdown}
+            unlockMode={unlockMode}
+            isLetterOpen={isLetterOpen}
+            onToggleLetter={onToggleLetter}
+            buttonRef={buttonRef}
+          />
+        </div>
+        <div className="ml-[9%] w-[clamp(188px,min(71vw,35svh),325px)] shrink-0 min-[741px]:ml-0 min-[741px]:w-[48%]">
+          <HeroDoodle className="w-full overflow-visible" />
+        </div>
       </div>
 
-      <footer className="relative z-10 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-        <div className="h-px w-16 bg-amber/70" aria-hidden="true" />
-        <p className="max-w-[16rem] text-sm leading-relaxed text-muted sm:text-right">
-          {getFooterText(phase)}
-        </p>
+      <footer className="relative z-10 flex flex-col items-start gap-1 text-[13px] text-muted min-[375px]:flex-row min-[375px]:items-center min-[375px]:justify-between min-[375px]:gap-4 min-[741px]:text-[15px]">
+        <span className="flex items-center gap-2">
+          <DoodleStar className="w-[18px] text-amber min-[741px]:w-[21px]" />
+          <span role="status">{getFooterText(phase)}</span>
+        </span>
+        <span className="flex items-baseline gap-1 text-right">
+          <span className="hidden min-[741px]:inline">Dari</span>
+          <span className="font-display text-base text-ivory italic min-[741px]:text-lg">
+            {card.sender}
+          </span>
+        </span>
       </footer>
     </section>
   )

@@ -2,7 +2,7 @@
  * @file      src/components/Countdown.tsx
  * @for       Menampilkan sisa waktu menuju 31 Desember 2026.
  * @uses      React, src/lib/date.ts
- * @reason    Memberi struktur waktu sebelum surat terbuka.
+ * @reason    Memberi struktur waktu sebelum surat terbuka dengan gaya doodle.
  * @author    Dodi Rusmana <rusmanadodi@kentangtech.com>
  * @layer     component
  * @stability experimental
@@ -30,19 +30,30 @@ export function Countdown({ value }: Props) {
 
   return (
     <div
-      className="flex flex-wrap gap-x-6 gap-y-4 sm:gap-x-10"
+      className="flex max-w-full flex-wrap items-start gap-x-[clamp(19px,2.65vw,40px)] gap-y-4"
       role="timer"
       aria-live="off"
       aria-label={label}
     >
-      {UNITS.map((unit) => (
-        <div key={unit.key} className="min-w-10">
-          <span className="block text-2xl tabular-nums text-ivory sm:text-3xl" aria-hidden="true">
-            {pad(value[unit.key])}
-          </span>
-          <span className="mt-1 block text-xs text-muted" aria-hidden="true">
-            {unit.label}
-          </span>
+      {UNITS.map((unit, index) => (
+        <div key={unit.key} className="flex items-start">
+          {index > 0 ? (
+            <span
+              aria-hidden="true"
+              className="mt-2.5 mr-[clamp(19px,2.65vw,40px)] h-1 w-1 shrink-0 rounded-full bg-amber shadow-[0_9px_0_var(--color-amber)]"
+            />
+          ) : null}
+          <div className="min-w-10">
+            <span
+              aria-hidden="true"
+              className="block text-[clamp(1.5rem,3vw,1.875rem)] leading-[1.2] [font-weight:560] text-ivory tabular-nums"
+            >
+              {pad(value[unit.key])}
+            </span>
+            <span aria-hidden="true" className="mt-1 block text-sm text-muted">
+              {unit.label}
+            </span>
+          </div>
         </div>
       ))}
     </div>

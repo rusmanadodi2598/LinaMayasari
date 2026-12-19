@@ -13,6 +13,7 @@ import { card } from '../content/card'
 import { useAudioEngine } from '../hooks/AudioProvider'
 
 const BARS = ['--vis-0', '--vis-1', '--vis-2', '--vis-3', '--vis-4']
+const IDLE_HEIGHTS = [7, 14, 20, 12, 5]
 
 export function MusicControl() {
   const { isPlaying, hasError, play, pause } = useAudioEngine()
@@ -33,24 +34,23 @@ export function MusicControl() {
         type="button"
         onClick={() => (isPlaying ? pause() : play())}
         aria-label={accessibleLabel}
-        className="flex min-h-11 cursor-pointer items-center gap-2 border border-ivory/25 px-3 py-2 text-sm text-muted transition-[color,border-color] hover:border-amber hover:text-amber"
+        className="flex min-h-11 cursor-pointer items-center gap-2.5 rounded-[40px] border border-ivory/30 px-3.5 py-2 text-[13px] text-ivory transition-[color,border-color] hover:border-amber hover:text-amber min-[741px]:text-sm"
       >
-        {isPlaying ? (
-          <span className="h-1.5 w-1.5 rounded-full bg-amber" aria-hidden="true" />
-        ) : null}
-        {label}
-      </button>
-      {showBars ? (
-        <div className="vis-bars flex h-5 items-end gap-1" aria-hidden="true">
-          {BARS.map((variable) => (
+        <span className="flex h-5 items-center gap-[3px]" aria-hidden="true">
+          {BARS.map((variable, index) => (
             <span
               key={variable}
-              className="vis-bar w-1 bg-amber/70"
-              style={{ height: `calc(3px + var(${variable}, 0) * 16px)` }}
+              className="vis-bar w-[2.3px] rounded-full bg-amber"
+              style={{
+                height: showBars
+                  ? `calc(4px + var(${variable}, 0) * 16px)`
+                  : `${IDLE_HEIGHTS[index]}px`,
+              }}
             />
           ))}
-        </div>
-      ) : null}
+        </span>
+        {label}
+      </button>
       {hasError ? (
         <p role="status" className="text-xs text-muted">
           Musik tidak bisa diputar.
