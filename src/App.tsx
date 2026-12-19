@@ -40,7 +40,7 @@ function Card() {
 
   useEffect(() => {
     if (!isLetterOpen) return
-    letterRef.current?.scrollIntoView({ block: 'start' })
+    letterRef.current?.scrollIntoView({ block: 'start', behavior: 'instant' })
     letterRef.current?.focus({ preventScroll: true })
   }, [isLetterOpen])
 

@@ -86,12 +86,12 @@
 
 **Files:** `src/components/EnvelopeFlap.tsx` (baru), `src/sections/Letter.tsx`, `src/lib/letter.ts`, `src/lib/letter.test.ts`, `src/styles/motion.css`.
 
-- [ ] `EnvelopeFlap`: svg badan + flap terpisah, isian `ink-2`, garis ivory, hati amber; `aria-hidden`; kelas untuk rotate flap (`transform-box: view-box; transform-origin: 70px 24px`).
-- [ ] `src/lib/letter.ts`: `LETTER_FLAP_MS = 240`; total buka `LETTER_OPEN_MS + LETTER_FLAP_MS`; update tes durasi.
-- [ ] `Letter`: render flap di atas panel; saat `open` flap berputar -105° dalam 240 ms lalu kertas naik (delay 240 ms); saat tutup kebalikannya; reduced-motion: 0 ms.
-- [ ] Fokus pindah ke `#surat` dan `hidden` tetap sesuai `useLetterOpening` (tambah `LETTER_FLAP_MS` bila perlu pada penahan tutup).
-- [ ] QA: rekam waktu buka (~840 ms), cek flap tidak menutupi teks setelah terbuka, reduced-motion tanpa flap.
-- [ ] `npm run lint`, `typecheck`, `test`, `build` lulus.
+- [x] `EnvelopeFlap`: svg badan + flap terpisah, isian `ink-2`, garis ivory, hati amber; `aria-hidden`; kelas untuk rotate flap (`transform-box: view-box; transform-origin: 70px 24px`).
+- [x] `src/lib/letter.ts`: `LETTER_FLAP_MS = 240`; total buka `LETTER_OPEN_MS + LETTER_FLAP_MS`; update tes durasi.
+- [x] `Letter`: render flap di atas panel; saat `open` flap berputar -105° dalam 240 ms lalu kertas naik (delay 240 ms); saat tutup kebalikannya; reduced-motion: 0 ms.
+- [x] Fokus pindah ke `#surat` dan `hidden` tetap sesuai `useLetterOpening` (tambah `LETTER_FLAP_MS` bila perlu pada penahan tutup).
+- [x] QA: rekam waktu buka (~840 ms), cek flap tidak menutupi teks setelah terbuka, reduced-motion tanpa flap.
+- [x] `npm run lint`, `typecheck`, `test`, `build` lulus.
 
 ## Task 15F: Dokumen dan QA rilis lanjutan
 
