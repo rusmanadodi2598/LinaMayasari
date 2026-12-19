@@ -925,3 +925,29 @@ Di luar lingkup: A (navigasi scene), E (satu bintang di akhir, butuh teks), F (k
 - [x] Satu loop diam per section; semua di dalam guard reduced-motion (reduce: `animation-name: none`, kemiringan tetap -10°).
 - [x] Tes: `doodle.test.tsx` menambah 1 tes `envelope-body` (**274 tes / 23 file**).
 - [x] `npm run lint`, `typecheck`, `test`, `build` 124,32 KB gzip; QA browser: transform berubah antar sampel 1,4 dtk, hover → `envelope-hop, envelope-float`, 0 error konsol.
+
+## Phase 15: Doodle lanjutan (rencana, 2026-12-19)
+
+**Tujuan:** memperkuat karakter buku sketsa sesuai mockup yang disetujui: tulisan tangan untuk label, coretan stabilo, polaroid & selotip bervariasi, cap pos, arsir, doodle margin, bibir amplop terbuka; plus cleanup atribusi pengirim menjadi satu.
+
+**Status:** Draf (spesifikasi & rencana tertulis; implementasi belum dimulai).
+
+| Sub-fase | Fokus | Status |
+|---|---|---|
+| 15A | Fondasi: font Caveat, `DoodleHighlight`, `DoodlePostmark`, `DoodlePostlines`, `DoodleHatch`, `DoodleNumber`, varian `DoodleTape` | Belum |
+| 15B | Sampul & surat: hapus pengirim di footer, doodle margin, anak tulis tombol, cap pos, drop cap, highlight, tanda tangan Caveat, arsir | Belum |
+| 15C | Foto: polaroid miring, bayangan stiker, selotip bervariasi, stempel tanggal | Belum |
+| 15D | Kabar: highlight kutipan, kartu shadow + sketsa kedua, nomor section | Belum |
+| 15E | Gerak bibir amplop (`LETTER_FLAP_MS`) | Belum |
+| 15F | Dokumen & QA rilis lanjutan | Belum |
+
+**Dokumen:** `docs/superpowers/specs/2026-12-19-doodle-advanced-design.md`, `docs/superpowers/plans/2026-12-19-doodle-advanced.md`, `docs/doodle-art/mockup-advanced/`, screenshot `docs/doodle-art/screenshots/advanced-*.png`.
+
+- [ ] 15A Fondasi primitif + tes
+- [ ] 15B Sampul & surat (termasuk cleanup pengirim jadi satu: hanya tanda tangan surat)
+- [ ] 15C Foto polaroid & selotip
+- [ ] 15D Kabar & nomor section
+- [ ] 15E Bibir amplop
+- [ ] 15F Dokumen & QA rilis
+
+**Catatan cleanup yang sudah dikerjakan lebih awal:** footer `Hero` tidak lagi menampilkan "Dari Dodi Rusmana" (blok kanan dihapus); nama pengirim hanya di `SenderSignature`.

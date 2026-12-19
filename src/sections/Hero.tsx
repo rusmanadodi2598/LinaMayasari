@@ -119,12 +119,6 @@ export function Hero({
           <DoodleStar className="w-[18px] text-amber min-[741px]:w-[21px]" />
           <span role="status">{getFooterText(phase)}</span>
         </span>
-        <span className="flex items-baseline gap-1 text-right">
-          <span className="hidden min-[741px]:inline">Dari</span>
-          <span className="font-display text-base text-ivory italic min-[741px]:text-lg">
-            {card.sender}
-          </span>
-        </span>
       </footer>
     </section>
   )
