@@ -784,7 +784,7 @@ Di luar lingkup: A (navigasi scene), E (satu bintang di akhir, butuh teks), F (k
 
 **Tujuan:** menerapkan arah doodle art di DESIGN.md ke UI tanpa mengubah perilaku kartu: tiga state waktu, hitung mundur, surat, foto, Kabar, lilin, musik, balasan, dan bagikan tetap bekerja.
 
-**Status 2026-12-19:** 12A sampai 12D selesai. 12E sebagian (Kabar selesai; lilin dan balasan belum). 12F belum dikerjakan.
+**Status 2026-12-19:** 12A sampai 12D selesai. 12E sebagian (Kabar dan lilin selesai; balasan belum). 12F belum dikerjakan.
 
 | Sub-fase | Fokus | Status |
 |---|---|---|
@@ -855,7 +855,7 @@ Di luar lingkup: A (navigasi scene), E (satu bintang di akhir, butuh teks), F (k
 
 ### 12E: Kabar, lilin, dan balasan (sebagian)
 
-**Status 2026-12-19:** Kabar selesai; lilin dan balasan belum dikerjakan.
+**Status 2026-12-19:** Kabar dan lilin selesai; balasan belum dikerjakan.
 
 **Files:** ubah `src/sections/Kabar.tsx`; tambah `src/sections/Kabar.test.tsx`; ubah `DESIGN.md`, `PRD.md`, `PHASES.md`.
 
@@ -866,4 +866,13 @@ Di luar lingkup: A (navigasi scene), E (satu bintang di akhir, butuh teks), F (k
 - [x] Kartu aktif: border ink penuh, ikon berlatar amber, selotip amber di tepi atas, garis bawah doodle ink, `aria-pressed="true"`.
 - [x] Perilaku tetap: pilihan tersimpan lokal, area jawaban kosong sebelum memilih, animasi `kabar-reveal`.
 - [x] Setelah memilih, dua kartu lain menghilang (keluar 220 ms, tanpa gerak saat reduced-motion) sehingga fokus ke satu pilihan; tombol “Ganti pilihan” mengembalikan ketiga kartu, menghapus pilihan tersimpan, dan memindahkan fokus ke kartu pertama.
+- [x] `npm run lint`, `typecheck`, `test`, `build` lulus; QA browser 320 sampai 1440.
+
+**Lilin (2026-12-19):** `src/components/CandleDoodle.tsx`, `src/components/doodle/doodleButton.ts` (kelas tombol utama bersama sampul dan lilin), `src/sections/Candle.tsx`, `src/styles/motion.css`, `src/components/BirthdayStatus.tsx` (pakai kelas bersama); tambah `src/sections/Candle.test.tsx`.
+
+- [x] Blok lilin dibingkai `DoodleFrame` dengan spark, bintang, judul “Satu cahaya terakhir” italic amber, dan subjudul.
+- [x] Lilin doodle: badan gading bergaris amber, tetes ink, api amber berinti gading, tiga gurat api tiap sisi, dua bintang kecil; sway, flicker, dan denyut beat.
+- [x] Asap satu garis melengkung setelah ditiup; stempel bundar amber `31.12` di bawah lilin.
+- [x] Tombol “Tiup lilin”/“Nyalakan lagi” memakai gaya tombol utama doodle (bidang ivory, garis ganda miring).
+- [x] Pesan penutup tampil sebagai paragraf Fraunces italic 23 px; gestur tiup, confetti sekali, reduced-motion, dan `aria-live` tetap.
 - [x] `npm run lint`, `typecheck`, `test`, `build` lulus; QA browser 320 sampai 1440.

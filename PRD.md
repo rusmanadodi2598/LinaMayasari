@@ -104,7 +104,7 @@ Surat berisi salam, pesan pengirim, dan tanda tangan. Bisa dibuka dengan klik, E
 Foto asli ditampilkan dalam korsel horizontal tiga bingkai per layar di desktop (dua di tablet, satu setengah di ponsel). Kartu memakai bingkai ivory 4:5, crop tengah, dan alt text. Caption opsional memakai 15 px. Tombol panah doodle 44 px berada di baris judul, di kanan. Foto di bawah lipatan dimuat lazy. Layout tidak memotong wajah secara sembarangan.
 
 **FR-5 Lilin**
-Satu lilin tipis dengan api amber. Tombol "Tiup lilin" bisa dipakai dengan mouse, sentuhan, dan keyboard. Setelah ditiup, api padam, pesan penutup muncul, dan satu momen cahaya terjadi. Bisa diulang lewat tombol "Nyalakan lagi" atau refresh.
+Satu lilin doodle ramping bergaris amber dengan api amber, tiga gurat api di sekelilingnya, dan stempel 31.12. Tombol "Tiup lilin" bergaya tombol utama doodle bisa dipakai dengan mouse, sentuhan, dan keyboard, atau dengan geser ke atas di api. Setelah ditiup, api padam, asap melengkung naik, pesan penutup italic muncul, dan satu momen cahaya terjadi. Bisa diulang lewat tombol "Nyalakan lagi" atau refresh.
 
 **FR-6 Musik**
 Jika file musik tersedia, ada tombol "Putar musik" dan "Jeda musik". Tidak ada autoplay. Jika tidak ada file, kontrol tidak ditampilkan.
