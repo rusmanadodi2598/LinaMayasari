@@ -1011,3 +1011,29 @@ Di luar lingkup: A (navigasi scene), E (satu bintang di akhir, butuh teks), F (k
 - [x] QA responsif: overflow horizontal 0 px di 320, 360, 375, 414, 768, 1024, 1366, 1440 selama loop berjalan; sisi kanan ilustrasi tetap di dalam viewport.
 - [x] QA preview hari H: loop tetap berjalan sebelum surat dibuka, surat tetap terbuka (`hidden: false`), amplop blok Balasan berdenyut; 0 error konsol, 0 permintaan eksternal.
 - [x] antislop Delivery Gate (mode during): PASS; rincian di laporan QA.
+
+## Phase 18: Perbaikan glitch muat pertama (selesai 2026-12-19)
+
+**Masalah:** saat halaman dibuka pertama kali atau di-refresh, sampul sempat tampil tidak utuh. Rekaman screencast Chromium sebelum perbaikan (cold load 1366×900): konten pertama muncul di 148 ms hanya berisi tanggal `31.12` + hitung mundur + tombol musik, dengan oval tanggal sebagai garis tipis di kiri angka, angka hitung mundur redup (animasi tick baru mulai), dan header, paragraf pembuka, ilustrasi surat, busur margin, serta arsir belum terlihat; ilustrasi mulai muncul di ~300 ms, paragraf di ~700 ms, halaman penuh baru ~1,1 dtk. Refresh menampilkan urutan yang sama.
+
+**Penyebab:**
+1. `.reveal` / `.wipe` / `.draw` pada elemen sampul (di atas lipatan) menyembunyikan elemen dengan `opacity: 0`, `scaleX(0.04)`, atau `stroke-dashoffset: 1` sampai IntersectionObserver berjalan setelah paint pertama; jeda 160–520 ms dan durasi 0,6 dtk membuat konten menyusul sampai ~1 dtk. Oval `.reveal.wipe` bahkan tampil sebagai garis vertikal tipis sebelum digores.
+2. `Countdown` memasang kelas `countdown-tick` sejak render pertama, jadi keempat angka berdenyut dari opacity 0,35 saat halaman dimuat.
+
+**Perbaikan:**
+- `src/sections/Hero.tsx`: hapus `reveal`, `wipe`, `draw`, dan `--reveal-delay` dari semua elemen sampul (header, `DoodleEnvelope`, busur margin kiri, `DoodleStar` margin, busur titik, `DoodleOval`, paragraf, `DoodleHatch`, `HeroDoodle`); `DoodleHatch` kembali langsung tanpa span pembungkus; `key={unlockMode}` pada `DoodleOval` dihapus karena tidak ada wipe yang perlu diulang. `.envelope-live` tetap untuk loop goyang dan hover; selektor loop bintang di `motion-hero.css` menjadi `.hero-live .star-core` dan `.hero-star-loop .star-core`.
+- `src/lib/tick.ts` (baru): `changedUnits(prev, next)` mengembalikan satuan hitung mundur yang nilainya berubah; diuji tabel 4 kasus di `src/lib/tick.test.ts`.
+- `src/components/Countdown.tsx`: membandingkan nilai dengan render sebelumnya lewat `useRef` + `changedUnits`; kelas `countdown-tick` hanya dipasang pada satuan yang nilainya berubah, sehingga render pertama tidak berdenyut dan angka detik mulai berdenyut pada perubahan berikutnya.
+- Sistem reveal tetap dipakai untuk konten di bawah lipatan (surat, foto, Kabar, lilin, balasan).
+
+**Files:** tambah `src/lib/tick.ts`, `src/lib/tick.test.ts`, `docs/superpowers/specs/2026-12-19-first-load-fix-design.md`, `docs/qa/2026-12-19-18-first-load.md`, screenshot `docs/doodle-art/screenshots/fix18-01-sampul-{1366,375}.png` dan `fix18-02-first-content-1366.png`; ubah `src/sections/Hero.tsx`, `src/components/Countdown.tsx`, `src/styles/motion-hero.css`, `src/sections/Hero.test.tsx`, `src/components/Countdown.test.tsx`, `DESIGN.md`, `PRD.md`, `PHASES.md`.
+
+- [x] Gerbang statis: `npm run lint` 97 file lulus, `npm run typecheck` lulus, `npm test` **341 tes / 29 file** lulus, `npm run build` `index--QC-VRai.js` 390,32 kB (**127,08 kB gzip**), CSS `index-DgbTReP2.css` 58,75 kB (11,98 kB gzip).
+- [x] Screencast setelah perbaikan (cold load 1366×900): frame konten pertama 133 ms sudah lengkap (luminans 38,93, sebelumnya 21,6 di 148 ms); frame 150–3000 ms stabil (selisih 0,01–0,10 hanya dari loop). Refresh: frame 93 ms sudah lengkap (luminans 39,98) dan stabil. CLS 0,0089 (sebelumnya 0,007; ambang baik 0,1).
+- [x] First paint (DOM saat app pertama render, state `before`): 0 `.reveal` di hero; header opacity 1 (lebar 147 px), paragraf opacity 1 (lebar 583 px), ilustrasi opacity 1 transform none, oval `transform: none` lebar 267 px, amplop `stroke-dashoffset: 0px` `stroke-dasharray: none`, empat angka opacity 1 dengan `animationName: none` tanpa kelas tick, `role="timer"` ada.
+- [x] Tick: setelah 1,2 dtk hanya angka detik yang punya `countdown-tick` (opacity 0,93 saat animasi) dan span detik di-remount tiap detik; hari, jam, menit tetap `animationName: none`.
+- [x] Loop setelah selektor baru: `envelope-float`, `envelope-heartbeat`, `hero-doodle-float`, `hero-heartbeat`, 8 bintang `hero-star-twinkle`, bintang margin `hero-star-twinkle`, `hero-arc-flow`; hover amplop → `envelope-hop, envelope-float`; arsir `opacity: 0.7`.
+- [x] Regresi `?preview=1`: 0 `.reveal` di hero, tombol "Buka surat" dan ilustrasi opacity 1 di frame pertama; buka surat tetap bertahap (600 ms paragraf 0; 1000 ms 0,86/0,59/0,11; 1500 ms 1) dan cap pos `stamp-in`.
+- [x] Reduced motion: semua loop `animation-name: none`, angka `none`, konten opacity 1, overflow 0.
+- [x] Overflow horizontal 0 px di 320, 360, 375, 414, 768, 1024, 1366, 1440; 0 error konsol; 0 permintaan eksternal.
+- [x] antislop Delivery Gate (mode during): PASS; rincian di laporan QA.

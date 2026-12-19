@@ -100,15 +100,15 @@
     animation: envelope-heartbeat 2.8s ease-in-out infinite;
   }
 
-  /* Loop pengganti kelip satu kali di sampul: selektor lebih spesifik dan
-     dimuat setelah motion-advanced.css. */
-  .hero-live[data-revealed] .star-core {
+  /* Loop bintang di sampul. Sejak Phase 18 sampul tidak lagi memakai .reveal,
+     jadi kelip satu kali Phase 16 di sini digantikan loop ini. */
+  .hero-live .star-core {
     transform-box: fill-box;
     transform-origin: center;
     animation: hero-star-twinkle 3.4s ease-in-out var(--star-loop-delay, 0ms) infinite;
   }
 
-  .reveal.hero-star-loop[data-revealed] .star-core {
+  .hero-star-loop .star-core {
     transform-box: fill-box;
     transform-origin: center;
     animation: hero-star-twinkle 3.4s ease-in-out var(--star-loop-delay, 900ms) infinite;

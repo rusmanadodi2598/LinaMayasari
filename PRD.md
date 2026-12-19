@@ -92,7 +92,7 @@ Tidak ada nama, kenangan, atau detail personal yang dikarang. Caption foto diisi
 ## 9. Functional requirements
 
 **FR-1 Countdown**
-Halaman menghitung sisa waktu menuju 2026-12-31 00:00 Asia/Jakarta. Tampilkan hari, jam, menit, detik. Angka memakai tabular nums agar tidak bergeser. Angka yang berubah berdenyut halus 0,32 dtk; tanpa gerak saat reduced-motion.
+Halaman menghitung sisa waktu menuju 2026-12-31 00:00 Asia/Jakarta. Tampilkan hari, jam, menit, detik. Angka memakai tabular nums agar tidak bergeser. Angka yang berubah berdenyut halus 0,32 dtk; pada muat pertama angka tampil terang tanpa denyut, denyut baru mulai saat nilainya berubah; tanpa gerak saat reduced-motion.
 
 **FR-2 Unlock**
 Sebelum tanggal, surat tidak bisa dibuka dan tidak ada tombol mati. Status menjelaskan kapan surat terbuka. Pada tanggal, tombol "Buka surat" aktif. Setelah tanggal, surat tetap terbuka.
@@ -165,6 +165,9 @@ Bintang berkelap-kelip sekali saat bloknya terlihat, inti spark mengembang setel
 
 **FR-25 Loop sampul saat menunggu (Phase 17 selesai)**
 Di halaman utama (halaman tunggu dan hitung mundur), ilustrasi surat bergaya doodle bergerak terus: ilustrasi naik-turun pelan 7 px sambil miring 0,45° selama 5,6 dtk, delapan bintang berkelip bergiliran tiap 0,42 dtk dalam siklus 3,4 dtk, hati amber di surat ilustrasi dan di amplop kecil header berdenyut dua kali tiap 2,8 dtk, dan busur putus-putus amber di kiri ilustrasi mengalir selama 9 dtk. Goyang amplop header 4,4 dtk dan lompatan hover tetap. Loop hanya ada di `prefers-reduced-motion: no-preference` dan berhenti total saat reduced-motion; tata letak, konten, kontrol, dan urutan Tab tidak berubah.
+
+**FR-26 Sampul tampil utuh pada muat pertama dan refresh (Phase 18 selesai)**
+Pada buka pertama maupun refresh, seluruh isi sampul (header "Kartu untuk …" dengan ikon amplop, tanggal 31.12 dengan oval penuh, kalimat pembuka, hitung mundur, ilustrasi surat, baris status, kontrol musik) tampil lengkap dan terang pada frame pertama setelah aplikasi dirender. Tidak ada elemen sampul yang menunggu IntersectionObserver, tidak ada teks atau ilustrasi yang muncul belakangan, tidak ada oval yang sempat menyempit, dan angka hitung mundur tidak berdenyut pada render pertama. Animasi masuk bertahap (reveal) hanya berlaku untuk konten di bawah lipatan setelah surat dibuka.
 
 ## 10. Non-functional requirements
 
