@@ -1,7 +1,7 @@
 /**
  * @file      src/sections/Letter.tsx
  * @for       Menampilkan panel surat sebagai kertas yang dibuka dan ditutup.
- * @uses      React, Motion, src/content/card.ts, src/hooks/useLetterOpening.ts, src/components/LetterSeal.tsx, src/components/SenderSignature.tsx
+ * @uses      React, Motion, src/content/card.ts, src/hooks/useLetterOpening.ts, src/components/LetterFrame.tsx, src/components/LetterSeal.tsx, src/components/SenderSignature.tsx, src/components/doodle/*
  * @reason    Memberi momen baca yang tenang dengan segel yang terbuka.
  * @author    Dodi Rusmana <rusmanadodi@kentangtech.com>
  * @layer     section
@@ -10,6 +10,10 @@
  */
 import { m, useReducedMotion } from 'motion/react'
 import type { RefObject } from 'react'
+import { DoodleSpark } from '../components/doodle/DoodleSpark'
+import { DoodleStar } from '../components/doodle/DoodleStar'
+import { DoodleUnderline } from '../components/doodle/DoodleUnderline'
+import { LetterFrame } from '../components/LetterFrame'
 import { LetterSeal } from '../components/LetterSeal'
 import { SceneSeam } from '../components/SceneSeam'
 import { SenderSignature } from '../components/SenderSignature'
@@ -85,15 +89,26 @@ export function Letter({ isOpen, sectionRef }: Props) {
           className="relative origin-top px-6 py-16 sm:px-10 sm:py-24"
         >
           <div className="relative z-10">
+            <LetterFrame className="absolute inset-3 text-ivory/30 sm:inset-5" />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute left-5 top-6 flex items-start gap-1.5 sm:left-8 sm:top-9"
+            >
+              <DoodleStar filled className="w-5 text-amber sm:w-6" />
+              <DoodleStar className="mt-4 w-3 text-ivory/70" />
+            </div>
             <LetterSeal open={open} reduced={reduced} />
 
             <m.div initial={false} animate={open} variants={body}>
-              <h2
-                id="letter-title"
-                className="mt-8 font-display text-4xl leading-tight sm:text-5xl"
-              >
-                {card.greeting}
-              </h2>
+              <div className="mt-8 w-fit">
+                <h2
+                  id="letter-title"
+                  className="font-display text-4xl italic leading-tight sm:text-5xl"
+                >
+                  {card.greeting}
+                </h2>
+                <DoodleUnderline className="-mt-1 block h-4 w-full text-ivory" />
+              </div>
               <div className="mt-8 space-y-5 text-base leading-relaxed text-ivory/80">
                 {card.paragraphs.map((paragraph) => (
                   <p key={paragraph}>{paragraph}</p>
@@ -101,6 +116,7 @@ export function Letter({ isOpen, sectionRef }: Props) {
               </div>
               <SenderSignature name={card.sender} />
             </m.div>
+            <DoodleSpark className="absolute bottom-6 right-5 w-[88px] text-ivory/60 sm:bottom-8 sm:right-8" />
           </div>
         </m.div>
       </m.div>
