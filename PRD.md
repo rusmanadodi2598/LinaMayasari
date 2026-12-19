@@ -163,6 +163,9 @@ Foto paling depan di korsel ber-drift Ken Burns halus (zoom 1 ke 1.05, 12 detik,
 **FR-24 Gerak lanjutan doodle (Phase 16 selesai)**
 Bintang berkelap-kelip sekali saat bloknya terlihat, inti spark mengembang setelah garisnya selesai digambar, selotip menempel saat kartu muncul, blok stabilo menyapu dari kiri di belakang teks, lingkaran nomor section digores, dan ikon Kabar bereaksi saat hover (bulan sabit bergoyang, kilat menyentak, semanggi berputar 90°). Drop cap mendarat setelah paragraf pertama muncul, pesan penutup lilin dan umpan balik bagikan naik halus, dan kartu Kabar yang kembali setelah "Ganti pilihan" masuk dengan skala 0,9 ke 1. Semua gerak adalah satu kali main (bukan loop ambient baru), hanya ada di `prefers-reduced-motion: no-preference`, dan saat reduced-motion semua elemen tampil di keadaan akhir.
 
+**FR-25 Loop sampul saat menunggu (Phase 17 selesai)**
+Di halaman utama (halaman tunggu dan hitung mundur), ilustrasi surat bergaya doodle bergerak terus: ilustrasi naik-turun pelan 7 px sambil miring 0,45° selama 5,6 dtk, delapan bintang berkelip bergiliran tiap 0,42 dtk dalam siklus 3,4 dtk, hati amber di surat ilustrasi dan di amplop kecil header berdenyut dua kali tiap 2,8 dtk, dan busur putus-putus amber di kiri ilustrasi mengalir selama 9 dtk. Goyang amplop header 4,4 dtk dan lompatan hover tetap. Loop hanya ada di `prefers-reduced-motion: no-preference` dan berhenti total saat reduced-motion; tata letak, konten, kontrol, dan urutan Tab tidak berubah.
+
 ## 10. Non-functional requirements
 
 **Performance**

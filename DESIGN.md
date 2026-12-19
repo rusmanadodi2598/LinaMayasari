@@ -4,7 +4,7 @@
 
 **Tanggal:** 31 Desember 2026, 00.00 WIB (`Asia/Jakarta`)
 
-**Status:** Gaya doodle art disetujui. Hitung mundur wajib dipertahankan. Phase 12A sampai 12F selesai: sampul, surat (versi malam), galeri foto, Kabar, lilin, dan balasan sudah memakai doodle; QA rilis lulus (`docs/qa/2026-12-19-12f-release.md`). Phase 13 menghidupkan gerak doodle; Phase 14 menghidupkan amplop. Phase 15 (doodle lanjutan: tulisan tangan, polaroid, cap pos, arsir, bibir amplop) selesai (15A–15F, 2026-12-19) dengan QA rilis `docs/qa/2026-12-19-15f-doodle-advanced.md`; spesifikasi di `docs/superpowers/specs/2026-12-19-doodle-advanced-design.md`. Phase 16 (gerak lanjutan: bintang, spark, selotip, stabilo, ikon, surat bertahap, foto pudar) selesai (16A–16C, 2026-12-19); spesifikasi di `docs/superpowers/specs/2026-12-19-motion-advanced-design.md`. Perilaku kartu tetap mengacu ke [PRD.md](PRD.md); riwayat pengerjaan ada di [PHASES.md](PHASES.md).
+**Status:** Gaya doodle art disetujui. Hitung mundur wajib dipertahankan. Phase 12A sampai 12F selesai: sampul, surat (versi malam), galeri foto, Kabar, lilin, dan balasan sudah memakai doodle; QA rilis lulus (`docs/qa/2026-12-19-12f-release.md`). Phase 13 menghidupkan gerak doodle; Phase 14 menghidupkan amplop. Phase 15 (doodle lanjutan: tulisan tangan, polaroid, cap pos, arsir, bibir amplop) selesai (15A–15F, 2026-12-19) dengan QA rilis `docs/qa/2026-12-19-15f-doodle-advanced.md`; spesifikasi di `docs/superpowers/specs/2026-12-19-doodle-advanced-design.md`. Phase 16 (gerak lanjutan: bintang, spark, selotip, stabilo, ikon, surat bertahap, foto pudar) selesai (16A–16C, 2026-12-19); spesifikasi di `docs/superpowers/specs/2026-12-19-motion-advanced-design.md`. Phase 17 (loop ambient sampul untuk ilustrasi surat, bintang, hati, dan garis putus-putus) selesai (2026-12-19); laporan QA `docs/qa/2026-12-19-17-hero-loop.md`. Perilaku kartu tetap mengacu ke [PRD.md](PRD.md); riwayat pengerjaan ada di [PHASES.md](PHASES.md).
 
 ## Konsep
 
@@ -184,3 +184,13 @@ Spesifikasi: `docs/superpowers/specs/2026-12-19-motion-advanced-design.md`; lapo
 - **Angka hitung mundur berdenyut:** angka hari, jam, menit, dan detik memakai `countdown-tick` 0,32 dtk tiap nilainya berubah; `aria-live="off"` dan label pembaca layar tetap.
 - **Pesan dan kartu masuk halus:** pesan penutup lilin, umpan balik bagikan, dan tombol "Ganti pilihan" memakai `rise-in` (naik 6 px, 0,35 dtk); dua kartu Kabar yang kembali setelah "Ganti pilihan" masuk lewat Motion dengan skala 0,9 → 1.
 - **Sampul menyusun diri:** teks header, kalimat pembuka, busur margin, bintang margin, busur titik, dan arsir sampul memakai `.reveal` dengan jeda 160–520 ms; footer status tidak, supaya selalu terbaca di state `before`.
+
+## Fase 17: Loop sampul (selesai 2026-12-19)
+
+Halaman tunggu (sampul) memakai loop ambient yang disengaja supaya ilustrasi surat bergaya doodle terasa hidup selama hitung mundur berjalan. Ini satu-satunya bagian kartu yang punya lebih dari satu loop sekaligus; section lain tetap tenang. Semua aturan di `src/styles/motion-hero.css`, hanya di `@media (prefers-reduced-motion: no-preference)`; saat reduced-motion semua gambar diam di keadaan akhir.
+
+- **Ilustrasi surat naik-turun:** grup gambar `hero-doodle-float` di dalam `HeroDoodle` bergerak `translateY(0 → -7px)` dan miring `0 → 0,45°` selama 5,6 dtk `ease-in-out` (sumbu tengah kotak gambar). Animasi ada di grup dalam, bukan di svg ber-`.reveal`, supaya tidak bentrok dengan `reveal-rise`.
+- **Bintang berkelip bergiliran:** delapan bintang ilustrasi memakai `hero-star-twinkle` 3,4 dtk tanpa henti dengan jeda `0, 0,42, 0,84, … 2,94` dtk, jadi satu bintang berkelip tiap ±0,42 dtk dan sisanya diam. Bintang margin di kiri judul memakai loop yang sama dengan jeda 0,9 dtk. Aturan ini menggantikan kelip satu kali Phase 16 di sampul (selektor lebih spesifik, dimuat setelah `motion-advanced.css`).
+- **Hati berdenyut:** hati amber di surat ilustrasi (`hero-heartbeat`, skala 1 → 1,14 → 1 → 1,09 → 1) dan di amplop kecil header (`envelope-heartbeat`, 1 → 1,18 → 1 → 1,12 → 1), keduanya 2,8 dtk, dua denyut pendek lalu istirahat. Berlaku juga di amplop besar blok Balasan.
+- **Garis putus-putus mengalir:** busur putus-putus amber di kiri ilustrasi (`hero-arc-flow`) menggeser `stroke-dashoffset` 0 → -60 selama 9 dtk linear.
+- **Goyang amplop header tetap:** `envelope-float` 4,4 dtk dari Fase 14 tidak berubah, dan lompatan hover `envelope-hop` tetap jalan.

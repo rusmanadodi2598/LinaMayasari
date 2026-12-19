@@ -994,3 +994,20 @@ Di luar lingkup: A (navigasi scene), E (satu bintang di akhir, butuh teks), F (k
 2. **`DoodleHatch` sampul:** animasi reveal dengan fill `both` menimpa `opacity-70` milik arsir (menjadi 100%). Reveal dipindah ke span pembungkus; arsir tetap 70%.
 3. **Tes lama `DRAW_CASES`:** Biome menandai JSX tanpa key di dalam array (`useJsxKeyInIterable`) pada main sebelum Phase 16; array diubah memakai fungsi builder agar `npm run lint` kembali lulus.
 4. **Tes Phase 16 dipisah:** `doodle.test.tsx` akan melewati 250 baris, jadi tes penanda gerak doodle ditaruh di `doodle-motion.test.tsx`.
+
+## Phase 17: Loop sampul (selesai 2026-12-19)
+
+**Tujuan:** halaman tunggu (sampul dengan hitung mundur) terasa hidup terus. Ilustrasi surat bergaya doodle, bintang, hati, dan garis putus-putus memakai loop ambient, bukan hanya animasi satu kali saat pertama muncul.
+
+**Files:** tambah `src/styles/motion-hero.css`, `docs/superpowers/specs/2026-12-19-hero-loop-design.md`, `docs/qa/2026-12-19-17-hero-loop.md`, screenshot `docs/doodle-art/screenshots/motion17-01-sampul-{1366,375}.png`; ubah `src/main.tsx`, `src/components/HeroDoodle.tsx`, `src/components/doodle/DoodleEnvelope.tsx`, `src/sections/Hero.tsx`, `src/components/doodle/doodle.test.tsx`, `src/sections/Hero.test.tsx`, `DESIGN.md`, `PRD.md`, `PHASES.md`.
+
+- [x] `HeroDoodle`: grup luar diberi `hero-doodle-float`, busur putus-putus amber `hero-arc-flow`, hati amber `hero-heart`, dan tiap bintang mendapat `--star-loop-delay` = indeks × 420 ms (di samping `--star-delay` untuk reveal).
+- [x] `DoodleEnvelope`: hati amber diberi `envelope-heart` sehingga amplop header (dan amplop besar blok Balasan) berdenyut.
+- [x] `Hero`: `HeroDoodle` memakai kelas `hero-live`; `DoodleStar` margin memakai `hero-star-loop`.
+- [x] `motion-hero.css` (di dalam guard reduced-motion): `hero-doodle-float` 5,6 dtk (naik 7 px, miring 0,45°), `hero-star-twinkle` 3,4 dtk tanpa henti dengan jeda bergiliran (menggantikan kelip satu kali Phase 16 di sampul lewat selektor lebih spesifik), `envelope-heartbeat` dan `hero-heartbeat` 2,8 dtk dua denyut, `hero-arc-flow` 9 dtk linear (dashoffset 0 → -60). Goyang amplop header `envelope-float` 4,4 dtk dan hop hover tetap.
+- [x] Gerbang statis: `npm run lint` 95 file lulus, `npm run typecheck` lulus, `npm test` **337 tes / 28 file** lulus, `npm run build` `index-CuJ-w1KG.js` 390,37 kB (**127,06 kB gzip**), CSS `index-IestCbfq.css` 58,97 kB (12,01 kB gzip).
+- [x] QA Chromium (halaman `/` state `before`, 1366×900): amplop header `envelope-float` (infinite, 4,4 dtk) dan transform berubah antar sampel; `envelope-heartbeat` dan `hero-heartbeat` (infinite, 2,8 dtk) bergerak (skala 1 → 1,084); `hero-doodle-float` (infinite, 5,6 dtk) translateY -6,96 → -4,89 px; 8 bintang `hero-star-twinkle` infinite 3,4 dtk dengan jeda 0/0,42/…/2,94 dtk, 3 bintang bergerak dalam jendela 500 ms; bintang margin berkelip sekali per siklus (6 dari 24 sampel); `hero-arc-flow` dashoffset -17,67 → -25,78 px; hover amplop header → `envelope-hop, envelope-float`.
+- [x] QA reduced-motion (`reducedMotion: 'reduce'`): semua loop `animation-name: none`, transform `none`, 0 reveal tersembunyi.
+- [x] QA responsif: overflow horizontal 0 px di 320, 360, 375, 414, 768, 1024, 1366, 1440 selama loop berjalan; sisi kanan ilustrasi tetap di dalam viewport.
+- [x] QA preview hari H: loop tetap berjalan sebelum surat dibuka, surat tetap terbuka (`hidden: false`), amplop blok Balasan berdenyut; 0 error konsol, 0 permintaan eksternal.
+- [x] antislop Delivery Gate (mode during): PASS; rincian di laporan QA.
