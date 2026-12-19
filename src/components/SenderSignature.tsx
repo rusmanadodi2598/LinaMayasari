@@ -14,7 +14,7 @@ export function SenderSignature({ name }: { name: string }) {
   return (
     <div className="mt-10 w-fit">
       <p className="font-display text-2xl italic text-ivory">{name}</p>
-      <DoodleUnderline className="-mt-1 block h-4 w-full text-ivory" />
+      <DoodleUnderline className="reveal wipe -mt-1 block h-4 w-full text-ivory" />
     </div>
   )
 }

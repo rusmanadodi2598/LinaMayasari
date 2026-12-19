@@ -62,7 +62,7 @@ export function Hero({
 
       <header className="relative z-10 flex flex-col items-start gap-2 min-[375px]:flex-row min-[375px]:items-center min-[375px]:justify-between min-[741px]:items-start">
         <div className="flex items-center gap-2 font-display text-[17px] tracking-[-0.035em] text-ivory min-[375px]:gap-3 min-[741px]:text-xl">
-          <DoodleEnvelope className="w-[31px] min-[375px]:w-[34px] min-[741px]:w-11" />
+          <DoodleEnvelope className="reveal draw w-[31px] min-[375px]:w-[34px] min-[741px]:w-11" />
           <span>Kartu untuk {card.recipient}</span>
         </div>
         <MusicControl />
@@ -79,7 +79,10 @@ export function Hero({
           >
             <span aria-hidden="true" className="relative mr-[0.157em] inline-block">
               31
-              <DoodleOval className="absolute top-[-8%] left-[-23%] h-[119%] w-[151%] text-amber" />
+              <DoodleOval
+                key={unlockMode}
+                className="reveal wipe absolute top-[-8%] left-[-23%] h-[119%] w-[151%] text-amber"
+              />
             </span>
             <m.span
               aria-hidden="true"
@@ -105,7 +108,7 @@ export function Hero({
           />
         </div>
         <div className="ml-[9%] w-[clamp(188px,min(71vw,35svh),325px)] shrink-0 min-[741px]:ml-0 min-[741px]:w-[48%]">
-          <HeroDoodle className="w-full overflow-visible" />
+          <HeroDoodle className="reveal w-full overflow-visible" />
         </div>
       </div>
 
