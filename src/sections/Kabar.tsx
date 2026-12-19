@@ -1,14 +1,15 @@
 /**
  * @file      src/sections/Kabar.tsx
  * @for       Menanyakan satu kabar dengan tiga kartu doodle dan satu pesan.
- * @uses      React, src/components/SceneSeam.tsx, src/components/doodle/DoodleFrame.tsx, src/components/doodle/DoodleIcon.tsx, src/components/doodle/DoodleSpark.tsx, src/components/doodle/DoodleStar.tsx, src/components/doodle/DoodleTape.tsx, src/components/doodle/DoodleUnderline.tsx, src/content/card.ts, src/lib/persist.ts
+ * @uses      React, Motion, src/components/SceneSeam.tsx, src/components/doodle/DoodleFrame.tsx, src/components/doodle/DoodleIcon.tsx, src/components/doodle/DoodleSpark.tsx, src/components/doodle/DoodleStar.tsx, src/components/doodle/DoodleTape.tsx, src/components/doodle/DoodleUnderline.tsx, src/content/card.ts, src/lib/persist.ts
  * @reason    Memberi satu momen interaktif yang tenang sebelum lilin.
  * @author    Dodi Rusmana <rusmanadodi@kentangtech.com>
  * @layer     section
  * @stability experimental
  * @since     2026-12-08
  */
-import { useState } from 'react'
+import { AnimatePresence, m, useReducedMotion } from 'motion/react'
+import { useEffect, useRef, useState } from 'react'
 import { DoodleFrame } from '../components/doodle/DoodleFrame'
 import { DoodleIcon, type DoodleIconName } from '../components/doodle/DoodleIcon'
 import { DoodleSpark } from '../components/doodle/DoodleSpark'
@@ -17,7 +18,7 @@ import { DoodleTape } from '../components/doodle/DoodleTape'
 import { DoodleUnderline } from '../components/doodle/DoodleUnderline'
 import { SceneSeam } from '../components/SceneSeam'
 import { card } from '../content/card'
-import { loadKabarChoice, saveKabarChoice } from '../lib/persist'
+import { clearKabarChoice, loadKabarChoice, saveKabarChoice } from '../lib/persist'
 
 type Props = {
   isOpen: boolean
@@ -36,11 +37,30 @@ const CHOICE_BASE =
 
 export function Kabar({ isOpen }: Props) {
   const [selected, setSelected] = useState<string | null>(() => loadKabarChoice(CHOICE_IDS))
+  const reduced = useReducedMotion() === true
+  const firstChoiceRef = useRef<HTMLButtonElement>(null)
+  const refocusRef = useRef(false)
   const active = card.kabar.choices.find((choice) => choice.id === selected) ?? null
+  const visibleChoices = selected
+    ? card.kabar.choices.filter((choice) => choice.id === selected)
+    : card.kabar.choices
+
+  useEffect(() => {
+    if (selected === null && refocusRef.current) {
+      refocusRef.current = false
+      firstChoiceRef.current?.focus()
+    }
+  }, [selected])
 
   function choose(id: string) {
     setSelected(id)
     saveKabarChoice(id)
+  }
+
+  function resetChoice() {
+    refocusRef.current = true
+    setSelected(null)
+    clearKabarChoice()
   }
 
   return (
@@ -73,43 +93,52 @@ export function Kabar({ isOpen }: Props) {
             {card.kabar.question}
           </p>
 
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-x-3.5 gap-y-5">
-            {card.kabar.choices.map((choice) => {
-              const isActive = choice.id === selected
-              const icon = CHOICE_ICON[choice.id]
-              return (
-                <button
-                  key={choice.id}
-                  type="button"
-                  onClick={() => choose(choice.id)}
-                  aria-pressed={isActive}
-                  className={`${CHOICE_BASE} ${
-                    isActive ? 'border-ink' : 'border-ink/40 hover:border-ink'
-                  }`}
-                >
-                  {isActive ? (
-                    <DoodleTape className="absolute -top-3 left-1/2 w-11 -translate-x-1/2 -rotate-[3deg] text-amber" />
-                  ) : null}
-                  {icon ? (
-                    <span
-                      className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full border-2 transition-colors ${
-                        isActive
-                          ? 'border-ink bg-amber text-ink'
-                          : 'border-ink/35 text-ink/70 group-hover:border-ink group-hover:text-ink'
-                      }`}
-                    >
-                      <DoodleIcon name={icon} className="h-[22px] w-[22px]" />
-                    </span>
-                  ) : null}
-                  <span className="relative">
-                    {choice.label}
+          <div
+            id="kabar-choices"
+            className="mt-8 flex flex-wrap items-center justify-center gap-x-3.5 gap-y-5"
+          >
+            <AnimatePresence initial={false}>
+              {visibleChoices.map((choice, index) => {
+                const isActive = choice.id === selected
+                const icon = CHOICE_ICON[choice.id]
+                return (
+                  <m.button
+                    key={choice.id}
+                    ref={index === 0 ? firstChoiceRef : undefined}
+                    type="button"
+                    onClick={() => choose(choice.id)}
+                    aria-pressed={isActive}
+                    initial={false}
+                    exit={reduced ? { opacity: 0 } : { opacity: 0, scale: 0.7, y: 8 }}
+                    transition={{ duration: reduced ? 0 : 0.22, ease: 'easeOut' }}
+                    className={`${CHOICE_BASE} ${
+                      isActive ? 'border-ink' : 'border-ink/40 hover:border-ink'
+                    }`}
+                  >
                     {isActive ? (
-                      <DoodleUnderline className="absolute -bottom-1.5 left-1/2 h-2 w-[105%] -translate-x-1/2 text-ink" />
+                      <DoodleTape className="absolute -top-3 left-1/2 w-11 -translate-x-1/2 -rotate-[3deg] text-amber" />
                     ) : null}
-                  </span>
-                </button>
-              )
-            })}
+                    {icon ? (
+                      <span
+                        className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full border-2 transition-colors ${
+                          isActive
+                            ? 'border-ink bg-amber text-ink'
+                            : 'border-ink/35 text-ink/70 group-hover:border-ink group-hover:text-ink'
+                        }`}
+                      >
+                        <DoodleIcon name={icon} className="h-[22px] w-[22px]" />
+                      </span>
+                    ) : null}
+                    <span className="relative">
+                      {choice.label}
+                      {isActive ? (
+                        <DoodleUnderline className="absolute -bottom-1.5 left-1/2 h-2 w-[105%] -translate-x-1/2 text-ink" />
+                      ) : null}
+                    </span>
+                  </m.button>
+                )
+              })}
+            </AnimatePresence>
           </div>
 
           <div aria-live="polite" className="w-full">
@@ -122,6 +151,16 @@ export function Kabar({ isOpen }: Props) {
               </p>
             ) : null}
           </div>
+
+          {selected ? (
+            <button
+              type="button"
+              onClick={resetChoice}
+              className="mt-4 inline-flex min-h-11 cursor-pointer items-center px-3 text-sm text-ivory/85 underline decoration-dotted underline-offset-4 transition-colors hover:text-amber"
+            >
+              Ganti pilihan
+            </button>
+          ) : null}
         </div>
       </div>
     </section>

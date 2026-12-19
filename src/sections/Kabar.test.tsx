@@ -39,13 +39,45 @@ describe('Kabar', () => {
     expect(markup).toContain('M16 15C11 11 11 5 16 3.5')
   })
 
-  it('belum menampilkan selotip, garis pilihan, atau jawaban sebelum memilih', () => {
+  it('belum menampilkan selotip, garis pilihan, jawaban, atau tombol ganti sebelum memilih', () => {
     expect(markup).toContain('aria-live="polite"')
     expect(markup).not.toContain('kabar-reveal')
     expect(markup).not.toContain('M2 2L98 1')
+    expect(markup).not.toContain('Ganti pilihan')
   })
 
   it('tidak berisi NaN', () => {
     expect(markup).not.toContain('NaN')
+  })
+})
+
+describe('Kabar dengan pilihan tersimpan', () => {
+  it('hanya menampilkan kartu terpilih, jawaban, dan tombol ganti pilihan', () => {
+    const store = new Map<string, string>([['kabar-choice', 'keberanian']])
+    const stub = {
+      getItem: (key: string) => store.get(key) ?? null,
+      setItem: (key: string, value: string) => {
+        store.set(key, value)
+      },
+      removeItem: (key: string) => {
+        store.delete(key)
+      },
+      clear: () => store.clear(),
+      key: () => null,
+      length: 0,
+    }
+    Object.defineProperty(globalThis, 'localStorage', { value: stub, configurable: true })
+    try {
+      const html = renderToStaticMarkup(<Kabar isOpen />)
+      expect(html).toContain('Keberanian')
+      expect(html).not.toContain('Ketenangan')
+      expect(html).not.toContain('Keberuntungan')
+      expect(html).toContain('aria-pressed="true"')
+      expect(html).toContain('kabar-reveal')
+      expect(html).toContain('Ganti pilihan')
+      expect(html.match(/<button/g)?.length).toBe(2)
+    } finally {
+      Reflect.deleteProperty(globalThis, 'localStorage')
+    }
   })
 })

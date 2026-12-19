@@ -865,4 +865,5 @@ Di luar lingkup: A (navigasi scene), E (satu bintang di akhir, butuh teks), F (k
 - [x] Tiga pilihan berupa kartu kertas gading berikon doodle (bulan sabit, kilat, semanggi empat daun) di dalam lingkaran.
 - [x] Kartu aktif: border ink penuh, ikon berlatar amber, selotip amber di tepi atas, garis bawah doodle ink, `aria-pressed="true"`.
 - [x] Perilaku tetap: pilihan tersimpan lokal, area jawaban kosong sebelum memilih, animasi `kabar-reveal`.
+- [x] Setelah memilih, dua kartu lain menghilang (keluar 220 ms, tanpa gerak saat reduced-motion) sehingga fokus ke satu pilihan; tombol “Ganti pilihan” mengembalikan ketiga kartu, menghapus pilihan tersimpan, dan memindahkan fokus ke kartu pertama.
 - [x] `npm run lint`, `typecheck`, `test`, `build` lulus; QA browser 320 sampai 1440.
