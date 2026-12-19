@@ -13,6 +13,7 @@ import type { Photo } from '../content/types'
 import { useActivePhoto } from '../hooks/useActivePhoto'
 import { revealDelay } from '../lib/reveal'
 import { DoodleArrow } from './doodle/DoodleArrow'
+import { DoodleNumber } from './doodle/DoodleNumber'
 import { PhotoFrame } from './PhotoFrame'
 
 type Props = {
@@ -75,12 +76,17 @@ export function PhotoCarousel({ photos }: Props) {
   return (
     <div className="photo-carousel relative">
       <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
-        <h2
-          id="photos-title"
-          className="reveal font-display text-[clamp(1.9rem,4vw,3rem)] leading-[1.15] tracking-[-0.04em] text-ivory"
-        >
-          Foto <em className="text-amber">kenangan</em>
-        </h2>
+        <div className="flex items-center gap-5">
+          <span className="hidden min-[480px]:inline-flex">
+            <DoodleNumber value="03" />
+          </span>
+          <h2
+            id="photos-title"
+            className="reveal font-display text-[clamp(1.9rem,4vw,3rem)] leading-[1.15] tracking-[-0.04em] text-ivory"
+          >
+            Foto <em className="text-amber">kenangan</em>
+          </h2>
+        </div>
         {photos.length > 1 ? (
           <div className="photo-arrows ml-auto flex items-center gap-2.5">
             <button

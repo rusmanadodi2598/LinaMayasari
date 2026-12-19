@@ -12,6 +12,7 @@ import { m, useReducedMotion } from 'motion/react'
 import type { RefObject } from 'react'
 import { DoodleHatch } from '../components/doodle/DoodleHatch'
 import { DoodleHighlight } from '../components/doodle/DoodleHighlight'
+import { DoodleNumber } from '../components/doodle/DoodleNumber'
 import { DoodlePostlines } from '../components/doodle/DoodlePostlines'
 import { DoodlePostmark } from '../components/doodle/DoodlePostmark'
 import { DoodleSpark } from '../components/doodle/DoodleSpark'
@@ -135,14 +136,22 @@ export function Letter({ isOpen, sectionRef }: Props) {
             <LetterSeal open={open} reduced={reduced} />
 
             <m.div initial={false} animate={open} variants={body}>
-              <div className="reveal w-fit pt-16 sm:pt-20" style={revealDelay(120)}>
-                <h2
-                  id="letter-title"
-                  className="font-display text-4xl italic leading-tight sm:text-5xl"
-                >
-                  {card.greeting}
-                </h2>
-                <DoodleUnderline className="reveal wipe [--reveal-delay:240ms] -mt-1 block h-4 w-full text-ivory" />
+              <div
+                className="reveal flex w-fit items-center gap-5 pt-16 sm:pt-20"
+                style={revealDelay(120)}
+              >
+                <span className="hidden min-[480px]:inline-flex">
+                  <DoodleNumber value="02" />
+                </span>
+                <div className="flex w-fit flex-col">
+                  <h2
+                    id="letter-title"
+                    className="font-display text-4xl italic leading-tight sm:text-5xl"
+                  >
+                    {card.greeting}
+                  </h2>
+                  <DoodleUnderline className="reveal wipe [--reveal-delay:240ms] -mt-1 block h-4 w-full text-ivory" />
+                </div>
               </div>
               <div className="mt-8 space-y-5 text-base leading-relaxed text-ivory/80">
                 {card.paragraphs.map((paragraph, index) => (

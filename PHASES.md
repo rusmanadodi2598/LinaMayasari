@@ -930,14 +930,14 @@ Di luar lingkup: A (navigasi scene), E (satu bintang di akhir, butuh teks), F (k
 
 **Tujuan:** memperkuat karakter buku sketsa sesuai mockup yang disetujui: tulisan tangan untuk label, coretan stabilo, polaroid & selotip bervariasi, cap pos, arsir, doodle margin, bibir amplop terbuka; plus cleanup atribusi pengirim menjadi satu.
 
-**Status:** Sebagian (15A, 15B, dan 15C selesai 2026-12-19; 15D sampai 15F belum).
+**Status:** Sebagian (15A sampai 15D selesai 2026-12-19; 15E dan 15F belum).
 
 | Sub-fase | Fokus | Status |
 |---|---|---|
 | 15A | Fondasi: font Caveat, `DoodleHighlight`, `DoodlePostmark`, `DoodlePostlines`, `DoodleHatch`, `DoodleNumber`, varian `DoodleTape` | Selesai |
 | 15B | Sampul & surat: hapus pengirim di footer, doodle margin, anotasi tombol, cap pos, drop cap, highlight, tanda tangan Caveat, arsir | Selesai |
 | 15C | Foto: polaroid miring, bayangan stiker, selotip bervariasi, stempel tanggal | Selesai |
-| 15D | Kabar: highlight kutipan, kartu shadow + sketsa kedua, nomor section | Belum |
+| 15D | Kabar: highlight kutipan, kartu shadow + sketsa kedua, nomor section | Selesai |
 | 15E | Gerak bibir amplop (`LETTER_FLAP_MS`) | Belum |
 | 15F | Dokumen & QA rilis lanjutan | Belum |
 
@@ -946,11 +946,13 @@ Di luar lingkup: A (navigasi scene), E (satu bintang di akhir, butuh teks), F (k
 - [x] 15A Fondasi primitif + tes
 - [x] 15B Sampul & surat (termasuk cleanup pengirim jadi satu: hanya tanda tangan surat)
 - [x] 15C Foto polaroid & selotip
-- [ ] 15D Kabar & nomor section
+- [x] 15D Kabar & nomor section
 - [ ] 15E Bibir amplop
 - [ ] 15F Dokumen & QA rilis
 
 **Catatan cleanup yang sudah dikerjakan lebih awal:** footer `Hero` tidak lagi menampilkan "Dari Dodi Rusmana" (blok kanan dihapus); nama pengirim hanya di `SenderSignature`.
+
+**15D (selesai 2026-12-19):** `src/sections/Kabar.tsx` (`DoodleHighlight` pada `card.kabar.questionHighlight` lewat `renderQuestion`; kartu pilihan `shadow-sticker-amber` + outline sketsa kedua lewat `before:`; `DoodleNumber` 04), `src/sections/{Letter,Candle,WaReply}.tsx` dan `src/components/PhotoCarousel.tsx` (nomor 02/03/05/06 di kiri judul, wrapper `hidden min-[480px]:inline-flex`), `src/content/{types,card}.ts` (`questionHighlight: 'harapkan'`), tes `Kabar.test.tsx`, `Letter.test.tsx`, `PhotoCarousel.test.tsx`, `Candle.test.tsx`, `WaReply.test.tsx`, `card.test.tsx` (**307 tes / 25 file**). QA: highlight `rgb(231, 180, 92)`; kartu memakai shadow amber 4px; `::before` border ivory 40% rotate -0,9°; nomor 02–06 tampil di desktop dan `display:none` di 375; 1 kartu + `stamp-in` setelah memilih; overflow 0; 0 error konsol; build 126,32 KB gzip.
 
 **15C (selesai 2026-12-19):** `src/components/PhotoFrame.tsx` (figure polaroid `px-3.5 pt-3.5 pb-[52px]` + `shadow-sticker`; selotip di semua kartu dengan varian `index % 3` dan rotasi `-6° / 4° / -2°`, lebar 104 px `-top-[15px]`; stempel tanggal `dateLabel` font-hand 20 px `text-ink/70` di bawah caption), `src/components/PhotoCarousel.tsx` (rotasi kartu berjenjang lewat `--tilt` [-2,6°, 1,8°, -1,1°, 2,2°, -1,8°]; hover menegakkan kartu + terangkat), `src/content/{types,card}.ts` (`dateLabel: '06 · 12 · 2026'` untuk 5 foto dari tanggal file), tes `PhotoFrame.test.tsx`, `PhotoCarousel.test.tsx`, `card.test.tsx` (**299 tes / 25 file**). QA: tilt -2,6/1,8/-1,1/2,2/-1,8; shadow 8px 8px rgba(10,16,28,.6); padding 14 14 52; 5 selotip (pattern/dash bergantian); 5 stempel tanggal; overflow 0 di 320–1440; 0 error konsol; build 126,08 KB gzip.
 

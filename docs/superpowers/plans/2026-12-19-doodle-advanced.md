@@ -76,11 +76,11 @@
 
 **Files:** `src/sections/Kabar.tsx`, `src/sections/Kabar.test.tsx`, `src/sections/Candle.tsx`, `src/sections/WaReply.tsx`, `src/sections/PhotoCarousel.tsx`, `src/content/card.ts` (`questionHighlight`), `src/content/types.ts`.
 
-- [ ] `Kabar`: pecah `question` di `questionHighlight` (validasi substring) dan bungkus dengan `DoodleHighlight`.
-- [ ] `Kabar`: kartu pilihan `box-shadow: var(--shadow-sticker-amber)` + outline sketsa kedua via `::before` (pseudo dekoratif); `stamp-in`, `aria-pressed`, selotip, garis bawah tetap.
-- [ ] `DoodleNumber` di kiri judul: Surat "02", Foto "03", Kabar "04", Lilin "05", Balasan "06"; disembunyikan < 480 px.
-- [ ] Tes: highlight dirender sebagai `DoodleHighlight`; kelas shadow & sketsa ada; nomor section ada di tiap section.
-- [ ] `npm run lint`, `typecheck`, `test`, `build` lulus.
+- [x] `Kabar`: pecah `question` di `questionHighlight` (validasi substring) dan bungkus dengan `DoodleHighlight`.
+- [x] `Kabar`: kartu pilihan `box-shadow: var(--shadow-sticker-amber)` + outline sketsa kedua via `::before` (pseudo dekoratif); `stamp-in`, `aria-pressed`, selotip, garis bawah tetap.
+- [x] `DoodleNumber` di kiri judul: Surat "02", Foto "03", Kabar "04", Lilin "05", Balasan "06"; disembunyikan < 480 px.
+- [x] Tes: highlight dirender sebagai `DoodleHighlight`; kelas shadow & sketsa ada; nomor section ada di tiap section.
+- [x] `npm run lint`, `typecheck`, `test`, `build` lulus.
 
 ## Task 15E: Gerak bibir amplop
 

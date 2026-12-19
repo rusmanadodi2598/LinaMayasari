@@ -11,7 +11,9 @@
 import { AnimatePresence, m, useReducedMotion } from 'motion/react'
 import { useEffect, useRef, useState } from 'react'
 import { DoodleFrame } from '../components/doodle/DoodleFrame'
+import { DoodleHighlight } from '../components/doodle/DoodleHighlight'
 import { DoodleIcon, type DoodleIconName } from '../components/doodle/DoodleIcon'
+import { DoodleNumber } from '../components/doodle/DoodleNumber'
 import { DoodleSpark } from '../components/doodle/DoodleSpark'
 import { DoodleStar } from '../components/doodle/DoodleStar'
 import { DoodleTape } from '../components/doodle/DoodleTape'
@@ -34,7 +36,19 @@ const CHOICE_ICON: Record<string, DoodleIconName> = {
 }
 
 const CHOICE_BASE =
-  'group relative inline-flex min-h-[52px] cursor-pointer items-center gap-2.5 rounded-[10px_13px_11px_12px/12px_10px_13px_11px] border-2 bg-ivory px-4 py-2.5 text-[15px] font-semibold text-ink transition-[border-color,transform] hover:-rotate-[0.6deg] active:scale-[0.97]'
+  "group relative inline-flex min-h-[52px] cursor-pointer items-center gap-2.5 rounded-[10px_13px_11px_12px/12px_10px_13px_11px] border-2 bg-ivory px-4 py-2.5 text-[15px] font-semibold text-ink shadow-sticker-amber transition-[border-color,transform] before:pointer-events-none before:absolute before:inset-[-6px_-5px_-4px_-6px] before:-rotate-[0.9deg] before:rounded-[14px_16px_13px_15px/15px_13px_16px_14px] before:border-[1.5px] before:border-ivory/40 before:content-[''] hover:-rotate-[0.6deg] active:scale-[0.97]"
+
+function renderQuestion(question: string, highlight?: string) {
+  const at = highlight ? question.indexOf(highlight) : -1
+  if (!highlight || at < 0) return question
+  return (
+    <>
+      {question.slice(0, at)}
+      <DoodleHighlight>{highlight}</DoodleHighlight>
+      {question.slice(at + highlight.length)}
+    </>
+  )
+}
 
 export function Kabar({ isOpen }: Props) {
   const [selected, setSelected] = useState<string | null>(() => loadKabarChoice(CHOICE_IDS))
@@ -77,6 +91,9 @@ export function Kabar({ isOpen }: Props) {
         <div className="relative flex flex-col items-center px-5 py-10 text-center sm:px-10 sm:py-12">
           <DoodleSpark className="reveal draw w-[72px] text-amber sm:w-[90px]" />
           <div className="mt-5 flex items-center gap-2.5">
+            <span className="hidden min-[480px]:inline-flex">
+              <DoodleNumber value="04" />
+            </span>
             <DoodleStar filled className="hidden w-4 text-amber sm:block" />
             <div className="reveal flex w-fit flex-col items-center" style={revealDelay(80)}>
               <h2
@@ -94,7 +111,7 @@ export function Kabar({ isOpen }: Props) {
             className="reveal mt-5 max-w-[38ch] text-balance font-display text-[clamp(1.3rem,2.6vw,1.6rem)] italic leading-[1.3] text-ivory/90"
             style={revealDelay(140)}
           >
-            {card.kabar.question}
+            {renderQuestion(card.kabar.question, card.kabar.questionHighlight)}
           </p>
 
           <div

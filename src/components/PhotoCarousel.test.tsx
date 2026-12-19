@@ -57,6 +57,10 @@ describe('PhotoCarousel dengan beberapa foto', () => {
     expect(markup).toContain('photo-track')
   })
 
+  it('judul diawali nomor section tulisan tangan 03', () => {
+    expect(markup).toContain('>03<')
+  })
+
   it('kartu miring bergantian lewat --tilt dan hover menegakkan kartu', () => {
     const tilted = renderToStaticMarkup(
       <PhotoCarousel photos={[makePhoto('a'), makePhoto('b'), makePhoto('c')]} />,

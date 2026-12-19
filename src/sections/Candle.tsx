@@ -12,6 +12,7 @@ import confetti from 'canvas-confetti'
 import { useRef, useState } from 'react'
 import { CandleDoodle } from '../components/CandleDoodle'
 import { DoodleFrame } from '../components/doodle/DoodleFrame'
+import { DoodleNumber } from '../components/doodle/DoodleNumber'
 import { DoodleSeal } from '../components/doodle/DoodleSeal'
 import { DoodleSpark } from '../components/doodle/DoodleSpark'
 import { DoodleStar } from '../components/doodle/DoodleStar'
@@ -77,6 +78,9 @@ export function Candle({ isOpen }: Props) {
         <div className="relative flex flex-col items-center px-5 py-10 text-center sm:px-10 sm:py-12">
           <DoodleSpark className="reveal draw w-[72px] text-amber sm:w-[90px]" />
           <div className="mt-5 flex items-center gap-2.5">
+            <span className="hidden min-[480px]:inline-flex">
+              <DoodleNumber value="05" />
+            </span>
             <DoodleStar filled className="hidden w-4 text-amber sm:block" />
             <div className="reveal flex w-fit flex-col items-center" style={revealDelay(80)}>
               <h2

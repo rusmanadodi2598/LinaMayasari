@@ -62,6 +62,12 @@ describe('kabar content', () => {
     expect(card.kabar.question.trim()).not.toBe('')
   })
 
+  it('questionHighlight is a keyword inside the question', () => {
+    const highlight = card.kabar.questionHighlight ?? ''
+    expect(highlight.trim()).not.toBe('')
+    expect(card.kabar.question).toContain(highlight)
+  })
+
   it('has exactly three choices with unique ids and non-empty text', () => {
     expect(card.kabar.choices).toHaveLength(3)
     const ids = card.kabar.choices.map((choice) => choice.id)

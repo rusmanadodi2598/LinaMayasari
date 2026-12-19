@@ -42,6 +42,7 @@ export type KabarChoice = {
 
 export type Kabar = {
   question: string
+  questionHighlight?: string
   choices: KabarChoice[]
 }
 
