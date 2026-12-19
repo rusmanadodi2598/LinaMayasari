@@ -1,6 +1,6 @@
 /**
  * @file      src/sections/Letter.tsx
- * @for       Menampilkan panel surat sebagai kertas yang dibuka dan ditutup.
+ * @for       Menampilkan panel surat malam yang dibuka dan ditutup.
  * @uses      React, Motion, src/content/card.ts, src/hooks/useLetterOpening.ts, src/components/LetterFrame.tsx, src/components/LetterSeal.tsx, src/components/SenderSignature.tsx, src/components/doodle/*
  * @reason    Memberi momen baca yang tenang dengan segel yang terbuka.
  * @author    Dodi Rusmana <rusmanadodi@kentangtech.com>

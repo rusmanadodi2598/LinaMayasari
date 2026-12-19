@@ -46,15 +46,15 @@ Pakai token Tailwind di [`src/index.css`](src/index.css). Warna pena mengikuti p
 
 | Token | Nilai | Peran |
 |---|---|---|
-| `--color-ink` | `#0A101C` | Sampul malam, latar setelah surat, tinta di kertas |
+| `--color-ink` | `#0A101C` | Sampul malam, latar seluruh kartu, tinta di bidang terang |
 | `--color-ink-2` | `#111A2B` | Bidang gelap saat foto belum tersedia |
-| `--color-ivory` | `#F4EBDD` | Kertas surat, bingkai foto, pena terang di malam hari |
+| `--color-ivory` | `#F4EBDD` | Bingkai foto, pena terang di malam hari |
 | `--color-muted` | `#B9C1D0` | Keterangan waktu dan teks pendamping pada latar gelap saja |
 | `--color-amber` | `#E7B45C` | Titik `31.12`, segel bertulisan ink, api, fokus di latar gelap |
 
 **Kontras WCAG pada warna solid:** ivory dan ink 16,10:1; muted di ink 10,51:1; amber dan ink 10,04:1; muted di ink-2 9,62:1. Amber di ivory hanya 1,60:1. Di malam, teks dan garis pena memakai ivory, amber menandai segel dan aksi penting. Segel amber dengan tulisan ink.
 
-Pertahankan tekstur kertas statis di bawah isi surat. Batasi bayangan pada tepi lembar yang terangkat. `SceneSeam` menyambung bidang gelap dan terang dengan gradasi tipis setinggi 96 px, tanpa teks di atasnya. Cahaya hangat hanya di dekat sumbu lilin. Hindari efek kaca, kilau di setiap tombol, dan pola kertas bergaris di belakang paragraf.
+Pertahankan latar malam panel surat tanpa tekstur kertas. Batasi bayangan pada tepi panel yang terangkat. `SceneSeam` menyambung bidang gelap dan terang dengan gradasi tipis setinggi 96 px, tanpa teks di atasnya. Cahaya hangat hanya di dekat sumbu lilin. Hindari efek kaca, kilau di setiap tombol, dan pola kertas bergaris di belakang paragraf.
 
 ## Huruf dan tata letak
 
@@ -115,9 +115,9 @@ Garis lipatan amplop kecil di atas judul menandai tempat membalas. Label tetap t
 
 ## Interaksi dan gerak
 
-- **Kontrol:** bidang sentuh minimal 44 × 44 px. Aksi utama memakai bidang ivory dan teks ink di malam hari. Aksi sekunder memakai garis ivory dan label. Saat diarahkan, tebalkan garis ke dalam tanpa menggeser isi. Fokus keyboard berupa outline solid 2 px, offset 3 px, amber di malam hari dan ink di kertas. Jangan memakai garis doodle sebagai satu-satunya indikator fokus.
+- **Kontrol:** bidang sentuh minimal 44 × 44 px. Aksi utama memakai bidang ivory dan teks ink di malam hari. Aksi sekunder memakai garis ivory dan label. Saat diarahkan, tebalkan garis ke dalam tanpa menggeser isi. Fokus keyboard berupa outline solid 2 px, offset 3 px, warna amber. Jangan memakai garis doodle sebagai satu-satunya indikator fokus.
 - **Kedatangan:** saat hitung mundur habis, angka timer keluar 280 ms, tanggal bergerak 700 ms, meteor melintas 1,4 detik dan titik amber berdenyut sekali. Jeda masuk antarelemen status 120 ms. Jika langsung datang pada hari H, lewati keluarnya timer. Jangan menahan klik, fokus, atau gulir.
-- **Surat:** buka 600 ms, tutup 400 ms, mengikuti `src/lib/letter.ts`. Gunakan `clip-path` agar bentuk huruf tidak berubah. Coretan ikut kertas, tidak menunggu animasi menggambar satu per satu.
+- **Surat:** buka 600 ms, tutup 400 ms, mengikuti `src/lib/letter.ts`. Gunakan `clip-path` agar bentuk huruf tidak berubah. Coretan ikut panel, tidak menunggu animasi menggambar satu per satu.
 - **Musik:** gerak mengikuti irama hanya pada api yang menyala dan visualizer selama lagu diputar. Hentikan saat dijeda. Bintang, selotip, dan garis pena tidak bergoyang.
 - **`prefers-reduced-motion: reduce`:** tampilkan hasil akhir langsung. Tanpa gerak tanggal, meteor melintas, transformasi segel, asap bergerak, partikel, denyut api atau visualizer bergerak. Status, pesan dan semua kontrol tetap tersedia.
 
