@@ -784,14 +784,14 @@ Di luar lingkup: A (navigasi scene), E (satu bintang di akhir, butuh teks), F (k
 
 **Tujuan:** menerapkan arah doodle art di DESIGN.md ke UI tanpa mengubah perilaku kartu: tiga state waktu, hitung mundur, surat, foto, Kabar, lilin, musik, balasan, dan bagikan tetap bekerja.
 
-**Status 2026-12-19:** 12A sampai 12C selesai. 12D sampai 12F belum dikerjakan.
+**Status 2026-12-19:** 12A sampai 12D selesai. 12E sampai 12F belum dikerjakan.
 
 | Sub-fase | Fokus | Status |
 |---|---|---|
 | 12A | Fondasi: komponen SVG doodle primitif dan tes | Selesai |
 | 12B | Sampul malam dan kedatangan: oval tanggal, bintang, meteor, tombol panah | Selesai |
 | 12C | Surat: segel doodle, garis bawah nama pengirim | Selesai |
-| 12D | Foto: selotip bingkai, panah korsel, caption | Belum |
+| 12D | Foto: selotip bingkai, panah korsel, caption | Selesai |
 | 12E | Kabar, lilin, dan balasan: garis bawah pilihan, lilin doodle, amplop | Belum |
 | 12F | QA rilis: lint, typecheck, test, build, browser 320 sampai 1440, kontras | Belum |
 
@@ -837,3 +837,16 @@ Di luar lingkup: A (navigasi scene), E (satu bintang di akhir, butuh teks), F (k
 **Dependensi:** 12B.
 
 **Revisi 2026-12-19:** surat diseragamkan ke latar malam sampul (ink); tekstur kertas dihapus; segel dipaskan ke malam; ditambah bingkai doodle di tepi panel, gugus bintang kiri atas, spark kanan bawah, dan salam italic dengan satu sapuan.
+
+### 12D: Foto doodle (selesai 2026-12-19)
+
+**Files:** ubah `src/components/PhotoFrame.tsx`, `src/components/PhotoCarousel.tsx`, `src/index.css`; tambah `src/components/PhotoFrame.test.tsx`, `src/components/PhotoCarousel.test.tsx`; ubah `PHASES.md`, `DESIGN.md`, `PRD.md`.
+
+- [x] Selotip `DoodleTape` (pena ivory, miring 6°) di sudut kiri atas bingkai foto pertama saja, di tepi bingkai bukan di atas foto; track korsel diberi `pt-8` agar tidak terpotong.
+- [x] Tombol panah korsel memakai `DoodleArrow` (kiri dicerminkan) di dalam tombol 44 px berbatas jelas; kontainer panah sejajar tengah foto lewat `.photo-arrows` dan `--photo-card-w`.
+- [x] Caption Instrument Sans 14 px, line-height 1,5, tanpa doodle tambahan.
+- [x] `npm run lint`, `typecheck`, `test`, `build` lulus; QA browser 320 sampai 1440.
+
+**Acceptance (12D):** selotip hanya di bingkai pertama dan tidak menutupi foto; panah doodle sejajar tengah foto; caption tetap terbaca; perilaku korsel, drift, dan reduced-motion tidak berubah.
+
+**Dependensi:** 12A.

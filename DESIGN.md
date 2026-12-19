@@ -4,7 +4,7 @@
 
 **Tanggal:** 31 Desember 2026, 00.00 WIB (`Asia/Jakarta`)
 
-**Status:** Gaya doodle art disetujui. Hitung mundur wajib dipertahankan. Phase 12A sampai 12C selesai: sampul dan surat (versi malam) sudah memakai doodle; section lain belum diubah. Perilaku kartu tetap mengacu ke [PRD.md](PRD.md); riwayat pengerjaan ada di [PHASES.md](PHASES.md).
+**Status:** Gaya doodle art disetujui. Hitung mundur wajib dipertahankan. Phase 12A sampai 12D selesai: sampul, surat (versi malam), dan foto sudah memakai doodle; section lain belum diubah. Perilaku kartu tetap mengacu ke [PRD.md](PRD.md); riwayat pengerjaan ada di [PHASES.md](PHASES.md).
 
 ## Konsep
 
@@ -95,7 +95,7 @@ Fokus berpindah ke awal surat. “Tutup surat” mengembalikan fokus ke tombol p
 
 ### 3. Foto kenangan · `Photos`, `PhotoCarousel`, `PhotoFrame`
 
-Pertahankan korsel horizontal bergaya deretan sampul, rasio foto 4:5, bingkai gading, caption di bawah. Tambahkan selotip gambar tangan pada sudut bingkai pertama. Jangan menutupi wajah atau mewarnai ulang foto. Foto paling depan boleh ber-drift Ken Burns halus (zoom 1 ke 1.05, 12 detik, alternate); ini pengecualian ambient seperti denyut beat: satu elemen, hanya `prefers-reduced-motion: no-preference`, dan statis saat reduced-motion. Panah navigasi berada di tepi layar, sejajar tengah foto, dengan batas tombol yang jelas. Coretan dekoratif tidak boleh menyerupai panah navigasi.
+Pertahankan korsel horizontal bergaya deretan sampul, rasio foto 4:5, bingkai gading, caption di bawah. Tambahkan selotip gambar tangan pada sudut bingkai pertama. Jangan menutupi wajah atau mewarnai ulang foto. Foto paling depan boleh ber-drift Ken Burns halus (zoom 1 ke 1.05, 12 detik, alternate); ini pengecualian ambient seperti denyut beat: satu elemen, hanya `prefers-reduced-motion: no-preference`, dan statis saat reduced-motion. Panah navigasi memakai panah doodle di dalam tombol berbatas jelas, berada di tepi layar, sejajar tengah foto. Coretan dekoratif tidak boleh menyerupai panah navigasi. Caption memakai line-height 1,5 tanpa hiasan tambahan.
 
 Geser bebas di ponsel, satu halaman per klik panah. Hanya jalur foto yang bergulir horizontal. Pertahankan ruang foto selama memuat, gunakan `alt` asli dan tampilkan keterangan pengganti bila gambar gagal. Jangan membuat foto pengganti.
 
