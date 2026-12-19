@@ -15,6 +15,7 @@ import {
   LETTER_FLAP_MS,
   LETTER_OPEN_MS,
   LETTER_OPEN_TOTAL_MS,
+  shouldHoldLetterClose,
 } from './letter'
 
 const cases: [string, boolean, boolean, boolean, boolean][] = [
@@ -30,6 +31,20 @@ const cases: [string, boolean, boolean, boolean, boolean][] = [
 describe('isLetterHidden', () => {
   it.each(cases)('%s', (_label, isOpen, closing, reduced, expected) => {
     expect(isLetterHidden(isOpen, closing, reduced)).toBe(expected)
+  })
+})
+
+const holdCases: [string, boolean, boolean, boolean, boolean][] = [
+  ['muat pertama, tertutup, gerak penuh: jangan tahan', false, false, false, false],
+  ['baru ditutup dari terbuka, gerak penuh: tahan', true, false, false, true],
+  ['baru ditutup dari terbuka, gerak dikurangi: jangan tahan', true, false, true, false],
+  ['masih terbuka: jangan tahan', true, true, false, false],
+  ['sedang dibuka dari tertutup: jangan tahan', false, true, false, false],
+]
+
+describe('shouldHoldLetterClose', () => {
+  it.each(holdCases)('%s', (_label, wasOpen, isOpen, reduced, expected) => {
+    expect(shouldHoldLetterClose(wasOpen, isOpen, reduced)).toBe(expected)
   })
 })
 
