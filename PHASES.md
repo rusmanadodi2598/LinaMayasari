@@ -784,7 +784,7 @@ Di luar lingkup: A (navigasi scene), E (satu bintang di akhir, butuh teks), F (k
 
 **Tujuan:** menerapkan arah doodle art di DESIGN.md ke UI tanpa mengubah perilaku kartu: tiga state waktu, hitung mundur, surat, foto, Kabar, lilin, musik, balasan, dan bagikan tetap bekerja.
 
-**Status 2026-12-19:** 12A sampai 12D selesai. 12E sebagian (Kabar dan lilin selesai; balasan belum). 12F belum dikerjakan.
+**Status 2026-12-19:** 12A sampai 12E selesai. 12F belum dikerjakan.
 
 | Sub-fase | Fokus | Status |
 |---|---|---|
@@ -792,7 +792,7 @@ Di luar lingkup: A (navigasi scene), E (satu bintang di akhir, butuh teks), F (k
 | 12B | Sampul malam dan kedatangan: oval tanggal, bintang, meteor, tombol panah | Selesai |
 | 12C | Surat: segel doodle, garis bawah nama pengirim | Selesai |
 | 12D | Foto: selotip bingkai, panah korsel, caption | Selesai |
-| 12E | Kabar, lilin, dan balasan: garis bawah pilihan, lilin doodle, amplop | Sebagian |
+| 12E | Kabar, lilin, dan balasan: garis bawah pilihan, lilin doodle, amplop | Selesai |
 | 12F | QA rilis: lint, typecheck, test, build, browser 320 sampai 1440, kontras | Belum |
 
 ### 12A: Fondasi doodle (selesai 2026-12-18)
@@ -853,9 +853,9 @@ Di luar lingkup: A (navigasi scene), E (satu bintang di akhir, butuh teks), F (k
 
 **Revisi 2026-12-19 (doodle penuh):** bingkai foto menjadi kartu kertas 12 px dengan selotip amber di tengah tepi atas bingkai pertama; judul “Foto kenangan” dengan kata italic amber dan tombol panah bundar 44 px di baris judul; korsel memakai grid snap tiga kartu per layar (dua di tablet, satu setengah di ponsel); caption 15 px; petunjuk teks “Geser atau pakai panah.” dihapus.
 
-### 12E: Kabar, lilin, dan balasan (sebagian)
+### 12E: Kabar, lilin, dan balasan (selesai)
 
-**Status 2026-12-19:** Kabar dan lilin selesai; balasan belum dikerjakan.
+**Status 2026-12-19:** Kabar, lilin, dan balasan selesai.
 
 **Files:** ubah `src/sections/Kabar.tsx`; tambah `src/sections/Kabar.test.tsx`; ubah `DESIGN.md`, `PRD.md`, `PHASES.md`.
 
@@ -875,4 +875,12 @@ Di luar lingkup: A (navigasi scene), E (satu bintang di akhir, butuh teks), F (k
 - [x] Asap satu garis melengkung setelah ditiup; stempel bundar amber `31.12` di bawah lilin.
 - [x] Tombol “Tiup lilin”/“Nyalakan lagi” memakai gaya tombol utama doodle (bidang ivory, garis ganda miring).
 - [x] Pesan penutup tampil sebagai paragraf Fraunces italic 23 px; gestur tiup, confetti sekali, reduced-motion, dan `aria-live` tetap.
+- [x] `npm run lint`, `typecheck`, `test`, `build` lulus; QA browser 320 sampai 1440.
+
+**Balasan (2026-12-19):** `src/sections/WaReply.tsx`, `src/sections/WaReply.test.tsx`, `DESIGN.md` §6, `PRD.md` FR-19, `PHASES.md`.
+
+- [x] Blok balasan dibingkai `DoodleFrame`, dibuka amplop doodle, judul “Balas ke Dodi” italic amber dengan bintang dan garis bawah doodle, ditutup spark.
+- [x] Kolom tulis dalam kartu ink-2 bersudut tangan bergaris ivory 40% dengan selotip amber; label, petunjuk, dan hitungan karakter di dalam kartu.
+- [x] Tombol “Kirim pesan balik ke Dodi” memakai tombol utama doodle berpanah; “Bagikan kartu” tombol sekunder bersudut tangan.
+- [x] Perilaku tetap: batas 300 karakter, draf lokal, tautan WhatsApp hanya saat dipilih, Web Share → clipboard → fallback manual, umpan balik `aria-live`.
 - [x] `npm run lint`, `typecheck`, `test`, `build` lulus; QA browser 320 sampai 1440.

@@ -1,7 +1,7 @@
 /**
  * @file      src/sections/WaReply.tsx
- * @for       Menutup kartu dengan balasan personal dan tombol bagikan.
- * @uses      React, src/components/SceneSeam.tsx, src/content/card.ts, src/lib/{wa,share,persist}.ts
+ * @for       Menutup kartu dengan balasan personal bergaya doodle dan tombol bagikan.
+ * @uses      React, src/components/SceneSeam.tsx, src/components/doodle/*, src/content/card.ts, src/lib/{wa,share,persist}.ts
  * @reason    Membuka jalur dua arah (penerima ke pengirim) dan membagikan kartu.
  * @author    Dodi Rusmana <rusmanadodi@kentangtech.com>
  * @layer     section
@@ -9,6 +9,14 @@
  * @since     2026-12-08
  */
 import { type ChangeEvent, useState } from 'react'
+import { DoodleArrow } from '../components/doodle/DoodleArrow'
+import { DoodleEnvelope } from '../components/doodle/DoodleEnvelope'
+import { DoodleFrame } from '../components/doodle/DoodleFrame'
+import { DoodleSpark } from '../components/doodle/DoodleSpark'
+import { DoodleStar } from '../components/doodle/DoodleStar'
+import { DoodleTape } from '../components/doodle/DoodleTape'
+import { DoodleUnderline } from '../components/doodle/DoodleUnderline'
+import { DOODLE_PRIMARY_BUTTON } from '../components/doodle/doodleButton'
 import { SceneSeam } from '../components/SceneSeam'
 import { card } from '../content/card'
 import { loadBalasDraft, saveBalasDraft } from '../lib/persist'
@@ -24,6 +32,9 @@ type Feedback = 'idle' | 'copied' | 'manual'
 function isAbort(error: unknown): boolean {
   return error instanceof DOMException && error.name === 'AbortError'
 }
+
+const SECONDARY_BUTTON =
+  'inline-flex min-h-[53px] cursor-pointer items-center justify-center rounded-[12px_14px_13px_10px/13px_10px_14px_12px] border border-ivory/45 px-6 py-3 text-[15px] font-medium text-ivory transition-[color,border-color,box-shadow] hover:border-amber hover:text-amber hover:shadow-[inset_0_0_0_1px_currentColor]'
 
 export function WaReply({ isOpen }: Props) {
   const { reply } = card
@@ -83,72 +94,89 @@ export function WaReply({ isOpen }: Props) {
       id="balas"
       hidden={!isOpen}
       aria-labelledby="balas-title"
-      className="relative bg-ink px-6 pb-24 pt-8 text-center sm:px-10 sm:pb-32"
+      className="relative bg-ink px-4 pb-20 text-center sm:px-10 sm:pb-28"
     >
       <SceneSeam edge="top" tone="warm" />
-      <div className="relative mx-auto max-w-xl border-t border-ivory/10 pt-12">
-        <h2 id="balas-title" className="font-display text-2xl text-ivory sm:text-3xl">
-          Balas ke Dodi
-        </h2>
+      <div className="relative mx-auto w-full max-w-2xl pt-8 sm:pt-12">
+        <DoodleFrame className="absolute inset-0 h-full w-full text-ivory/20" />
+        <div className="relative flex flex-col items-center px-5 py-10 text-center sm:px-10 sm:py-12">
+          <DoodleEnvelope className="w-16 text-ivory sm:w-[72px]" />
 
-        <div className="mt-8 text-left">
-          <label htmlFor="balas-draft" className="block text-sm text-ivory">
-            {reply.draft.label}
-          </label>
-          <p id="balas-draft-hint" className="mt-1 text-xs text-muted">
-            {reply.draft.hint}
-          </p>
-          <textarea
-            id="balas-draft"
-            value={draft}
-            onChange={onChange}
-            maxLength={reply.draft.maxLength}
-            rows={3}
-            placeholder={reply.draft.placeholder}
-            aria-describedby="balas-draft-hint"
-            className="mt-3 w-full resize-y border border-ivory/25 bg-transparent px-3 py-3 text-sm text-ivory placeholder:text-muted/70 focus:border-amber focus:outline-none"
-          />
-          <p className="mt-1 text-right text-xs text-muted" aria-hidden="true">
-            {draft.length}/{reply.draft.maxLength}
-          </p>
-        </div>
-
-        <div className="mt-6 flex flex-col items-stretch gap-3 sm:flex-row sm:justify-center">
-          <a
-            href={href}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex min-h-11 items-center justify-center border border-ivory/40 px-6 py-3 text-sm text-ivory transition-[color,border-color] hover:border-amber hover:text-amber focus-visible:border-amber focus-visible:text-amber"
-          >
-            {reply.label}
-          </a>
-          <button
-            type="button"
-            onClick={onShare}
-            className="inline-flex min-h-11 items-center justify-center border border-ivory/25 px-6 py-3 text-sm text-muted transition-[color,border-color] hover:border-amber hover:text-amber focus-visible:border-amber focus-visible:text-amber"
-          >
-            {reply.share.label}
-          </button>
-        </div>
-
-        <p className="mt-3 text-xs text-muted">{reply.note}</p>
-
-        <div aria-live="polite" className="mt-4 text-sm text-amber">
-          {feedback === 'copied' ? <p>{reply.share.copied}</p> : null}
-          {feedback === 'manual' ? (
-            <div className="mx-auto max-w-sm text-left">
-              <p>
-                {reply.share.failed} {reply.share.manualHint}
-              </p>
-              <input
-                readOnly
-                value={manualUrl}
-                aria-label={reply.share.manualHint}
-                onFocus={(event) => event.currentTarget.select()}
-                className="mt-2 w-full border border-ivory/25 bg-transparent px-3 py-2 text-center text-xs text-ivory"
-              />
+          <div className="mt-5 flex items-center gap-2.5">
+            <DoodleStar filled className="hidden w-4 text-amber sm:block" />
+            <div className="flex w-fit flex-col items-center">
+              <h2
+                id="balas-title"
+                className="font-display text-[clamp(1.9rem,4vw,3rem)] leading-[1.15] tracking-[-0.04em] text-ivory"
+              >
+                Balas ke <em className="text-amber">Dodi</em>
+              </h2>
+              <DoodleUnderline className="-mt-1 block h-3 w-full text-amber/80" />
             </div>
-          ) : null}
+            <DoodleStar className="hidden w-3.5 text-ivory/70 sm:block" />
+          </div>
+
+          <div className="mt-8 w-full text-left">
+            <div className="relative rounded-[14px_16px_13px_15px/15px_13px_16px_14px] border-2 border-ivory/40 bg-ink-2 px-4 pt-4 pb-2.5 sm:px-5 sm:pt-5">
+              <DoodleTape className="absolute -top-3 left-7 z-10 w-12 -rotate-[5deg] text-amber" />
+              <label htmlFor="balas-draft" className="block text-sm font-medium text-ivory">
+                {reply.draft.label}
+              </label>
+              <p id="balas-draft-hint" className="mt-1 text-xs text-muted">
+                {reply.draft.hint}
+              </p>
+              <textarea
+                id="balas-draft"
+                value={draft}
+                onChange={onChange}
+                maxLength={reply.draft.maxLength}
+                rows={4}
+                placeholder={reply.draft.placeholder}
+                aria-describedby="balas-draft-hint"
+                className="mt-3 block w-full resize-y rounded-[8px_10px_9px_11px/10px_9px_11px_8px] border border-ivory/25 bg-ink px-3 py-2.5 text-[15px] leading-relaxed text-ivory placeholder:text-muted/70 focus:border-amber focus:outline-none"
+              />
+              <p className="mt-1.5 text-right text-xs text-muted" aria-hidden="true">
+                {draft.length}/{reply.draft.maxLength}
+              </p>
+            </div>
+          </div>
+
+          <div className="mt-8 flex w-full flex-col items-stretch gap-3 sm:w-auto sm:flex-row sm:items-center sm:justify-center">
+            <a
+              href={href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`${DOODLE_PRIMARY_BUTTON} text-center`}
+            >
+              {reply.label}
+              <DoodleArrow className="w-7" />
+            </a>
+            <button type="button" onClick={onShare} className={SECONDARY_BUTTON}>
+              {reply.share.label}
+            </button>
+          </div>
+
+          <p className="mt-4 text-[13px] text-muted">{reply.note}</p>
+
+          <div aria-live="polite" className="mt-4 w-full text-sm text-amber">
+            {feedback === 'copied' ? <p>{reply.share.copied}</p> : null}
+            {feedback === 'manual' ? (
+              <div className="mx-auto max-w-sm text-left">
+                <p>
+                  {reply.share.failed} {reply.share.manualHint}
+                </p>
+                <input
+                  readOnly
+                  value={manualUrl}
+                  aria-label={reply.share.manualHint}
+                  onFocus={(event) => event.currentTarget.select()}
+                  className="mt-2 w-full rounded-[8px_10px_9px_11px/10px_9px_11px_8px] border border-ivory/40 bg-ink-2 px-3 py-2 text-center text-xs text-ivory"
+                />
+              </div>
+            ) : null}
+          </div>
+
+          <DoodleSpark className="mt-10 w-[72px] text-amber" />
         </div>
       </div>
     </section>
