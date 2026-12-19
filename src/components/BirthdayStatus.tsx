@@ -14,6 +14,7 @@ import type { BirthdayPhase, Countdown } from '../lib/date'
 import type { UnlockMode } from '../lib/unlock'
 import { Countdown as CountdownView } from './Countdown'
 import { DoodleArrow } from './doodle/DoodleArrow'
+import { DOODLE_PRIMARY_BUTTON } from './doodle/doodleButton'
 
 type Props = {
   phase: BirthdayPhase
@@ -33,9 +34,6 @@ const item = {
   hidden: { opacity: 0, y: 12 },
   show: { opacity: 1, y: 0, transition: { duration: 0.45, ease: 'easeOut' as const } },
 }
-
-const PRIMARY_BUTTON =
-  "relative inline-flex min-h-[53px] cursor-pointer items-center justify-center gap-5 rounded-[12px_14px_13px_10px/13px_10px_14px_12px] border border-ivory bg-ivory px-6 py-3 text-[17px] font-medium text-ink transition-colors after:pointer-events-none after:absolute after:inset-[3px_-4px_-5px_3px] after:-rotate-[0.7deg] after:rounded-[inherit] after:border-[1.5px] after:border-ivory after:content-[''] hover:border-amber hover:bg-amber hover:after:border-amber"
 
 export function BirthdayStatus({
   phase,
@@ -82,7 +80,7 @@ export function BirthdayStatus({
               <button
                 ref={buttonRef}
                 type="button"
-                className={PRIMARY_BUTTON}
+                className={DOODLE_PRIMARY_BUTTON}
                 aria-expanded={isLetterOpen}
                 aria-controls="surat"
                 onClick={onToggleLetter}

@@ -105,7 +105,7 @@ Seluruh blok Kabar dibingkai bingkai sketsa ivory tipis (`DoodleFrame`) dengan s
 
 ### 5. Satu cahaya terakhir · `Candle`
 
-Di sini komposisi beralih ke tengah. Gambar satu lilin ramping, nyala amber, dan stempel kecil `31.12`. Saat “Tiup lilin” ditekan atau api digeser ke atas, padamkan api dan cahaya, munculkan asap, lalu tampilkan pesan penutup. Confetti hanya pada tiupan pertama. “Nyalakan lagi” mengembalikan api tanpa mengulang perayaan.
+Komposisi tetap di tengah dan dibingkai bingkai sketsa ivory (`DoodleFrame`) seperti Kabar, dengan spark amber di atas judul “Satu cahaya terakhir” (kata “terakhir” italic amber, diapit dua bintang, bergaris bawah doodle amber) dan subjudul Instrument Sans kecil. Lilin digambar dengan pena: badan gading ramping bergaris amber miring, tetes lilin ink, api amber berinti gading, tiga gurat pendek di tiap sisi api, dan dua bintang kecil; api bergaya sway dan flicker, berdenyut mengikuti beat. Setelah padam, satu garis asap melengkung naik dari sumbu. Di bawah lilin ada stempel bundar amber kecil bertuliskan `31.12`. Tombol “Tiup lilin” memakai bidang ivory dengan garis ganda miring seperti tombol sampul; aksi juga bisa dengan geser ke atas di api. Api dan cahaya padam, asap muncul, lalu pesan penutup tampil sebagai paragraf Fraunces italic 23 px di area `aria-live="polite"`. Confetti hanya pada tiupan pertama. “Nyalakan lagi” mengembalikan api tanpa mengulang perayaan.
 
 ### 6. Balas ke Dodi · `WaReply`
 

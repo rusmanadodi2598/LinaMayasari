@@ -84,12 +84,32 @@
   animation: flame-core 1.2s ease-in-out infinite;
 }
 
-/* Beat-reactive flame pulse, active only when motion is allowed. */
+/* Lidah api doodle di dalam SVG lilin (viewBox 230 x 275): sumbu putar di
+   pangkal sumbu (113, 84). Denyut beat hanya saat motion diizinkan. */
+.doodle-flame-sway {
+  transform-box: view-box;
+  transform-origin: 113px 84px;
+  animation: flame-sway 2.8s ease-in-out infinite;
+}
+
+.doodle-flame-flicker {
+  transform-box: view-box;
+  transform-origin: 113px 84px;
+  animation: flame-flicker 1.6s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: no-preference) {
-  .beat-scale {
+  .doodle-flame-beat {
     transform: scale(calc(1 + var(--beat, 0) * 0.16));
-    transform-origin: center bottom;
+    transform-box: view-box;
+    transform-origin: 113px 84px;
   }
+}
+
+/* Asap doodle: mengembang dan naik dari pangkal api. */
+.doodle-smoke {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
 }
 
 @keyframes kabar-reveal {
