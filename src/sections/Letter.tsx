@@ -1,7 +1,7 @@
 /**
  * @file      src/sections/Letter.tsx
  * @for       Menampilkan panel surat sebagai kertas yang dibuka dan ditutup.
- * @uses      React, Motion, src/content/card.ts, src/hooks/useLetterOpening.ts
+ * @uses      React, Motion, src/content/card.ts, src/hooks/useLetterOpening.ts, src/components/LetterSeal.tsx, src/components/SenderSignature.tsx
  * @reason    Memberi momen baca yang tenang dengan segel yang terbuka.
  * @author    Dodi Rusmana <rusmanadodi@kentangtech.com>
  * @layer     section
@@ -10,7 +10,9 @@
  */
 import { m, useReducedMotion } from 'motion/react'
 import type { RefObject } from 'react'
+import { LetterSeal } from '../components/LetterSeal'
 import { SceneSeam } from '../components/SceneSeam'
+import { SenderSignature } from '../components/SenderSignature'
 import { card } from '../content/card'
 import { useLetterOpening } from '../hooks/useLetterOpening'
 import { LETTER_CLOSE_MS, LETTER_OPEN_MS } from '../lib/letter'
@@ -44,21 +46,6 @@ export function Letter({ isOpen, sectionRef }: Props) {
       y: 0,
       transition: { duration: reduced ? 0 : OPEN_S, ease: [0.22, 1, 0.36, 1] as const },
     },
-  }
-
-  const sealTop = {
-    closed: { y: 0, rotate: 0 },
-    open: { y: -11, rotate: -17, transition: { duration: reduced ? 0 : 0.42 } },
-  }
-
-  const sealBottom = {
-    closed: { y: 0, rotate: 0 },
-    open: { y: 11, rotate: 17, transition: { duration: reduced ? 0 : 0.42 } },
-  }
-
-  const sealLabel = {
-    closed: { opacity: 1 },
-    open: { opacity: 0, transition: { duration: reduced ? 0 : 0.22 } },
   }
 
   const body = {
@@ -99,24 +86,7 @@ export function Letter({ isOpen, sectionRef }: Props) {
         >
           <div className="paper-grain" aria-hidden="true" />
           <div className="relative z-10">
-            <div className="relative h-12 w-12" aria-hidden="true">
-              <m.span
-                variants={sealTop}
-                className="absolute inset-0 rounded-full bg-amber"
-                style={{ clipPath: 'inset(0% 0% 50% 0%)' }}
-              />
-              <m.span
-                variants={sealBottom}
-                className="absolute inset-0 rounded-full bg-amber"
-                style={{ clipPath: 'inset(50% 0% 0% 0%)' }}
-              />
-              <m.span
-                variants={sealLabel}
-                className="absolute inset-0 flex items-center justify-center font-display text-xs text-ink"
-              >
-                31.12
-              </m.span>
-            </div>
+            <LetterSeal open={open} reduced={reduced} />
 
             <m.div initial={false} animate={open} variants={body}>
               <h2
@@ -130,7 +100,7 @@ export function Letter({ isOpen, sectionRef }: Props) {
                   <p key={paragraph}>{paragraph}</p>
                 ))}
               </div>
-              <p className="mt-12 font-display text-xl">{card.sender}</p>
+              <SenderSignature name={card.sender} />
             </m.div>
           </div>
         </m.div>
