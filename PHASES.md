@@ -784,13 +784,13 @@ Di luar lingkup: A (navigasi scene), E (satu bintang di akhir, butuh teks), F (k
 
 **Tujuan:** menerapkan arah doodle art di DESIGN.md ke UI tanpa mengubah perilaku kartu: tiga state waktu, hitung mundur, surat, foto, Kabar, lilin, musik, balasan, dan bagikan tetap bekerja.
 
-**Status 2026-12-19:** 12A dan 12B selesai. 12C sampai 12F belum dikerjakan.
+**Status 2026-12-19:** 12A sampai 12C selesai. 12D sampai 12F belum dikerjakan.
 
 | Sub-fase | Fokus | Status |
 |---|---|---|
 | 12A | Fondasi: komponen SVG doodle primitif dan tes | Selesai |
 | 12B | Sampul malam dan kedatangan: oval tanggal, bintang, meteor, tombol panah | Selesai |
-| 12C | Surat: segel doodle, garis bawah nama pengirim | Belum |
+| 12C | Surat: segel doodle, garis bawah nama pengirim | Selesai |
 | 12D | Foto: selotip bingkai, panah korsel, caption | Belum |
 | 12E | Kabar, lilin, dan balasan: garis bawah pilihan, lilin doodle, amplop | Belum |
 | 12F | QA rilis: lint, typecheck, test, build, browser 320 sampai 1440, kontras | Belum |
@@ -822,3 +822,16 @@ Di luar lingkup: A (navigasi scene), E (satu bintang di akhir, butuh teks), F (k
 **Acceptance (12B):** tampilan sampul sesuai pratinjau doodle yang disetujui; hitung mundur tetap tampil di state sebelum; tombol surat dan surat tetap bekerja.
 
 **Dependensi:** 12A dan Phase 11.
+
+### 12C: Surat doodle (selesai 2026-12-19)
+
+**Files:** tambah `src/components/LetterSeal.tsx`, `src/components/SenderSignature.tsx` (+ tes render); ubah `src/sections/Letter.tsx`; ubah `PHASES.md`, `DESIGN.md`.
+
+- [x] Segel `31.12` memakai bidang amber radial-gradient + garis ink `DoodleSeal` (dua lengkung berbeda), kanan atas kolom surat, miring 10°; saat dibuka dua setengah terpisah dan label memudar.
+- [x] Nama pengirim italic Fraunces + `DoodleUnderline` selebar nama, stroke ink, ikut badan surat.
+- [x] Motion buka/tutup dan reduced-motion dipertahankan; tanpa dependency baru.
+- [x] `npm run lint`, `typecheck`, `test`, `build` lulus; QA browser 320 sampai 1440 dan hitung mundur state sebelum di sampul tetap tampil.
+
+**Acceptance (12C):** segel dan tanda tangan sesuai pratinjau doodle; perilaku buka/tutup surat, fokus, dan reduced-motion tidak berubah.
+
+**Dependensi:** 12B.
