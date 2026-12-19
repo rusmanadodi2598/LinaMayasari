@@ -14,8 +14,13 @@ import { describe, expect, it } from 'vitest'
 import { DoodleArrow } from './DoodleArrow'
 import { DoodleEnvelope } from './DoodleEnvelope'
 import { DoodleFrame } from './DoodleFrame'
+import { DoodleHatch } from './DoodleHatch'
+import { DoodleHighlight } from './DoodleHighlight'
 import { DoodleIcon } from './DoodleIcon'
+import { DoodleNumber } from './DoodleNumber'
 import { DoodleOval } from './DoodleOval'
+import { DoodlePostlines } from './DoodlePostlines'
+import { DoodlePostmark } from './DoodlePostmark'
 import { DoodleSeal } from './DoodleSeal'
 import { DoodleSpark } from './DoodleSpark'
 import { DoodleStar } from './DoodleStar'
@@ -143,5 +148,75 @@ describe('goresan pena (Phase 13)', () => {
   it('DoodleFrame dan DoodleUnderline tidak memakai dash karena non-scaling-stroke', () => {
     expect(render(<DoodleFrame />)).not.toContain('doodle-line')
     expect(render(<DoodleUnderline />)).not.toContain('doodle-line')
+  })
+})
+
+describe('primitif doodle lanjutan (Phase 15)', () => {
+  it('DoodleHighlight menyorot frasa dengan blok amber dan teks ink', () => {
+    const markup = render(<DoodleHighlight>hari itu</DoodleHighlight>)
+    expect(markup.startsWith('<span')).toBe(true)
+    expect(markup).toContain('bg-amber')
+    expect(markup).toContain('text-ink')
+    expect(markup).toContain('clip-path')
+    expect(markup).toContain('hari itu')
+  })
+
+  it('DoodlePostmark menggambar cap pos dengan teks tanggal netral', () => {
+    const markup = render(<DoodlePostmark />)
+    expect(markup.startsWith('<svg')).toBe(true)
+    expect(markup).toContain('KARTU ULANG TAHUN')
+    expect(markup).toContain('31 · 12 · 2026')
+    expect(markup).toContain('00.00')
+    expect(markup).toContain('WIB')
+    expect(markup).toContain('textPath')
+    expect(markup).toContain('aria-hidden="true"')
+    expect(markup).not.toContain('JAKARTA')
+  })
+
+  it('DoodlePostlines menggambar tiga gelombang', () => {
+    const markup = render(<DoodlePostlines />)
+    expect(markup.startsWith('<svg')).toBe(true)
+    expect(markup).toContain('M2 8q10 -7 20 0t20 0t20 0t20 0')
+    expect(markup).toContain('aria-hidden="true"')
+  })
+
+  it('DoodleHatch memakai pattern diagonal untuk tone amber dan ivory', () => {
+    const amber = render(<DoodleHatch />)
+    expect(amber).toContain('<pattern')
+    expect(amber).toContain('rotate(34)')
+    expect(amber).toContain('var(--color-amber)')
+    expect(amber).not.toContain('NaN')
+    expect(render(<DoodleHatch tone="ivory" />)).toContain('var(--color-ivory)')
+  })
+
+  it('DoodleNumber menampilkan nomor tulisan tangan tersembunyi dari pembaca layar', () => {
+    const markup = render(<DoodleNumber value="04" />)
+    expect(markup.startsWith('<span')).toBe(true)
+    expect(markup).toContain('aria-hidden="true"')
+    expect(markup).toContain('font-hand')
+    expect(markup).toContain('>04<')
+    expect(markup).toContain('M51 5C21 2 4 28 6 53')
+  })
+})
+
+describe('DoodleTape varian', () => {
+  it('default tetap selotip amber tanpa pattern', () => {
+    const markup = render(<DoodleTape />)
+    expect(markup).toContain('fill="currentColor"')
+    expect(markup).toContain('M10 7L90 6M16 21L90 19')
+    expect(markup).not.toContain('<pattern')
+  })
+
+  it('muted-dots memakai pola titik muted dan ivory', () => {
+    const markup = render(<DoodleTape variant="muted-dots" />)
+    expect(markup).toContain('<pattern')
+    expect(markup).toContain('var(--color-muted)')
+    expect(markup).toContain('<circle')
+  })
+
+  it('ivory-line memakai garis putus-putus', () => {
+    const markup = render(<DoodleTape variant="ivory-line" />)
+    expect(markup).toContain('fill="var(--color-ivory)"')
+    expect(markup).toContain('stroke-dasharray="5 4"')
   })
 })

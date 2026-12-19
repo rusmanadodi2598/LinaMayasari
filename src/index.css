@@ -19,6 +19,9 @@
   --color-amber: #e7b45c;
   --font-display: "Fraunces Variable", Georgia, serif;
   --font-sans: "Instrument Sans Variable", system-ui, sans-serif;
+  --font-hand: "Caveat Variable", Caveat, cursive;
+  --shadow-sticker: 8px 8px 0 rgba(10, 16, 28, 0.6);
+  --shadow-sticker-amber: 4px 4px 0 var(--color-amber);
   --animate-smoke: smoke-rise 3.4s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
   --animate-flame-sway: flame-sway 2.8s ease-in-out infinite;
   --animate-flame-flicker: flame-flicker 1.6s ease-in-out infinite;

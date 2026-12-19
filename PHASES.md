@@ -930,11 +930,11 @@ Di luar lingkup: A (navigasi scene), E (satu bintang di akhir, butuh teks), F (k
 
 **Tujuan:** memperkuat karakter buku sketsa sesuai mockup yang disetujui: tulisan tangan untuk label, coretan stabilo, polaroid & selotip bervariasi, cap pos, arsir, doodle margin, bibir amplop terbuka; plus cleanup atribusi pengirim menjadi satu.
 
-**Status:** Draf (spesifikasi & rencana tertulis; implementasi belum dimulai).
+**Status:** Sebagian (15A selesai 2026-12-19; 15B sampai 15F belum).
 
 | Sub-fase | Fokus | Status |
 |---|---|---|
-| 15A | Fondasi: font Caveat, `DoodleHighlight`, `DoodlePostmark`, `DoodlePostlines`, `DoodleHatch`, `DoodleNumber`, varian `DoodleTape` | Belum |
+| 15A | Fondasi: font Caveat, `DoodleHighlight`, `DoodlePostmark`, `DoodlePostlines`, `DoodleHatch`, `DoodleNumber`, varian `DoodleTape` | Selesai |
 | 15B | Sampul & surat: hapus pengirim di footer, doodle margin, anak tulis tombol, cap pos, drop cap, highlight, tanda tangan Caveat, arsir | Belum |
 | 15C | Foto: polaroid miring, bayangan stiker, selotip bervariasi, stempel tanggal | Belum |
 | 15D | Kabar: highlight kutipan, kartu shadow + sketsa kedua, nomor section | Belum |
@@ -943,7 +943,7 @@ Di luar lingkup: A (navigasi scene), E (satu bintang di akhir, butuh teks), F (k
 
 **Dokumen:** `docs/superpowers/specs/2026-12-19-doodle-advanced-design.md`, `docs/superpowers/plans/2026-12-19-doodle-advanced.md`, `docs/doodle-art/mockup-advanced/`, screenshot `docs/doodle-art/screenshots/advanced-*.png`.
 
-- [ ] 15A Fondasi primitif + tes
+- [x] 15A Fondasi primitif + tes
 - [ ] 15B Sampul & surat (termasuk cleanup pengirim jadi satu: hanya tanda tangan surat)
 - [ ] 15C Foto polaroid & selotip
 - [ ] 15D Kabar & nomor section
@@ -951,3 +951,5 @@ Di luar lingkup: A (navigasi scene), E (satu bintang di akhir, butuh teks), F (k
 - [ ] 15F Dokumen & QA rilis
 
 **Catatan cleanup yang sudah dikerjakan lebih awal:** footer `Hero` tidak lagi menampilkan "Dari Dodi Rusmana" (blok kanan dihapus); nama pengirim hanya di `SenderSignature`.
+
+**15A (selesai 2026-12-19):** tambah `@fontsource-variable/caveat` (dimuat di `src/main.tsx`), token `--font-hand`, `--shadow-sticker`, `--shadow-sticker-amber` di `src/index.css`; tambah `DoodleHighlight`, `DoodlePostmark`, `DoodlePostlines`, `DoodleHatch`, `DoodleNumber`; `DoodleTape` mendapat props `variant` (`amber-stripe` default, `muted-dots`, `ivory-line`); 8 tes baru di `doodle.test.tsx` (**282 tes / 23 file**). QA font: hanya subset latin yang diunduh (`caveat-latin-wght-normal` 74,93 KB), `document.fonts.load` → `Caveat Variable: loaded`, 0 permintaan eksternal.
