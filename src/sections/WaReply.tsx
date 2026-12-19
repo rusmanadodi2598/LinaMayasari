@@ -140,7 +140,7 @@ export function WaReply({ isOpen }: Props) {
                 rows={4}
                 placeholder={reply.draft.placeholder}
                 aria-describedby="balas-draft-hint"
-                className="mt-3 block w-full resize-y rounded-[8px_10px_9px_11px/10px_9px_11px_8px] border border-ivory/40 bg-ink px-3 py-2.5 text-[15px] leading-relaxed text-ivory placeholder:text-muted/70 focus:border-amber"
+                className="mt-3 block w-full resize-y rounded-[8px_10px_9px_11px/10px_9px_11px_8px] border border-ivory/40 bg-ink px-3 py-2.5 text-base leading-relaxed text-ivory placeholder:text-muted/70 focus:border-amber"
               />
               <p className="mt-1.5 text-right text-xs text-muted" aria-hidden="true">
                 {draft.length}/{reply.draft.maxLength}
@@ -180,7 +180,7 @@ export function WaReply({ isOpen }: Props) {
                   value={manualUrl}
                   aria-label={reply.share.manualHint}
                   onFocus={(event) => event.currentTarget.select()}
-                  className="mt-2 w-full rounded-[8px_10px_9px_11px/10px_9px_11px_8px] border border-ivory/40 bg-ink-2 px-3 py-2 text-center text-xs text-ivory"
+                  className="mt-2 min-h-11 w-full rounded-[8px_10px_9px_11px/10px_9px_11px_8px] border border-ivory/40 bg-ink-2 px-3 py-2 text-center text-base text-ivory"
                 />
               </div>
             ) : null}

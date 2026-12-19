@@ -52,8 +52,8 @@ describe('card content', () => {
   it('has hand notes for the cover button and the letter signature', () => {
     expect(card.notes.openHint.trim()).not.toBe('')
     expect(card.notes.letterNote.trim()).not.toBe('')
-    expect(card.notes.openHint).not.toContain('—')
-    expect(card.notes.letterNote).not.toContain('—')
+    expect(card.notes.openHint).not.toContain('\u2014')
+    expect(card.notes.letterNote).not.toContain('\u2014')
   })
 })
 

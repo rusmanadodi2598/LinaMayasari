@@ -98,10 +98,10 @@ Halaman menghitung sisa waktu menuju 2026-12-31 00:00 Asia/Jakarta. Tampilkan ha
 Sebelum tanggal, surat tidak bisa dibuka dan tidak ada tombol mati. Status menjelaskan kapan surat terbuka. Pada tanggal, tombol "Buka surat" aktif. Setelah tanggal, surat tetap terbuka.
 
 **FR-3 Surat**
-Surat berisi salam, pesan pengirim, dan tanda tangan. Bisa dibuka dengan klik, Enter, atau Space. Fokus berpindah ke awal surat setelah dibuka.
+Surat berisi salam, pesan pengirim, dan tanda tangan. Bisa dibuka dengan klik, Enter, atau Space. Fokus berpindah ke awal surat setelah dibuka. Saat dibuka, amplop kecil di tepi atas panel membuka bibirnya 240 ms lebih dulu, baru kertas surat naik 600 ms (total 840 ms); fokus pindah ke `#surat` dan halaman langsung melompat ke surat tanpa gulir halus. Reduced-motion membuka surat seketika tanpa amplop. Nama pengirim hanya tampil sekali di halaman, yaitu di tanda tangan surat.
 
 **FR-4 Foto**
-Foto asli ditampilkan dalam korsel horizontal tiga bingkai per layar di desktop (dua di tablet, satu setengah di ponsel). Kartu memakai bingkai ivory 4:5, crop tengah, dan alt text. Caption opsional memakai 15 px. Tombol panah doodle 44 px berada di baris judul, di kanan. Foto di bawah lipatan dimuat lazy. Layout tidak memotong wajah secara sembarangan.
+Foto asli ditampilkan dalam korsel horizontal tiga bingkai per layar di desktop (dua di tablet, satu setengah di ponsel). Kartu memakai bingkai polaroid ivory 4:5 (padding 14 px, bawah 52 px), bayangan stiker keras, rotasi bergantian (-2,6° sampai 2,2°, menegak saat hover), crop tengah, dan alt text. Selotip dekoratif di semua kartu dengan tiga motif bergiliran (amber garis, muted titik, ivory polos). Caption opsional memakai Instrument Sans 15 px; stempel tanggal tulisan tangan (Caveat 20 px, `text-ink/70`) muncul di bawah caption dari `photo.dateLabel`. Tombol panah doodle 44 px berada di baris judul, di kanan. Foto di bawah lipatan dimuat lazy. Layout tidak memotong wajah secara sembarangan.
 
 **FR-5 Lilin**
 Satu lilin doodle ramping bergaris amber dengan api amber, tiga gurat api di sekelilingnya, dan stempel 31.12. Tombol "Tiup lilin" bergaya tombol utama doodle bisa dipakai dengan mouse, sentuhan, dan keyboard, atau dengan geser ke atas di api. Setelah ditiup, api padam, asap melengkung naik, pesan penutup italic muncul, dan satu momen cahaya terjadi. Bisa diulang lewat tombol "Nyalakan lagi" atau refresh.
@@ -130,8 +130,8 @@ Jika file musik tersedia, musik mulai otomatis pada **interaksi pengguna pertama
 **FR-13 Gerak mengikuti beat (Phase 7 selesai)**
 Selama musik berputar, satu aksen ambient (api lilin) berdenyut halus mengikuti energi lagu memakai Web Audio API (`AnalyserNode`) tanpa dependency baru. Loop terbatas: hanya saat musik aktif, berhenti saat jeda, dan dimatikan total saat `prefers-reduced-motion`.
 
-**FR-14 Kabar (Phase 8 selesai)**
-Di antara scene foto dan lilin, satu pertanyaan singkat dengan tiga pilihan berupa kartu kertas doodle berikon (Ketenangan, Keberanian, Keberuntungan); kartu aktif memakai selotip amber dan garis bawah doodle. Memilih satu menampakkan satu pesan italic dari pengirim di area aria-live dan membuat dua kartu lain menghilang agar fokus ke satu pilihan; tombol “Ganti pilihan” mengembalikan ketiganya. Semua teks berasal dari pengirim, bukan karangan.
+**FR-14 Kabar (Phase 15 selesai)**
+Di antara scene foto dan lilin, satu pertanyaan singkat dengan kata kunci disorot coretan stabilo amber (`kabar.questionHighlight`) dan tiga pilihan berupa kartu kertas doodle berikon (Ketenangan, Keberanian, Keberuntungan); kartu memakai bayangan stiker amber dan garis sketsa kedua, kartu aktif memakai selotip amber dan garis bawah doodle. Memilih satu menampakkan satu pesan italic dari pengirim di area aria-live dan membuat dua kartu lain menghilang agar fokus ke satu pilihan; tombol “Ganti pilihan” mengembalikan ketiganya. Semua teks berasal dari pengirim, bukan karangan.
 
 **FR-15 Balan via WhatsApp (Phase 8 selesai)**
 Di paling bawah setelah lilin, satu tombol yang membuka percakapan WhatsApp dengan pengirim (`wa.me/6287792290998`) dengan pesan pre-fill dari pengirim. Terbuka hanya saat diklik, bukan saat halaman dimuat.
@@ -145,8 +145,8 @@ Selama lilin menyala, layar sedikit menghangat (vignette amber transparan). Saat
 **FR-18 Ingat pilihan Kabar (Phase 9 selesai)**
 Pilihan Kabar disimpan di `localStorage` dan ditampilkan lagi saat halaman dibuka ulang. Nilai divalidasi terhadap pilihan yang dikenal; tidak ada pelacakan atau request jaringan.
 
-**FR-19 Tulis pesan sendiri (Phase 10 selesai)**
-Di bagian balas, satu kolom opsional berbentuk kartu doodle berselotip untuk penerima menulis pesannya sendiri. Pesan digabung ke teks WhatsApp setelah prefill pengirim, dibatasi panjangnya, dan disimpan di `localStorage` sebagai draft. Kolom kosong berarti hanya prefill yang terkirim.
+**FR-19 Tulis pesan sendiri (Phase 15 selesai)**
+Di bagian balas, satu kolom opsional berbentuk kartu doodle berselotip untuk penerima menulis pesannya sendiri. Teks kolom 16 px, border ivory 40%, dan input tautan fallback minimal 44 px agar nyaman disentuh dan tidak memicu zoom iOS. Pesan digabung ke teks WhatsApp setelah prefill pengirim, dibatasi panjangnya, dan disimpan di `localStorage` sebagai draft. Kolom kosong berarti hanya prefill yang terkirim.
 
 **FR-20 Bagikan kartu (Phase 10 selesai)**
 Satu tombol "Bagikan kartu" memakai Web Share API bila tersedia, lalu clipboard, lalu fallback manual (tautan ditampilkan untuk disalin). Tautan yang dibagikan bersih: tanpa query `?preview` dan tanpa hash. Umpan balik ditampilkan dan bisa dibaca pembaca layar.

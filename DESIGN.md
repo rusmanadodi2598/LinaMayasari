@@ -4,7 +4,7 @@
 
 **Tanggal:** 31 Desember 2026, 00.00 WIB (`Asia/Jakarta`)
 
-**Status:** Gaya doodle art disetujui. Hitung mundur wajib dipertahankan. Phase 12A sampai 12F selesai: sampul, surat (versi malam), galeri foto, Kabar, lilin, dan balasan sudah memakai doodle; QA rilis lulus (`docs/qa/2026-12-19-12f-release.md`). Phase 13 menghidupkan gerak doodle; Phase 14 menghidupkan amplop. Phase 15 (doodle lanjutan: tulisan tangan, polaroid, cap pos, arsir, bibir amplop) arahnya disetujui lewat mockup dan sedang berjalan (**15A–15E selesai**); spesifikasi di `docs/superpowers/specs/2026-12-19-doodle-advanced-design.md`. Perilaku kartu tetap mengacu ke [PRD.md](PRD.md); riwayat pengerjaan ada di [PHASES.md](PHASES.md).
+**Status:** Gaya doodle art disetujui. Hitung mundur wajib dipertahankan. Phase 12A sampai 12F selesai: sampul, surat (versi malam), galeri foto, Kabar, lilin, dan balasan sudah memakai doodle; QA rilis lulus (`docs/qa/2026-12-19-12f-release.md`). Phase 13 menghidupkan gerak doodle; Phase 14 menghidupkan amplop. Phase 15 (doodle lanjutan: tulisan tangan, polaroid, cap pos, arsir, bibir amplop) arahnya disetujui lewat mockup dan sedang berjalan (**15A–15F selesai, 2026-12-19**); spesifikasi di `docs/superpowers/specs/2026-12-19-doodle-advanced-design.md`. Perilaku kartu tetap mengacu ke [PRD.md](PRD.md); riwayat pengerjaan ada di [PHASES.md](PHASES.md).
 
 ## Konsep
 
@@ -58,7 +58,7 @@ Pertahankan latar malam panel surat tanpa tekstur kertas. Batasi bayangan pada t
 
 ## Huruf dan tata letak
 
-Kesan tulisan tangan datang dari gambar di sekitar huruf. Pertahankan dua font lokal yang sudah ada agar nama, pesan panjang, dan kontrol mudah dibaca di ponsel.
+Kesan tulisan tangan datang dari gambar di sekitar huruf. Pertahankan font lokal yang sudah ada (Fraunces, Instrument Sans, ditambah Caveat khusus label pendek) agar nama, pesan panjang, dan kontrol mudah dibaca di ponsel.
 
 | Elemen | Font | Ukuran / tinggi baris |
 |---|---|---|
@@ -68,6 +68,7 @@ Kesan tulisan tangan datang dari gambar di sekitar huruf. Pertahankan dua font l
 | Isi surat dan kolom balasan | Instrument Sans Variable | 16 sampai 18 px / 1,65 |
 | Tombol, status, caption | Instrument Sans Variable | 14 sampai 16 px / 1,5 |
 | Angka hitung mundur | Instrument Sans Variable | 24 sampai 30 px / 1,2; `tabular-nums` |
+| Nomor section, stempel tanggal, catatan pinggir, tanda tangan | Caveat Variable (lokal, `--font-hand`) | 17 sampai 46 px / 1,1; hanya label pendek, bukan paragraf |
 
 - **Ponsel:** satu kolom, tepi 20 px pada 320 px dan 24 px mulai 375 px. Jika ruang sempit, hilangkan bintang tambahan dulu. Jangan kecilkan isi surat atau sembunyikan tombol. Hitung mundur boleh menjadi dua baris berisi dua satuan per baris.
 - **Layar lebar:** pertahankan lebar baca surat maksimal 60ch. Sampul maksimal 48rem untuk blok tanggal, korsel boleh lebih lebar. Gunakan ruang kosong di tepi, jangan menggandakan doodle untuk mengisinya.
@@ -155,7 +156,7 @@ Animasi terasa seperti pena yang menggambar di kertas, bukan boneka yang melompa
 - **Sentuhan:** saat penunjuk diarahkan ke pembungkus `.envelope-live`, amplop melompat kecil sekali (`envelope-hop` 0,7 detik: naik 5 px, ayun kiri-kanan) lalu kembali bergoyang. Di layar sentuh tanpa hover, goyangan tetap terlihat.
 - **Goresan tidak bentrok:** path amplop tetap memakai `doodle-line` + `pathLength=1` untuk garis pena saat terlihat; animasi transform berada di grup dalam, jadi tidak bertabrakan dengan `reveal` di svg.
 
-## Fase 15: Doodle lanjutan (15A sampai 15E selesai; 15F menyusul)
+## Fase 15: Doodle lanjutan (selesai 2026-12-19)
 
 Detail lengkap ada di `docs/superpowers/specs/2026-12-19-doodle-advanced-design.md`; rencana kerja di `docs/superpowers/plans/2026-12-19-doodle-advanced.md`; mockup di `docs/doodle-art/mockup-advanced/index.html`.
 
