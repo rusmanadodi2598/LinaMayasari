@@ -131,7 +131,7 @@ Jika file musik tersedia, musik mulai otomatis pada **interaksi pengguna pertama
 Selama musik berputar, satu aksen ambient (api lilin) berdenyut halus mengikuti energi lagu memakai Web Audio API (`AnalyserNode`) tanpa dependency baru. Loop terbatas: hanya saat musik aktif, berhenti saat jeda, dan dimatikan total saat `prefers-reduced-motion`.
 
 **FR-14 Kabar (Phase 8 selesai)**
-Di antara scene foto dan lilin, satu pertanyaan singkat dengan tiga pilihan (Ketenangan, Keberanian, Keberuntungan). Memilih satu menampakkan satu pesan dari pengirim. Semua teks berasal dari pengirim, bukan karangan.
+Di antara scene foto dan lilin, satu pertanyaan singkat dengan tiga pilihan kartu doodle (Ketenangan, Keberanian, Keberuntungan); pilihan aktif bergaris amber dengan garis bawah doodle. Memilih satu menampakkan satu pesan italic dari pengirim di area aria-live. Semua teks berasal dari pengirim, bukan karangan.
 
 **FR-15 Balan via WhatsApp (Phase 8 selesai)**
 Di paling bawah setelah lilin, satu tombol yang membuka percakapan WhatsApp dengan pengirim (`wa.me/6287792290998`) dengan pesan pre-fill dari pengirim. Terbuka hanya saat diklik, bukan saat halaman dimuat.

@@ -101,7 +101,7 @@ Geser bebas di ponsel, satu halaman per klik panah. Hanya jalur foto yang bergul
 
 ### 4. Satu kabar · `Kabar`
 
-Tampilkan pertanyaan dan tiga pilihan: Ketenangan, Keberanian, Keberuntungan. Biarkan tombol turun baris bila perlu. Sebelum ada pilihan, area pesan kosong. Beri garis bawah dan `aria-pressed="true"` pada pilihan aktif. Tampilkan satu pesan terkait di `aria-live="polite"`. Pilihan valid yang tersimpan lokal mendapat penanda yang sama saat kartu dibuka lagi.
+Di tengah scene ada spark doodle amber: bintang kecil di antara dua guratan pendek. Judul “Satu kabar” memakai Fraunces dengan kata “kabar” italic amber. Pertanyaan memakai Instrument Sans 17 sampai 18 px. Tiga pilihan (Ketenangan, Keberanian, Keberuntungan) berupa kartu doodle bersudut tangan: garis ivory 35%, radius 13 sampai 16 px, teks 15 px. Biarkan tombol turun baris bila perlu. Pilihan aktif berganti garis dan teks ke amber, mendapat garis bawah doodle di bawah label, dan `aria-pressed="true"`. Sebelum ada pilihan, area pesan kosong. Jawaban tampil sebagai satu paragraf Fraunces italic 23 px di tengah, maksimal 42ch, di `aria-live="polite"`. Pilihan valid yang tersimpan lokal mendapat penanda yang sama saat kartu dibuka lagi. Tanpa panel atau bidang tambahan di belakang pilihan; doodle cukup di spark, judul, dan garis pilihan.
 
 ### 5. Satu cahaya terakhir · `Candle`
 
