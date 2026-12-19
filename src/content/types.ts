@@ -68,10 +68,17 @@ export type ReplyShare = {
   manualHint: string
 }
 
+export type CardNotes = {
+  openHint: string
+  letterNote: string
+}
+
 export type CardContent = {
   recipient: string
   greeting: string
   sender: string
+  letterHighlight: string
+  notes: CardNotes
   paragraphs: string[]
   photos: Photo[]
   closing: string

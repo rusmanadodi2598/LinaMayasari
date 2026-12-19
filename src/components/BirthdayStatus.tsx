@@ -10,6 +10,7 @@
  */
 import { AnimatePresence, m, useReducedMotion } from 'motion/react'
 import type { RefObject } from 'react'
+import { card } from '../content/card'
 import type { BirthdayPhase, Countdown } from '../lib/date'
 import type { UnlockMode } from '../lib/unlock'
 import { Countdown as CountdownView } from './Countdown'
@@ -76,7 +77,7 @@ export function BirthdayStatus({
             >
               {message}
             </m.p>
-            <m.div variants={item} className="mt-6">
+            <m.div variants={item} className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2">
               <button
                 ref={buttonRef}
                 type="button"
@@ -94,6 +95,12 @@ export function BirthdayStatus({
                   }`}
                 />
               </button>
+              <span
+                aria-hidden="true"
+                className="-rotate-[3deg] font-hand text-[27px] leading-none font-medium text-amber"
+              >
+                {card.notes.openHint}
+              </span>
             </m.div>
           </m.div>
         )}

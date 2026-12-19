@@ -19,6 +19,11 @@ export const card = {
   recipient: 'Lina',
   greeting: 'Untuk Lina,',
   sender: 'Dodi Rusmana',
+  letterHighlight: 'hari itu juga hari ulang tahunmu.',
+  notes: {
+    openHint: 'buka pelan-pelan →',
+    letterNote: 'dibaca pelan-pelan ya…',
+  },
   paragraphs: [
     'Tanggal 31 Desember selalu sibuk. Semua orang menutup tahun, menghitung yang sudah lewat, dan menyiapkan yang akan datang. Tapi ada satu hal yang sering terlewat: hari itu juga hari ulang tahunmu.',
     'Tahun ini kamu genap 27. Aku harap angka itu tidak terasa seperti tuntutan untuk buru-buru. Kalau ada hal yang belum selesai, tidak apa-apa. Kalau ada hal yang ingin kamu mulai, semoga tahun ini memberi keberanian untuk melangkah.',
