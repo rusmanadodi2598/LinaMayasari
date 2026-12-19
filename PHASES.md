@@ -915,3 +915,13 @@ Di luar lingkup: A (navigasi scene), E (satu bintang di akhir, butuh teks), F (k
 - [x] Status reveal aman dari tulis ulang className React (foto aktif, lilin ditiup, kartu Kabar) berkat atribut, bukan kelas.
 - [x] `npm run lint`, `typecheck`, `npm test` **273 tes / 23 file**, `npm run build` 124,30 KB gzip.
 - [x] QA browser: reveal jalan bertahap di 1366/375, hover nudge terukur, `stamp-in` jalan, reduced-motion menampilkan semua langsung (0 elemen tersembunyi), 0 error konsol, 0 permintaan eksternal.
+
+## Phase 14: Kotak surat hidup (2026-12-19)
+
+**Files:** `src/components/doodle/DoodleEnvelope.tsx`, `src/styles/motion.css`, `src/sections/Hero.tsx`, `src/sections/WaReply.tsx`, `src/components/doodle/doodle.test.tsx`, `DESIGN.md`, `PHASES.md`.
+
+- [x] Grup amplop ditandai `envelope-body`; keyframe `envelope-float` (4,4 dtk) di sumbu 25/21 viewBox; hover pada `.envelope-live` memicu `envelope-hop` 0,7 dtk lalu kembali ke goyangan.
+- [x] Diterapkan di amplop header sampul dan amplop besar blok balasan; tanpa hover tetap bergoyang pelan.
+- [x] Satu loop diam per section; semua di dalam guard reduced-motion (reduce: `animation-name: none`, kemiringan tetap -10°).
+- [x] Tes: `doodle.test.tsx` menambah 1 tes `envelope-body` (**274 tes / 23 file**).
+- [x] `npm run lint`, `typecheck`, `test`, `build` 124,32 KB gzip; QA browser: transform berubah antar sampel 1,4 dtk, hover → `envelope-hop, envelope-float`, 0 error konsol.
