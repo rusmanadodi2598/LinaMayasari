@@ -46,12 +46,12 @@ export function PhotoFrame({ photo, index }: Props) {
       </div>
       {photo.src !== null && !failed ? (
         photo.caption ? (
-          <figcaption className="px-1 pt-3 text-sm leading-relaxed text-ink/70">
+          <figcaption className="px-1 pt-3 text-sm leading-normal text-ink/70">
             {photo.caption}
           </figcaption>
         ) : null
       ) : (
-        <figcaption className="px-1 pt-3 text-sm leading-relaxed text-ink/70">
+        <figcaption className="px-1 pt-3 text-sm leading-normal text-ink/70">
           {`[CAPTION ${index + 1}]`}
         </figcaption>
       )}

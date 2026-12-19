@@ -38,6 +38,25 @@ for (const index of [0, 1, 2]) {
   })
 }
 
+const EMPTY: Photo = { id: 'foto-2', src: null, width: null, height: null, alt: null, caption: null }
+
+describe('PhotoFrame caption', () => {
+  const WITH = renderToStaticMarkup(<PhotoFrame photo={PHOTO} index={0} />)
+  const WITHOUT = renderToStaticMarkup(<PhotoFrame photo={EMPTY} index={1} />)
+  const NO_CAPTION = renderToStaticMarkup(<PhotoFrame photo={{ ...PHOTO, caption: null }} index={2} />)
+
+  it('caption asli dan placeholder memakai line-height 1,5', () => {
+    for (const markup of [WITH, WITHOUT]) {
+      expect(markup).toContain('leading-normal')
+      expect(markup).not.toContain('leading-relaxed')
+    }
+  })
+
+  it('foto tanpa caption tidak merender figcaption', () => {
+    expect(NO_CAPTION).not.toContain('<figcaption')
+  })
+})
+
 describe('PhotoFrame selotip', () => {
   const markup = renderToStaticMarkup(<PhotoFrame photo={PHOTO} index={0} />)
 
