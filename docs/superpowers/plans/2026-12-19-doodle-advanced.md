@@ -97,8 +97,8 @@
 
 **Files:** `DESIGN.md`, `PRD.md`, `PHASES.md`, `docs/qa/2026-12-19-15f-doodle-advanced.md`.
 
-- [ ] `DESIGN.md`: ganti status "Fase 15 draf" → selesai; tabel Huruf tambah baris Caveat; Interaksi dan gerak tambah flap.
-- [ ] `PRD.md`: FR-4 (polaroid), FR-14 (highlight), FR-15/19 (catatan), catatan durasi buka surat.
-- [ ] `PHASES.md`: Phase 15 → Selesai, checklist tuntas.
-- [ ] QA rilis: lint, typecheck, test, build; browser 320–1440 (overflow 0), tiga state waktu, semua kontrol, aksesibilitas (heading, label, 44 px, fokus), reduced-motion, kontras token + stempel tanggal, font lokal tanpa permintaan eksternal.
-- [ ] Tulis laporan QA + antislop Delivery Gate ke `docs/qa/2026-12-19-15f-doodle-advanced.md`.
+- [x] `DESIGN.md`: ganti status "Fase 15 draf" → selesai; tabel Huruf tambah baris Caveat; Interaksi dan gerak tambah flap.
+- [x] `PRD.md`: FR-4 (polaroid), FR-14 (highlight), FR-15/19 (catatan), catatan durasi buka surat.
+- [x] `PHASES.md`: Phase 15 → Selesai, checklist tuntas.
+- [x] QA rilis: lint, typecheck, test, build; browser 320–1440 (overflow 0), tiga state waktu, semua kontrol, aksesibilitas (heading, label, 44 px, fokus), reduced-motion, kontras token + stempel tanggal, font lokal tanpa permintaan eksternal.
+- [x] Tulis laporan QA + antislop Delivery Gate ke `docs/qa/2026-12-19-15f-doodle-advanced.md`.

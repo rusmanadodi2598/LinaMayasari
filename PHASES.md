@@ -926,11 +926,11 @@ Di luar lingkup: A (navigasi scene), E (satu bintang di akhir, butuh teks), F (k
 - [x] Tes: `doodle.test.tsx` menambah 1 tes `envelope-body` (**274 tes / 23 file**).
 - [x] `npm run lint`, `typecheck`, `test`, `build` 124,32 KB gzip; QA browser: transform berubah antar sampel 1,4 dtk, hover → `envelope-hop, envelope-float`, 0 error konsol.
 
-## Phase 15: Doodle lanjutan (rencana, 2026-12-19)
+## Phase 15: Doodle lanjutan (selesai, 2026-12-19)
 
 **Tujuan:** memperkuat karakter buku sketsa sesuai mockup yang disetujui: tulisan tangan untuk label, coretan stabilo, polaroid & selotip bervariasi, cap pos, arsir, doodle margin, bibir amplop terbuka; plus cleanup atribusi pengirim menjadi satu.
 
-**Status:** Sebagian (15A sampai 15E selesai 2026-12-19; 15F belum).
+**Status:** Selesai (15A sampai 15F selesai 2026-12-19).
 
 | Sub-fase | Fokus | Status |
 |---|---|---|
@@ -939,7 +939,7 @@ Di luar lingkup: A (navigasi scene), E (satu bintang di akhir, butuh teks), F (k
 | 15C | Foto: polaroid miring, bayangan stiker, selotip bervariasi, stempel tanggal | Selesai |
 | 15D | Kabar: highlight kutipan, kartu shadow + sketsa kedua, nomor section | Selesai |
 | 15E | Gerak bibir amplop (`LETTER_FLAP_MS`) | Selesai |
-| 15F | Dokumen & QA rilis lanjutan | Belum |
+| 15F | Dokumen & QA rilis lanjutan | Selesai |
 
 **Dokumen:** `docs/superpowers/specs/2026-12-19-doodle-advanced-design.md`, `docs/superpowers/plans/2026-12-19-doodle-advanced.md`, `docs/doodle-art/mockup-advanced/`, screenshot `docs/doodle-art/screenshots/advanced-*.png`.
 
@@ -948,9 +948,11 @@ Di luar lingkup: A (navigasi scene), E (satu bintang di akhir, butuh teks), F (k
 - [x] 15C Foto polaroid & selotip
 - [x] 15D Kabar & nomor section
 - [x] 15E Bibir amplop
-- [ ] 15F Dokumen & QA rilis
+- [x] 15F Dokumen & QA rilis
 
 **Catatan cleanup yang sudah dikerjakan lebih awal:** footer `Hero` tidak lagi menampilkan "Dari Dodi Rusmana" (blok kanan dihapus); nama pengirim hanya di `SenderSignature`.
+
+**15F (selesai 2026-12-19):** QA rilis Phase 15 (PR #20). `src/sections/WaReply.tsx` (textarea `text-[15px]` → `text-base`; input tautan fallback `text-xs` → `text-base` + `min-h-11` sehingga target 44 px dan tidak memicu zoom iOS). Dokumen: `DESIGN.md` (tabel Huruf + baris Caveat, status Fase 15 selesai, Interaksi & gerak sudah diperbarui di 15E), `PRD.md` (FR-3 amplop & atribusi tunggal, FR-4 polaroid & stempel tanggal, FR-14 highlight & bayangan kartu, FR-19 ukuran kolom), laporan `docs/qa/2026-12-19-15f-doodle-advanced.md`. Verifikasi: lint 91 file, typecheck, **315 tes / 26 file**, build `index-CAqpsbZO.js` 389,08 kB (**126,65 kB gzip**); QA Chromium: 3 state waktu, semua kontrol, 31 perhentian Tab semua outline terlihat, target `small: []`, overflow 0 di 320–1440, reduced-motion tanpa flap, 0 error, 0 permintaan eksternal; antislop Delivery Gate PASS.
 
 **15E (selesai 2026-12-19):** `src/components/EnvelopeFlap.tsx` (svg `viewBox 140 110`: badan + bibir terpisah, isian `ink-2`, garis ivory, hati amber; pembungkus `m.div` memudar keluar 0,22 dtk di 0,34 dtk; kelas `envelope-flap` / `--open` diatur lewat CSS + dua `requestAnimationFrame` supaya transisi tetap jalan setelah section keluar dari `hidden`), `src/styles/motion.css` (`.envelope-flap` transform-box view-box, transform-origin 70px 24px, transisi buka 0,24 dtk, tutup 0,18 dtk + jeda 0,18 dtk), `src/sections/Letter.tsx` (flap sebelum kertas; kertas/body/shadow delay `FLAP_S`), `src/lib/letter.ts` (`LETTER_FLAP_MS = 240`, `LETTER_OPEN_TOTAL_MS = 840`), `src/App.tsx` (lompatan ke surat `behavior: 'instant'` agar flap terlihat), tes `EnvelopeFlap.test.tsx` + `letter.test.ts` + `Letter.test.tsx` (**315 tes / 26 file**). QA: rotasi sampel 0° → -36° → -68° → -88° → -105° (selesai ~348 ms), transform-origin `70px 24px`, amplop opacity 1 → 0 dalam ~450 ms, kertas `clip-path` 100% → 0% selesai di ~1,1 dtk, fokus pindah ke `#surat`, reduced-motion: opacity 0 & `inset(0%)` seketika tanpa flap; overflow 0 di 375; 0 error konsol; build 126,65 KB gzip.
 
