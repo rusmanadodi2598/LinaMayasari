@@ -1,8 +1,8 @@
 /**
  * @file      src/components/PhotoCarousel.tsx
- * @for       Menampilkan foto sebagai baris korsel dengan panah di tepi layar.
+ * @for       Menampilkan foto sebagai korsel grid dengan panah di baris judul.
  * @uses      React, src/components/PhotoFrame.tsx, src/components/doodle/DoodleArrow.tsx, src/content/types.ts
- * @reason    Memberi ritme sampul game pada foto tanpa kehilangan kontrol keyboard.
+ * @reason    Memberi ritme galeri doodle: judul italic amber dan tiga bingkai per layar.
  * @author    Dodi Rusmana <rusmanadodi@kentangtech.com>
  * @layer     component
  * @stability experimental
@@ -52,10 +52,6 @@ export function PhotoCarousel({ photos }: Props) {
     }
   }, [])
 
-  if (photos.length === 0) {
-    return <p className="mt-8 text-sm text-muted">Belum ada foto untuk ditampilkan.</p>
-  }
-
   function scrollByPage(direction: 1 | -1) {
     const track = trackRef.current
     if (!track) return
@@ -70,53 +66,64 @@ export function PhotoCarousel({ photos }: Props) {
     track.scrollTo({ left: target, behavior: prefersReducedMotion() ? 'auto' : 'smooth' })
   }
 
-  return (
-    <div className="photo-carousel relative mt-4">
-      <section aria-roledescription="carousel" aria-label="Galeri foto kenangan">
-        <ul
-          id="galeri-foto"
-          ref={trackRef}
-          className="photo-track flex list-none gap-4 overflow-x-auto pt-8 pb-6"
-        >
-          {photos.map((photo, index) => (
-            <li
-              key={photo.id}
-              aria-roledescription="slide"
-              aria-label={`Foto ${index + 1} dari ${photos.length}`}
-              className={`photo-card shrink-0 transition-transform duration-300 ease-out hover:-translate-y-1 ${
-                index === activeIndex ? 'photo-card--drift' : ''
-              }`}
-            >
-              <PhotoFrame photo={photo} index={index} />
-            </li>
-          ))}
-        </ul>
-      </section>
+  const arrowClass =
+    'flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-ivory/30 text-ivory transition-[color,border-color] hover:border-amber hover:text-amber disabled:pointer-events-none disabled:opacity-30'
 
-      {photos.length > 1 ? (
-        <div className="photo-arrows pointer-events-none absolute -left-6 -right-6 z-10 flex items-center justify-between sm:-left-10 sm:-right-10">
-          <button
-            type="button"
-            onClick={() => scrollByPage(-1)}
-            disabled={!canPrev}
-            aria-label="Foto sebelumnya"
-            aria-controls="galeri-foto"
-            className="pointer-events-auto flex h-11 w-11 cursor-pointer items-center justify-center border border-ivory/40 bg-ink/85 text-ivory shadow-[0_12px_30px_-12px_rgba(0,0,0,0.9)] transition-[color,border-color,opacity] hover:border-amber hover:text-amber disabled:pointer-events-none disabled:opacity-30"
-          >
-            <DoodleArrow className="h-5 w-6 -scale-x-100" />
-          </button>
-          <button
-            type="button"
-            onClick={() => scrollByPage(1)}
-            disabled={!canNext}
-            aria-label="Foto berikutnya"
-            aria-controls="galeri-foto"
-            className="pointer-events-auto flex h-11 w-11 cursor-pointer items-center justify-center border border-ivory/40 bg-ink/85 text-ivory shadow-[0_12px_30px_-12px_rgba(0,0,0,0.9)] transition-[color,border-color,opacity] hover:border-amber hover:text-amber disabled:pointer-events-none disabled:opacity-30"
-          >
-            <DoodleArrow className="h-5 w-6" />
-          </button>
-        </div>
-      ) : null}
+  return (
+    <div className="photo-carousel relative">
+      <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
+        <h2
+          id="photos-title"
+          className="font-display text-[clamp(1.9rem,4vw,3rem)] leading-[1.15] tracking-[-0.04em] text-ivory"
+        >
+          Foto <em className="text-amber">kenangan</em>
+        </h2>
+        {photos.length > 1 ? (
+          <div className="photo-arrows ml-auto flex items-center gap-2.5">
+            <button
+              type="button"
+              onClick={() => scrollByPage(-1)}
+              disabled={!canPrev}
+              aria-label="Foto sebelumnya"
+              aria-controls="galeri-foto"
+              className={arrowClass}
+            >
+              <DoodleArrow className="h-5 w-6 -scale-x-100" />
+            </button>
+            <button
+              type="button"
+              onClick={() => scrollByPage(1)}
+              disabled={!canNext}
+              aria-label="Foto berikutnya"
+              aria-controls="galeri-foto"
+              className={arrowClass}
+            >
+              <DoodleArrow className="h-5 w-6" />
+            </button>
+          </div>
+        ) : null}
+      </div>
+
+      {photos.length === 0 ? (
+        <p className="mt-8 text-sm text-muted">Belum ada foto untuk ditampilkan.</p>
+      ) : (
+        <section aria-roledescription="carousel" aria-label="Galeri foto kenangan">
+          <ul id="galeri-foto" ref={trackRef} className="photo-track list-none">
+            {photos.map((photo, index) => (
+              <li
+                key={photo.id}
+                aria-roledescription="slide"
+                aria-label={`Foto ${index + 1} dari ${photos.length}`}
+                className={`photo-card transition-transform duration-300 ease-out hover:-translate-y-1 ${
+                  index === activeIndex ? 'photo-card--drift' : ''
+                }`}
+              >
+                <PhotoFrame photo={photo} index={index} />
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
     </div>
   )
 }

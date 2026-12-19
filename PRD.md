@@ -101,7 +101,7 @@ Sebelum tanggal, surat tidak bisa dibuka dan tidak ada tombol mati. Status menje
 Surat berisi salam, pesan pengirim, dan tanda tangan. Bisa dibuka dengan klik, Enter, atau Space. Fokus berpindah ke awal surat setelah dibuka.
 
 **FR-4 Foto**
-Foto asli ditampilkan dalam korsel horizontal bergaya sampul game. Kartu memakai bingkai ivory 4:5, crop tengah, dan alt text. Caption opsional. Panah berada di tepi layar dan sejajar tengah foto. Foto di bawah lipatan dimuat lazy. Layout tidak memotong wajah secara sembarangan.
+Foto asli ditampilkan dalam korsel horizontal tiga bingkai per layar di desktop (dua di tablet, satu setengah di ponsel). Kartu memakai bingkai ivory 4:5, crop tengah, dan alt text. Caption opsional memakai 15 px. Tombol panah doodle 44 px berada di baris judul, di kanan. Foto di bawah lipatan dimuat lazy. Layout tidak memotong wajah secara sembarangan.
 
 **FR-5 Lilin**
 Satu lilin tipis dengan api amber. Tombol "Tiup lilin" bisa dipakai dengan mouse, sentuhan, dan keyboard. Setelah ditiup, api padam, pesan penutup muncul, dan satu momen cahaya terjadi. Bisa diulang lewat tombol "Nyalakan lagi" atau refresh.

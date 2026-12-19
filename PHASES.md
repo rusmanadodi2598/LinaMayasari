@@ -850,3 +850,5 @@ Di luar lingkup: A (navigasi scene), E (satu bintang di akhir, butuh teks), F (k
 **Acceptance (12D):** selotip hanya di bingkai pertama dan tidak menutupi foto; panah doodle sejajar tengah foto; caption tetap terbaca; perilaku korsel, drift, dan reduced-motion tidak berubah.
 
 **Dependensi:** 12A.
+
+**Revisi 2026-12-19 (doodle penuh):** bingkai foto menjadi kartu kertas 12 px dengan selotip amber di tengah tepi atas bingkai pertama; judul “Foto kenangan” dengan kata italic amber dan tombol panah bundar 44 px di baris judul; korsel memakai grid snap tiga kartu per layar (dua di tablet, satu setengah di ponsel); caption 15 px; petunjuk teks “Geser atau pakai panah.” dihapus.

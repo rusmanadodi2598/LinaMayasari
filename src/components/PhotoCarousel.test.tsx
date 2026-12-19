@@ -1,8 +1,8 @@
 /**
  * @file      src/components/PhotoCarousel.test.tsx
- * @for       Menguji korsel foto: panah doodle, keadaan kosong, dan ruang selotip.
+ * @for       Menguji galeri foto: judul doodle, panah doodle, dan keadaan kosong.
  * @uses      Vitest, react-dom/server, src/components/PhotoCarousel.tsx
- * @reason    Menjaga navigasi tetap jelas dan panah doodle tidak menyerupai aksen bebas.
+ * @reason    Menjaga judul, navigasi, dan keadaan kosong tetap jelas dan dekoratif.
  * @author    Dodi Rusmana <rusmanadodi@kentangtech.com>
  * @layer     test
  * @stability experimental
@@ -30,6 +30,11 @@ const OLD_CHEVRON = 'M15 5 8 12l7 7'
 describe('PhotoCarousel dengan beberapa foto', () => {
   const markup = renderToStaticMarkup(<PhotoCarousel photos={[makePhoto('a'), makePhoto('b')]} />)
 
+  it('judul memakai kata kenangan italic amber', () => {
+    expect(markup).toContain('id="photos-title"')
+    expect(markup).toContain('Foto <em class="text-amber">kenangan</em>')
+  })
+
   it('memakai panah doodle, bukan chevron geometris', () => {
     expect(markup.match(new RegExp(ARROW_PATH, 'g'))?.length).toBe(2)
     expect(markup).not.toContain(OLD_CHEVRON)
@@ -39,18 +44,17 @@ describe('PhotoCarousel dengan beberapa foto', () => {
     expect(markup).toContain('-scale-x-100')
   })
 
-  it('kontainer panah memakai kelas photo-arrows dan tombol tetap 44 px', () => {
+  it('panah berada di baris judul dalam tombol bundar 44 px', () => {
     expect(markup).toContain('photo-arrows')
+    expect(markup).toContain('rounded-full')
     expect(markup).toContain('h-11 w-11')
-    expect(markup).toContain('border-ivory/40')
+    expect(markup).toContain('border-ivory/30')
     expect(markup).toContain('aria-label="Foto sebelumnya"')
     expect(markup).toContain('aria-label="Foto berikutnya"')
   })
 
-  it('track memberi ruang untuk selotip dan korsel tetap dekat judul', () => {
-    expect(markup).toContain('pt-8')
-    expect(markup).toContain('mt-4')
-    expect(markup).not.toContain('top-2')
+  it('track memakai kelas photo-track', () => {
+    expect(markup).toContain('photo-track')
   })
 
   it('tidak berisi NaN', () => {
@@ -70,8 +74,9 @@ describe('PhotoCarousel dengan satu foto', () => {
 describe('PhotoCarousel tanpa foto', () => {
   const markup = renderToStaticMarkup(<PhotoCarousel photos={[]} />)
 
-  it('menampilkan keadaan kosong', () => {
+  it('menampilkan keadaan kosong dengan judul tetap ada', () => {
     expect(markup).toContain('Belum ada foto untuk ditampilkan.')
+    expect(markup).toContain('id="photos-title"')
     expect(markup).not.toContain('photo-arrows')
   })
 })

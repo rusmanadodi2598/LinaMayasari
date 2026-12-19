@@ -54,8 +54,9 @@ describe('PhotoFrame caption', () => {
     <PhotoFrame photo={{ ...PHOTO, caption: null }} index={2} />,
   )
 
-  it('caption asli dan placeholder memakai line-height 1,5', () => {
+  it('caption asli dan placeholder memakai 15 px dengan line-height 1,5', () => {
     for (const markup of [WITH, WITHOUT]) {
+      expect(markup).toContain('text-[15px]')
       expect(markup).toContain('leading-normal')
       expect(markup).not.toContain('leading-relaxed')
     }
@@ -75,10 +76,12 @@ describe('PhotoFrame selotip', () => {
     expect(markup).toContain('pointer-events-none')
   })
 
-  it('di tepi kiri atas bingkai dengan pena ivory', () => {
-    expect(markup).toContain('-top-6')
-    expect(markup).toContain('left-6')
-    expect(markup).toContain('text-ivory')
+  it('di tengah tepi atas bingkai dengan pena amber', () => {
+    expect(markup).toContain('-top-3')
+    expect(markup).toContain('left-1/2')
+    expect(markup).toContain('-translate-x-1/2')
+    expect(markup).toContain('-rotate-[4deg]')
+    expect(markup).toContain('text-amber')
   })
 
   it('tidak berisi NaN', () => {
