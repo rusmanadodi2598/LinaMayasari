@@ -33,7 +33,7 @@ const CHOICE_ICON: Record<string, DoodleIconName> = {
 }
 
 const CHOICE_BASE =
-  'group relative inline-flex min-h-[52px] cursor-pointer items-center gap-2.5 rounded-[10px_13px_11px_12px/12px_10px_13px_11px] border-2 bg-ivory px-4 py-2.5 text-[15px] font-semibold text-ink transition-[border-color,transform]'
+  'group relative inline-flex min-h-[52px] cursor-pointer items-center gap-2.5 rounded-[10px_13px_11px_12px/12px_10px_13px_11px] border-2 bg-ivory px-4 py-2.5 text-[15px] font-semibold text-ink transition-[border-color,transform] active:scale-[0.97]'
 
 export function Kabar({ isOpen }: Props) {
   const [selected, setSelected] = useState<string | null>(() => loadKabarChoice(CHOICE_IDS))
@@ -156,7 +156,7 @@ export function Kabar({ isOpen }: Props) {
             <button
               type="button"
               onClick={resetChoice}
-              className="mt-4 inline-flex min-h-11 cursor-pointer items-center px-3 text-sm text-ivory/85 underline decoration-dotted underline-offset-4 transition-colors hover:text-amber"
+              className="mt-4 inline-flex min-h-11 cursor-pointer items-center px-3 text-sm text-ivory/85 underline decoration-dotted underline-offset-4 transition-colors hover:text-amber active:translate-y-px"
             >
               Ganti pilihan
             </button>

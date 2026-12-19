@@ -67,7 +67,7 @@ export function PhotoCarousel({ photos }: Props) {
   }
 
   const arrowClass =
-    'flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-ivory/30 text-ivory transition-[color,border-color] hover:border-amber hover:text-amber disabled:pointer-events-none disabled:opacity-30'
+    'flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-ivory/40 text-ivory transition-[color,border-color] hover:border-amber hover:text-amber active:translate-y-px disabled:pointer-events-none disabled:opacity-30'
 
   return (
     <div className="photo-carousel relative">
