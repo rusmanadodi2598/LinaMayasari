@@ -62,7 +62,9 @@ export function Hero({
 
       <header className="relative z-10 flex flex-col items-start gap-2 min-[375px]:flex-row min-[375px]:items-center min-[375px]:justify-between min-[741px]:items-start">
         <div className="flex items-center gap-2 font-display text-[17px] tracking-[-0.035em] text-ivory min-[375px]:gap-3 min-[741px]:text-xl">
-          <DoodleEnvelope className="reveal draw w-[31px] min-[375px]:w-[34px] min-[741px]:w-11" />
+          <span className="envelope-live inline-flex shrink-0">
+            <DoodleEnvelope className="reveal draw w-[31px] min-[375px]:w-[34px] min-[741px]:w-11" />
+          </span>
           <span>Kartu untuk {card.recipient}</span>
         </div>
         <MusicControl />

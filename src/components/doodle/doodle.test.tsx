@@ -93,6 +93,10 @@ describe('variasi props', () => {
     expect(render(<DoodleEnvelope />)).toContain('text-amber')
   })
 
+  it('DoodleEnvelope menandai badan amplop untuk animasi goyang', () => {
+    expect(render(<DoodleEnvelope />)).toContain('class="envelope-body"')
+  })
+
   it('DoodleTape berisi goresan tipis berlubang', () => {
     const markup = render(<DoodleTape />)
     expect(markup).toContain('opacity="0.25"')

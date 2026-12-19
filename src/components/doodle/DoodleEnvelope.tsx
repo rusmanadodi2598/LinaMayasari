@@ -23,7 +23,7 @@ export function DoodleEnvelope({ className }: DoodleProps) {
       strokeLinecap="round"
       strokeLinejoin="round"
     >
-      <g transform="rotate(-10 25 21)">
+      <g className="envelope-body" transform="rotate(-10 25 21)">
         <path
           className="doodle-line"
           pathLength={1}

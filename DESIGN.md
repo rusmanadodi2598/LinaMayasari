@@ -148,3 +148,9 @@ Animasi terasa seperti pena yang menggambar di kertas, bukan boneka yang melompa
 - **Sapuan kecil:** panah tombol utama dan panah galeri bergeser 2–4 px saat hover; kartu foto miring 0,5° dan terangkat saat hover; kartu Kabar miring 0,6° saat hover dan mengecil saat ditekan.
 - **Gulir halus:** `scroll-behavior: smooth` hanya di `prefers-reduced-motion: no-preference`, sehingga buka surat dan lompatan fokus terasa mengalir.
 - **Jeda masuk:** delay bertingkat lewat variabel CSS `--reveal-delay` (`revealDelay(ms)`), mis. spark 0 ms, judul 80 ms, bawah judul 200 ms, pilihan 220 ms, kartu foto 70 ms per indeks.
+
+## Fase 14: Kotak surat hidup
+
+- **Goyang pelan:** badan amplop (grup `envelope-body`, viewBox 52 x 42, sumbu putar 25/21) bergoyang `rotate -12,5° ↔ -7,5°` sambil naik sampai 1,6 px, periode 4,4 detik. Ini satu-satunya loop diam di sampul dan di blok balasan. Saat reduce, amplop diam pada kemiringan -10°.
+- **Sentuhan:** saat penunjuk diarahkan ke pembungkus `.envelope-live`, amplop melompat kecil sekali (`envelope-hop` 0,7 detik: naik 5 px, ayun kiri-kanan) lalu kembali bergoyang. Di layar sentuh tanpa hover, goyangan tetap terlihat.
+- **Goresan tidak bentrok:** path amplop tetap memakai `doodle-line` + `pathLength=1` untuk garis pena saat terlihat; animasi transform berada di grup dalam, jadi tidak bertabrakan dengan `reveal` di svg.

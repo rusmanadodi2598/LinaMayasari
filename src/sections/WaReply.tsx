@@ -101,7 +101,9 @@ export function WaReply({ isOpen }: Props) {
       <div className="relative mx-auto w-full max-w-2xl pt-8 sm:pt-12">
         <DoodleFrame className="reveal absolute inset-0 h-full w-full text-ivory/20" />
         <div className="relative flex flex-col items-center px-5 py-10 text-center sm:px-10 sm:py-12">
-          <DoodleEnvelope className="reveal draw w-16 text-ivory sm:w-[72px]" />
+          <span className="envelope-live inline-flex">
+            <DoodleEnvelope className="reveal draw w-16 text-ivory sm:w-[72px]" />
+          </span>
 
           <div className="mt-5 flex items-center gap-2.5">
             <DoodleStar filled className="hidden w-4 text-amber sm:block" />

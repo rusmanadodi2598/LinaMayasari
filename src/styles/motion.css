@@ -300,3 +300,59 @@
     animation: stamp-in 0.34s cubic-bezier(0.3, 0.7, 0.4, 1);
   }
 }
+
+/* ---- Kotak surat hidup (Phase 14): goyang pelan saat diam, melompat kecil saat disentuh ---- */
+
+@keyframes envelope-float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-12.5deg);
+  }
+  25% {
+    transform: translateY(-0.8px) rotate(-10deg);
+  }
+  50% {
+    transform: translateY(-1.6px) rotate(-7.5deg);
+  }
+  75% {
+    transform: translateY(-0.8px) rotate(-10deg);
+  }
+}
+
+@keyframes envelope-hop {
+  0% {
+    transform: translateY(0) rotate(-10deg);
+  }
+  30% {
+    transform: translateY(-5px) rotate(-17deg);
+  }
+  55% {
+    transform: translateY(-1px) rotate(-3deg);
+  }
+  80% {
+    transform: translateY(-3px) rotate(-12deg);
+  }
+  100% {
+    transform: translateY(0) rotate(-10deg);
+  }
+}
+
+/* Satu loop diam per kotak surat: goyang pelan di sumbu tengah amplop
+   (25, 21 di viewBox 52 x 42). Saat diarahkan, lompatan kecil sekali lalu
+   kembali ke goyangan. Semua di dalam guard reduced-motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .envelope-body {
+    transform-box: view-box;
+    transform-origin: 25px 21px;
+  }
+
+  .envelope-live .envelope-body {
+    animation: envelope-float 4.4s ease-in-out infinite;
+  }
+
+  .envelope-live:hover .envelope-body {
+    animation:
+      envelope-hop 0.7s ease-in-out,
+      envelope-float 4.4s ease-in-out 0.7s infinite;
+  }
+}
