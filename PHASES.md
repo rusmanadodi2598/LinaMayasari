@@ -859,9 +859,10 @@ Di luar lingkup: A (navigasi scene), E (satu bintang di akhir, butuh teks), F (k
 
 **Files:** ubah `src/sections/Kabar.tsx`; tambah `src/sections/Kabar.test.tsx`; ubah `DESIGN.md`, `PRD.md`, `PHASES.md`.
 
-- [x] Spark doodle amber di atas judul “Satu kabar” dengan kata italic amber.
-- [x] Pertanyaan memakai Instrument Sans 17 sampai 18 px.
-- [x] Tiga pilihan berupa kartu doodle bersudut tangan; pilihan aktif bergaris dan berteks amber dengan garis bawah doodle di bawah label.
-- [x] Jawaban tampil sebagai paragraf Fraunces italic 23 px di area `aria-live="polite"`.
+- [x] Blok Kabar dibingkai `DoodleFrame` ivory tipis; spark doodle amber di atas judul.
+- [x] Judul “Satu kabar” dengan kata italic amber, diapit bintang kecil, dan bergaris bawah doodle.
+- [x] Pertanyaan memakai Fraunces italic; jawaban Fraunces italic 23 px di area `aria-live="polite"`.
+- [x] Tiga pilihan berupa kartu kertas gading berikon doodle (bulan sabit, kilat, semanggi empat daun) di dalam lingkaran.
+- [x] Kartu aktif: border ink penuh, ikon berlatar amber, selotip amber di tepi atas, garis bawah doodle ink, `aria-pressed="true"`.
 - [x] Perilaku tetap: pilihan tersimpan lokal, area jawaban kosong sebelum memilih, animasi `kabar-reveal`.
 - [x] `npm run lint`, `typecheck`, `test`, `build` lulus; QA browser 320 sampai 1440.

@@ -2,7 +2,7 @@
  * @file      src/sections/Kabar.test.tsx
  * @for       Menguji tampilan doodle scene Kabar.
  * @uses      Vitest, react-dom/server, src/sections/Kabar.tsx
- * @reason    Menjaga judul, spark, pilihan, dan area jawaban tetap sesuai DESIGN.md.
+ * @reason    Menjaga bingkai, spark, kartu kertas berikon, dan area jawaban sesuai DESIGN.md.
  * @author    Dodi Rusmana <rusmanadodi@kentangtech.com>
  * @layer     test
  * @stability experimental
@@ -15,28 +15,34 @@ import { Kabar } from './Kabar'
 const markup = renderToStaticMarkup(<Kabar isOpen />)
 
 describe('Kabar', () => {
-  it('judul memakai kata kabar italic amber', () => {
+  it('judul memakai kata kabar italic amber dengan garis bawah doodle', () => {
     expect(markup).toContain('id="kabar-title"')
     expect(markup).toContain('Satu <em class="text-amber">kabar</em>')
+    expect(markup).toContain('M3 12Q76 -1 176 6')
   })
 
-  it('menampilkan spark doodle di atas judul', () => {
+  it('dibingkai bingkai doodle dan spark di atas judul', () => {
+    expect(markup).toContain('M4 8C28 3 70 2 96 6')
     expect(markup).toContain('M53 3Q53.9 13 63.4 14')
   })
 
-  it('menampilkan pertanyaan dan tiga pilihan berbentuk kartu doodle', () => {
+  it('menampilkan tiga kartu kertas doodle berikon', () => {
     for (const label of ['Ketenangan', 'Keberanian', 'Keberuntungan']) {
       expect(markup).toContain(label)
     }
     expect(markup.match(/<button/g)?.length).toBe(3)
     expect(markup.match(/aria-pressed="false"/g)?.length).toBe(3)
-    expect(markup).toContain('rounded-[13px_16px_14px_11px/16px_11px_15px_12px]')
+    expect(markup.match(/bg-ivory/g)?.length).toBe(3)
+    expect(markup).toContain('rounded-[10px_13px_11px_12px/12px_10px_13px_11px]')
+    expect(markup).toContain('M20 4.5C11.5 3.5 4.5 10 5.5 17.5')
+    expect(markup).toContain('M19 4L8 18L14.5 18L12 28')
+    expect(markup).toContain('M16 15C11 11 11 5 16 3.5')
   })
 
-  it('belum menampilkan garis bawah atau jawaban sebelum memilih', () => {
+  it('belum menampilkan selotip, garis pilihan, atau jawaban sebelum memilih', () => {
     expect(markup).toContain('aria-live="polite"')
     expect(markup).not.toContain('kabar-reveal')
-    expect(markup).not.toContain('M3 12Q76 -1 176 6')
+    expect(markup).not.toContain('M2 2L98 1')
   })
 
   it('tidak berisi NaN', () => {

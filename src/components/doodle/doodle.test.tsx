@@ -13,6 +13,8 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
 import { DoodleArrow } from './DoodleArrow'
 import { DoodleEnvelope } from './DoodleEnvelope'
+import { DoodleFrame } from './DoodleFrame'
+import { DoodleIcon } from './DoodleIcon'
 import { DoodleOval } from './DoodleOval'
 import { DoodleSeal } from './DoodleSeal'
 import { DoodleSpark } from './DoodleSpark'
@@ -25,6 +27,7 @@ type Case = [name: string, build: (className?: string) => ReactElement]
 const CASES: Case[] = [
   ['DoodleArrow', (className) => <DoodleArrow className={className} />],
   ['DoodleEnvelope', (className) => <DoodleEnvelope className={className} />],
+  ['DoodleFrame', (className) => <DoodleFrame className={className} />],
   ['DoodleOval', (className) => <DoodleOval className={className} />],
   ['DoodleSeal', (className) => <DoodleSeal className={className} />],
   ['DoodleSpark', (className) => <DoodleSpark className={className} />],
@@ -95,4 +98,24 @@ describe('variasi props', () => {
     expect(markup).toContain('opacity="0.25"')
     expect(markup).toContain('var(--color-ink)')
   })
+})
+
+describe('DoodleIcon', () => {
+  const ICONS: [name: 'calm' | 'courage' | 'luck', path: string][] = [
+    ['calm', 'M20 4.5C11.5 3.5 4.5 10 5.5 17.5'],
+    ['courage', 'M19 4L8 18L14.5 18L12 28'],
+    ['luck', 'M16 15C11 11 11 5 16 3.5'],
+  ]
+
+  for (const [name, path] of ICONS) {
+    it(`${name} menggambar path pena yang dekoratif`, () => {
+      const markup = render(<DoodleIcon name={name} className="h-5 w-5" />)
+      expect(markup.startsWith('<svg')).toBe(true)
+      expect(markup).toContain('aria-hidden="true"')
+      expect(markup).toContain('stroke="currentColor"')
+      expect(markup).toContain(path)
+      expect(markup).toContain('h-5 w-5')
+      expect(markup).not.toContain('NaN')
+    })
+  }
 })
