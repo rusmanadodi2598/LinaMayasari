@@ -109,7 +109,7 @@ Komposisi tetap di tengah dan dibingkai bingkai sketsa ivory (`DoodleFrame`) sep
 
 ### 6. Balas ke Dodi · `WaReply`
 
-Garis lipatan amplop kecil di atas judul menandai tempat membalas. Label tetap terlihat di atas kolom opsional. Kolom rata kiri dan polos, tanpa gambar di area ketik. Pertahankan batas karakter dan draf lokal. Pesan kosong memakai teks bawaan pengirim. WhatsApp hanya terbuka setelah tautannya dipilih.
+Blok balasan dibingkai bingkai sketsa ivory (`DoodleFrame`) dan dibuka dengan amplop doodle berhati amber di atas judul “Balas ke Dodi” (kata “Dodi” italic amber, diapit bintang, bergaris bawah doodle amber). Kolom tulis berada dalam kartu ink-2 bersudut tangan dengan garis ivory 40% dan selotip amber di tepi atas; label dan petunjuk di dalam kartu, kolom mengetik rata kiri bergaris ivory 25% dengan fokus amber, hitungan karakter di kanan bawah kartu. Tombol “Kirim pesan balik ke Dodi” memakai gaya tombol utama doodle dengan panah doodle; “Bagikan kartu” adalah tombol sekunder bersudut tangan bergaris ivory. Pertahankan batas karakter dan draf lokal. Pesan kosong memakai teks bawaan pengirim. WhatsApp hanya terbuka setelah tautannya dipilih. Blok ditutup spark doodle kecil di bawah catatan.
 
 “Bagikan kartu” adalah aksi sekunder. Gunakan Web Share, lalu salin tautan bila tidak tersedia, lalu tampilkan tautan untuk disalin manual. Buang parameter pratinjau dan hash. Beri umpan balik yang bisa dibaca pembaca layar. Membatalkan panel berbagi bukan kegagalan.
 
