@@ -1,0 +1,98 @@
+/**
+ * @file      src/components/doodle/doodle.test.tsx
+ * @for       Menguji atribut dasar semua komponen doodle primitif.
+ * @uses      Vitest, react-dom/server, komponen di src/components/doodle/
+ * @reason    Gambar dekoratif harus konsisten: tersembunyi, memakai currentColor, dan aman dirender.
+ * @author    Dodi Rusmana <rusmanadodi@kentangtech.com>
+ * @layer     test
+ * @stability experimental
+ * @since     2026-12-18
+ */
+import type { ReactElement } from 'react'
+import { renderToStaticMarkup } from 'react-dom/server'
+import { describe, expect, it } from 'vitest'
+import { DoodleArrow } from './DoodleArrow'
+import { DoodleEnvelope } from './DoodleEnvelope'
+import { DoodleOval } from './DoodleOval'
+import { DoodleSeal } from './DoodleSeal'
+import { DoodleSpark } from './DoodleSpark'
+import { DoodleStar } from './DoodleStar'
+import { DoodleTape } from './DoodleTape'
+import { DoodleUnderline } from './DoodleUnderline'
+
+type Case = [name: string, build: (className?: string) => ReactElement]
+
+const CASES: Case[] = [
+  ['DoodleArrow', (className) => <DoodleArrow className={className} />],
+  ['DoodleEnvelope', (className) => <DoodleEnvelope className={className} />],
+  ['DoodleOval', (className) => <DoodleOval className={className} />],
+  ['DoodleSeal', (className) => <DoodleSeal className={className} />],
+  ['DoodleSpark', (className) => <DoodleSpark className={className} />],
+  ['DoodleStar', (className) => <DoodleStar className={className} />],
+  ['DoodleTape', (className) => <DoodleTape className={className} />],
+  ['DoodleUnderline', (className) => <DoodleUnderline className={className} />],
+]
+
+const render = (element: ReactElement) => renderToStaticMarkup(element)
+
+for (const [name, build] of CASES) {
+  describe(name, () => {
+    const markup = render(build())
+
+    it('dirender sebagai svg', () => {
+      expect(markup.startsWith('<svg')).toBe(true)
+    })
+
+    it('tersembunyi dari pembaca layar dan tidak bisa difokus', () => {
+      expect(markup).toContain('aria-hidden="true"')
+      expect(markup).toContain('focusable="false"')
+    })
+
+    it('memakai currentColor dengan ujung dan sambungan bulat', () => {
+      expect(markup).toContain('stroke="currentColor"')
+      expect(markup).toContain('stroke-linecap="round"')
+      expect(markup).toContain('stroke-linejoin="round"')
+    })
+
+    it('memiliki path dan tidak berisi NaN', () => {
+      expect(markup).toContain('<path')
+      expect(markup).not.toContain('NaN')
+    })
+
+    it('menambah className dari pemanggil tanpa menghapus pointer-events-none', () => {
+      const withClass = render(build('size-6 text-amber'))
+      expect(withClass).toContain('pointer-events-none')
+      expect(withClass).toContain('size-6 text-amber')
+    })
+  })
+}
+
+describe('variasi props', () => {
+  it('DoodleStar kosong memakai garis tanpa isi', () => {
+    expect(render(<DoodleStar />)).toContain('fill="none"')
+  })
+
+  it('DoodleStar filled memakai currentColor sebagai isi', () => {
+    expect(render(<DoodleStar filled />)).toContain('fill="currentColor"')
+  })
+
+  it('DoodleOval melebar mengikuti wadah tanpa menebalkan garis', () => {
+    const markup = render(<DoodleOval />)
+    expect(markup).toContain('preserveAspectRatio="none"')
+    expect(markup).toContain('vector-effect="non-scaling-stroke"')
+  })
+
+  it('DoodleUnderline mempertahankan tebal garis saat dilebarkan', () => {
+    expect(render(<DoodleUnderline />)).toContain('vector-effect="non-scaling-stroke"')
+  })
+
+  it('DoodleEnvelope memberi warna amber pada hati', () => {
+    expect(render(<DoodleEnvelope />)).toContain('text-amber')
+  })
+
+  it('DoodleTape berisi goresan tipis berlubang', () => {
+    const markup = render(<DoodleTape />)
+    expect(markup).toContain('opacity="0.25"')
+    expect(markup).toContain('var(--color-ink)')
+  })
+})
