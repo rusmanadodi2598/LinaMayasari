@@ -784,12 +784,12 @@ Di luar lingkup: A (navigasi scene), E (satu bintang di akhir, butuh teks), F (k
 
 **Tujuan:** menerapkan arah doodle art di DESIGN.md ke UI tanpa mengubah perilaku kartu: tiga state waktu, hitung mundur, surat, foto, Kabar, lilin, musik, balasan, dan bagikan tetap bekerja.
 
-**Status 2026-12-18:** 12A selesai. 12B sampai 12F belum dikerjakan.
+**Status 2026-12-19:** 12A dan 12B selesai. 12C sampai 12F belum dikerjakan.
 
 | Sub-fase | Fokus | Status |
 |---|---|---|
 | 12A | Fondasi: komponen SVG doodle primitif dan tes | Selesai |
-| 12B | Sampul malam dan kedatangan: oval tanggal, bintang, meteor, tombol panah | Belum |
+| 12B | Sampul malam dan kedatangan: oval tanggal, bintang, meteor, tombol panah | Selesai |
 | 12C | Surat: segel doodle, garis bawah nama pengirim | Belum |
 | 12D | Foto: selotip bingkai, panah korsel, caption | Belum |
 | 12E | Kabar, lilin, dan balasan: garis bawah pilihan, lilin doodle, amplop | Belum |
@@ -807,3 +807,18 @@ Di luar lingkup: A (navigasi scene), E (satu bintang di akhir, butuh teks), F (k
 **Acceptance (12A):** komponen tersedia untuk dipakai 12B sampai 12E; tidak ada perubahan visual pada UI; semua file di bawah 250 baris.
 
 **Dependensi:** Phase 10 dan DESIGN.md doodle art (PR docs/doodle-art).
+
+### 12B: Sampul malam dan kedatangan (selesai 2026-12-19)
+
+**Files:** ubah `src/sections/Hero.tsx`, `src/components/BirthdayStatus.tsx`, `src/components/Countdown.tsx`, `src/components/MusicControl.tsx`, `src/main.tsx`; tambah `src/components/HeroDoodle.tsx`; ubah `PHASES.md`, `DESIGN.md`.
+
+- [x] Sampul dua kolom: pesan dan tanggal di kiri, ilustrasi amplop di kanan; di ponsel ilustrasi di atas pesan.
+- [x] Tanggal memakai oval doodle, titik amber, dan bintang; header memakai amplop doodle dan "Kartu untuk Lina".
+- [x] Hitung mundur bergaya doodle dengan pemisah titik amber; tombol "Buka surat" memakai bidang ivory, garis ganda, dan panah doodle.
+- [x] Meteor, sequence kedatangan, reduced-motion, dan state sebelum, hari H, arsip tetap bekerja.
+- [x] Font italic Fraunces dimuat lokal untuk aksen; tanpa dependency baru.
+- [x] `npm run lint`, `typecheck`, `test`, `build` lulus; tanpa overflow 320 sampai 1440.
+
+**Acceptance (12B):** tampilan sampul sesuai pratinjau doodle yang disetujui; hitung mundur tetap tampil di state sebelum; tombol surat dan surat tetap bekerja.
+
+**Dependensi:** 12A dan Phase 11.

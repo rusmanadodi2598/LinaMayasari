@@ -9,6 +9,7 @@
  * @since     2026-12-06
  */
 import '@fontsource-variable/fraunces'
+import '@fontsource-variable/fraunces/wght-italic.css'
 import '@fontsource-variable/instrument-sans'
 import { domAnimation, LazyMotion, MotionConfig } from 'motion/react'
 import { StrictMode } from 'react'
