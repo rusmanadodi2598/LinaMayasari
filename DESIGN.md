@@ -4,7 +4,7 @@
 
 **Tanggal:** 31 Desember 2026, 00.00 WIB (`Asia/Jakarta`)
 
-**Status:** Gaya doodle art disetujui. Hitung mundur wajib dipertahankan. Phase 12A sampai 12F selesai: sampul, surat (versi malam), galeri foto, Kabar, lilin, dan balasan sudah memakai doodle; QA rilis lulus (`docs/qa/2026-12-19-12f-release.md`). Phase 13 menghidupkan gerak doodle; Phase 14 menghidupkan amplop. Phase 15 (doodle lanjutan: tulisan tangan, polaroid, cap pos, arsir, bibir amplop) arahnya disetujui lewat mockup dan sedang berjalan (**15A–15C selesai**); spesifikasi di `docs/superpowers/specs/2026-12-19-doodle-advanced-design.md`. Perilaku kartu tetap mengacu ke [PRD.md](PRD.md); riwayat pengerjaan ada di [PHASES.md](PHASES.md).
+**Status:** Gaya doodle art disetujui. Hitung mundur wajib dipertahankan. Phase 12A sampai 12F selesai: sampul, surat (versi malam), galeri foto, Kabar, lilin, dan balasan sudah memakai doodle; QA rilis lulus (`docs/qa/2026-12-19-12f-release.md`). Phase 13 menghidupkan gerak doodle; Phase 14 menghidupkan amplop. Phase 15 (doodle lanjutan: tulisan tangan, polaroid, cap pos, arsir, bibir amplop) arahnya disetujui lewat mockup dan sedang berjalan (**15A–15D selesai**); spesifikasi di `docs/superpowers/specs/2026-12-19-doodle-advanced-design.md`. Perilaku kartu tetap mengacu ke [PRD.md](PRD.md); riwayat pengerjaan ada di [PHASES.md](PHASES.md).
 
 ## Konsep
 
@@ -155,7 +155,7 @@ Animasi terasa seperti pena yang menggambar di kertas, bukan boneka yang melompa
 - **Sentuhan:** saat penunjuk diarahkan ke pembungkus `.envelope-live`, amplop melompat kecil sekali (`envelope-hop` 0,7 detik: naik 5 px, ayun kiri-kanan) lalu kembali bergoyang. Di layar sentuh tanpa hover, goyangan tetap terlihat.
 - **Goresan tidak bentrok:** path amplop tetap memakai `doodle-line` + `pathLength=1` untuk garis pena saat terlihat; animasi transform berada di grup dalam, jadi tidak bertabrakan dengan `reveal` di svg.
 
-## Fase 15: Doodle lanjutan (15A sampai 15C selesai; 15D sampai 15F menyusul)
+## Fase 15: Doodle lanjutan (15A sampai 15D selesai; 15E dan 15F menyusul)
 
 Detail lengkap ada di `docs/superpowers/specs/2026-12-19-doodle-advanced-design.md`; rencana kerja di `docs/superpowers/plans/2026-12-19-doodle-advanced.md`; mockup di `docs/doodle-art/mockup-advanced/index.html`.
 

@@ -39,6 +39,23 @@ describe('Kabar', () => {
     expect(markup).toContain('M16 15C11 11 11 5 16 3.5')
   })
 
+  it('kutipan menampilkan coretan stabilo pada kata kunci', () => {
+    expect(markup).toContain('Tahun ke-27 ini, yang mana yang paling kamu')
+    expect(markup).toContain('>harapkan<')
+    expect(markup).toContain('clip-path')
+    expect(markup).toContain('>harapkan</span>?')
+  })
+
+  it('kartu pilihan memakai bayangan stiker amber dan garis sketsa kedua', () => {
+    expect(markup).toContain('shadow-sticker-amber')
+    expect(markup).toContain('before:border-[1.5px]')
+    expect(markup).toContain('before:border-ivory/40')
+  })
+
+  it('menampilkan nomor section tulisan tangan 04', () => {
+    expect(markup).toContain('>04<')
+  })
+
   it('belum menampilkan selotip, garis pilihan, jawaban, atau tombol ganti sebelum memilih', () => {
     expect(markup).toContain('aria-live="polite"')
     expect(markup).not.toContain('kabar-reveal')

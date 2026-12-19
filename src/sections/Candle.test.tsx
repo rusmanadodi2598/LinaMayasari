@@ -38,6 +38,10 @@ describe('Candle', () => {
     expect(markup).toContain('Pesan penutup akan muncul setelah lilin ditiup.')
   })
 
+  it('menampilkan nomor section tulisan tangan 05', () => {
+    expect(markup).toContain('>05<')
+  })
+
   it('tidak berisi NaN', () => {
     expect(markup).not.toContain('NaN')
   })

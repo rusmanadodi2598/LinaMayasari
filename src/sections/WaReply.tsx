@@ -12,6 +12,7 @@ import { type ChangeEvent, useState } from 'react'
 import { DoodleArrow } from '../components/doodle/DoodleArrow'
 import { DoodleEnvelope } from '../components/doodle/DoodleEnvelope'
 import { DoodleFrame } from '../components/doodle/DoodleFrame'
+import { DoodleNumber } from '../components/doodle/DoodleNumber'
 import { DoodleSpark } from '../components/doodle/DoodleSpark'
 import { DoodleStar } from '../components/doodle/DoodleStar'
 import { DoodleTape } from '../components/doodle/DoodleTape'
@@ -106,6 +107,9 @@ export function WaReply({ isOpen }: Props) {
           </span>
 
           <div className="mt-5 flex items-center gap-2.5">
+            <span className="hidden min-[480px]:inline-flex">
+              <DoodleNumber value="06" />
+            </span>
             <DoodleStar filled className="hidden w-4 text-amber sm:block" />
             <div className="reveal flex w-fit flex-col items-center" style={revealDelay(80)}>
               <h2

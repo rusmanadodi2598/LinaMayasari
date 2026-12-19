@@ -43,6 +43,10 @@ describe('Letter', () => {
     expect(markup).toContain('font-hand')
   })
 
+  it('menampilkan nomor section tulisan tangan 02', () => {
+    expect(markup).toContain('>02<')
+  })
+
   it('tidak berisi NaN', () => {
     expect(markup).not.toContain('NaN')
   })

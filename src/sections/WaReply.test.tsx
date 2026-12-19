@@ -44,6 +44,10 @@ describe('WaReply', () => {
     expect(markup).toContain('Membuka percakapan WhatsApp dengan Dodi.')
   })
 
+  it('menampilkan nomor section tulisan tangan 06', () => {
+    expect(markup).toContain('>06<')
+  })
+
   it('tidak berisi NaN', () => {
     expect(markup).not.toContain('NaN')
   })
