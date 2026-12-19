@@ -32,7 +32,7 @@ type Props = {
 
 function getFooterText(phase: BirthdayPhase): string {
   if (phase === 'before') return '31 Desember 2026, 00.00 WIB.'
-  if (phase === 'today') return 'Hari ini, 31 Desember 2026.'
+  if (phase === 'today') return 'Surat dan foto sudah terbuka.'
   return 'Arsip 31 Desember 2026.'
 }
 
@@ -60,7 +60,7 @@ export function Hero({
         </div>
       ) : null}
 
-      <header className="relative z-10 flex items-center justify-between gap-2 min-[741px]:items-start">
+      <header className="relative z-10 flex flex-col items-start gap-2 min-[375px]:flex-row min-[375px]:items-center min-[375px]:justify-between min-[741px]:items-start">
         <div className="flex items-center gap-2 font-display text-[17px] tracking-[-0.035em] text-ivory min-[375px]:gap-3 min-[741px]:text-xl">
           <DoodleEnvelope className="w-[31px] min-[375px]:w-[34px] min-[741px]:w-11" />
           <span>Kartu untuk {card.recipient}</span>
@@ -109,7 +109,7 @@ export function Hero({
         </div>
       </div>
 
-      <footer className="relative z-10 flex items-center justify-between gap-4 text-[13px] text-muted min-[741px]:text-[15px]">
+      <footer className="relative z-10 flex flex-col items-start gap-1 text-[13px] text-muted min-[375px]:flex-row min-[375px]:items-center min-[375px]:justify-between min-[375px]:gap-4 min-[741px]:text-[15px]">
         <span className="flex items-center gap-2">
           <DoodleStar className="w-[18px] text-amber min-[741px]:w-[21px]" />
           <span role="status">{getFooterText(phase)}</span>

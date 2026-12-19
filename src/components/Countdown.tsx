@@ -8,7 +8,6 @@
  * @stability experimental
  * @since     2026-12-06
  */
-import { Fragment } from 'react'
 import type { Countdown as CountdownValue } from '../lib/date'
 
 type Props = {
@@ -37,11 +36,11 @@ export function Countdown({ value }: Props) {
       aria-label={label}
     >
       {UNITS.map((unit, index) => (
-        <Fragment key={unit.key}>
+        <div key={unit.key} className="flex items-start">
           {index > 0 ? (
             <span
               aria-hidden="true"
-              className="mt-2.5 h-1 w-1 shrink-0 rounded-full bg-amber shadow-[0_9px_0_var(--color-amber)]"
+              className="mt-2.5 mr-[clamp(19px,2.65vw,40px)] h-1 w-1 shrink-0 rounded-full bg-amber shadow-[0_9px_0_var(--color-amber)]"
             />
           ) : null}
           <div className="min-w-10">
@@ -55,7 +54,7 @@ export function Countdown({ value }: Props) {
               {unit.label}
             </span>
           </div>
-        </Fragment>
+        </div>
       ))}
     </div>
   )

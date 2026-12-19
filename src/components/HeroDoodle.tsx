@@ -44,7 +44,7 @@ export function HeroDoodle({ className }: Props) {
           patternUnits="userSpaceOnUse"
           patternTransform="rotate(38)"
         >
-          <path d="M1 0L0 7" stroke="#0A101C" strokeWidth={1.4} />
+          <path d="M1 0L0 7" stroke="var(--color-ink)" strokeWidth={1.4} />
         </pattern>
         <pattern
           id="hero-ruled"
@@ -53,7 +53,7 @@ export function HeroDoodle({ className }: Props) {
           patternUnits="userSpaceOnUse"
           patternTransform="rotate(-36)"
         >
-          <path d="M0 0L0 6" stroke="#0A101C" strokeWidth={1.8} />
+          <path d="M0 0L0 6" stroke="var(--color-ink)" strokeWidth={1.8} />
         </pattern>
       </defs>
       <g strokeWidth={2.2}>
@@ -90,17 +90,17 @@ export function HeroDoodle({ className }: Props) {
         <g transform="rotate(-10 255 241)" strokeWidth={3.1}>
           <path
             d="M95 194 Q144 150 240 78 Q250 70 262 79 L410 190 L409 372 Q266 379 94 373Z"
-            fill="#111A2B"
+            fill="var(--color-ink-2)"
           />
           <path
             d="M103 196L248 83L404 192 M91 215Q86 331 91 365M116 379Q174 382 272 380"
             strokeWidth={1.4}
           />
-          <g transform="rotate(5 245 183)" stroke="#0A101C">
+          <g transform="rotate(5 245 183)" stroke="var(--color-ink)">
             <path
               d="M127 275 L128 112 Q264 108 376 115 L373 294 L239 320Z"
-              fill="#F4EBDD"
-              stroke="#F4EBDD"
+              fill="var(--color-ivory)"
+              stroke="var(--color-ivory)"
               strokeWidth={6}
             />
             <path d="M133 281Q135 188 133 117 Q248 116 371 118 L368 271" strokeWidth={1.6} />
@@ -114,15 +114,15 @@ export function HeroDoodle({ className }: Props) {
             />
             <path
               d="M333 174 C295 148 325 137 331 152 C345 130 360 156 333 174Z"
-              fill="#E7B45C"
+              fill="var(--color-amber)"
               strokeWidth={2.6}
             />
           </g>
-          <g stroke="#0A101C">
+          <g stroke="var(--color-ink)">
             <path
               d="M96 194Q188 247 253 301 Q356 232 411 190 L410 372 Q288 375 95 374Z"
-              fill="#F4EBDD"
-              stroke="#F4EBDD"
+              fill="var(--color-ivory)"
+              stroke="var(--color-ivory)"
               strokeWidth={5}
             />
             <path
@@ -141,7 +141,7 @@ export function HeroDoodle({ className }: Props) {
             />
             <path
               d="M102 366Q166 314 237 271 Q252 257 271 272 L404 366Q200 370 102 366Z"
-              fill="#F4EBDD"
+              fill="var(--color-ivory)"
               strokeWidth={2.8}
             />
             <path
@@ -150,7 +150,7 @@ export function HeroDoodle({ className }: Props) {
             />
             <path
               d="M247 258 Q260 249 271 260 Q291 264 289 282 Q299 299 280 312 Q267 332 249 321 Q230 327 221 309 Q205 297 218 278Q218 261 247 258Z"
-              fill="#E7B45C"
+              fill="var(--color-amber)"
             />
             <path
               d="M240 267 C193 298 259 344 281 300 C287 278 266 258 246 265"
@@ -158,7 +158,7 @@ export function HeroDoodle({ className }: Props) {
             />
             <path
               d="M252 306 C213 278 246 273 251 287 C266 265 284 286 252 306Z"
-              fill="#F4EBDD"
+              fill="var(--color-ivory)"
               strokeWidth={2.6}
             />
           </g>
