@@ -21,24 +21,29 @@ const AMBER_FIELD = {
   background: 'radial-gradient(circle, var(--color-amber) 61%, transparent 62%)',
 }
 
+export function sealDurations(reduced: boolean) {
+  return { halves: reduced ? 0 : 0.42, label: reduced ? 0 : 0.22 }
+}
+
 export function LetterSeal({ open, reduced }: LetterSealProps) {
+  const duration = sealDurations(reduced)
   const top = {
     closed: { y: 0, rotate: 0 },
-    open: { y: -11, rotate: -17, transition: { duration: reduced ? 0 : 0.42 } },
+    open: { y: -11, rotate: -17, transition: { duration: duration.halves } },
   }
   const bottom = {
     closed: { y: 0, rotate: 0 },
-    open: { y: 11, rotate: 17, transition: { duration: reduced ? 0 : 0.42 } },
+    open: { y: 11, rotate: 17, transition: { duration: duration.halves } },
   }
   const label = {
     closed: { opacity: 1 },
-    open: { opacity: 0, transition: { duration: reduced ? 0 : 0.22 } },
+    open: { opacity: 0, transition: { duration: duration.label } },
   }
 
   return (
     <div
       aria-hidden="true"
-      className="absolute right-0 -top-2.5 h-[58px] w-[58px] rotate-[10deg] min-[741px]:-top-5 min-[741px]:h-[76px] min-[741px]:w-[76px]"
+      className="pointer-events-none absolute right-0 -top-2.5 h-[58px] w-[58px] rotate-[10deg] min-[741px]:-top-5 min-[741px]:h-[76px] min-[741px]:w-[76px]"
     >
       <m.span
         initial={false}

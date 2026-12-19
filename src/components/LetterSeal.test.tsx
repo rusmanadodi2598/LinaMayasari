@@ -10,7 +10,7 @@
  */
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
-import { LetterSeal } from './LetterSeal'
+import { LetterSeal, sealDurations } from './LetterSeal'
 
 const CASES: ['closed' | 'open', boolean][] = [
   ['closed', false],
@@ -23,8 +23,12 @@ for (const [state, reduced] of CASES) {
   describe(`LetterSeal ${state} reduced=${reduced}`, () => {
     const markup = renderToStaticMarkup(<LetterSeal open={state} reduced={reduced} />)
 
-    it('dekoratif dan tersembunyi dari pembaca layar', () => {
-      expect(markup).toContain('aria-hidden="true"')
+    it('dekoratif dan tersembunyi dari pembaca layar di akar', () => {
+      expect(markup).toMatch(/^<div[^>]*aria-hidden="true"/)
+    })
+
+    it('tidak menangkap klik atau seleksi di akar', () => {
+      expect(markup).toMatch(/^<div[^>]*class="[^"]*pointer-events-none/)
     })
 
     it('memuat label 31.12, dua setengah segel, dan dua clip-path', () => {
@@ -41,5 +45,16 @@ for (const [state, reduced] of CASES) {
     it('tidak berisi NaN', () => {
       expect(markup).not.toContain('NaN')
     })
+  })
+}
+
+const DURATIONS: [reduced: boolean, halves: number, label: number][] = [
+  [false, 0.42, 0.22],
+  [true, 0, 0],
+]
+
+for (const [reduced, halves, label] of DURATIONS) {
+  it(`sealDurations(${reduced}) durasi gerak sesuai reduced-motion`, () => {
+    expect(sealDurations(reduced)).toEqual({ halves, label })
   })
 }

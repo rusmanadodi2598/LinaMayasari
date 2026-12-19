@@ -89,7 +89,7 @@ for (const [state, reduced] of CASES) {
 - [ ] **Step 2: Jalankan test, pastikan gagal**
 
 Run: `npx vitest run src/components/LetterSeal.test.tsx`
-Expected: FAIL — gagal resolve `./LetterSeal`.
+Expected: FAIL karena gagal resolve `./LetterSeal`.
 
 - [ ] **Step 3: Implementasi `src/components/LetterSeal.tsx`**
 
@@ -164,7 +164,7 @@ for (const name of CASES) {
 - [ ] **Step 2: Jalankan test, pastikan gagal**
 
 Run: `npx vitest run src/components/SenderSignature.test.tsx`
-Expected: FAIL — gagal resolve `./SenderSignature`.
+Expected: FAIL karena gagal resolve `./SenderSignature`.
 
 - [ ] **Step 3: Implementasi `src/components/SenderSignature.tsx`**
 

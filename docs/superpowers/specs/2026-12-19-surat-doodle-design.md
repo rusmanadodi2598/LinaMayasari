@@ -1,4 +1,4 @@
-# Draft Desain: Surat Bergaya Doodle — Segel dan Garis Bawah Nama Pengirim (Phase 12C)
+# Draft Desain: Segel Doodle dan Garis Bawah Nama Pengirim Surat (Phase 12C)
 
 **Tanggal:** 2026-12-19
 **Penulis:** Dodi Rusmana
@@ -15,7 +15,7 @@ Dari `docs/doodle-art/preview-style.html`:
 
 **Segel (`.seal` / `.stamp`)**
 - Kotak 76px di desktop, 58px di ponsel; `position:absolute; right:0; top:-20px` (ponsel `top:-10px`), `rotate(10deg)`.
-- Lapisan amber: `background: radial-gradient(circle, var(--color-amber) 61%, transparent 62%)` — bidang amber lembut di dalam garis pena.
+- Lapisan amber: `background: radial-gradient(circle, var(--color-amber) 61%, transparent 62%)` membentuk bidang amber lembut di dalam garis pena.
 - Garis doodle: SVG segel (dua lengkung yang sedikit berbeda) warna ink (`currentColor` = `--color-ink` di kertas).
 - Label `31.12` di tengah: Fraunces 560, 17px desktop / 14px ponsel, warna ink.
 
@@ -37,7 +37,7 @@ Dari `docs/doodle-art/preview-style.html`:
 ### F2. Garis bawah nama pengirim
 
 - Komponen `src/components/SenderSignature.tsx`: nama pengirim italic Fraunces (24px, dalam rentang 20–24px DESIGN.md) + SVG primitif `DoodleUnderline` selebar nama, tinggi 16px, stroke ink, menempel dengan overlap 4px.
-- Tampil bersama badan surat (opacity badan, tanpa animasi menggambar — "coretan ikut kertas").
+- Tampil bersama badan surat (opacity badan, tanpa animasi menggambar, sesuai "coretan ikut kertas").
 - Tidak ada hiasan di sela paragraf.
 
 ## Non-goals (fase ini)
