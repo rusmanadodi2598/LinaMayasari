@@ -119,3 +119,25 @@ describe('DoodleIcon', () => {
     })
   }
 })
+
+describe('goresan pena (Phase 13)', () => {
+  const DRAW_CASES: [name: string, element: ReactElement, path: string][] = [
+    ['DoodleSpark', <DoodleSpark />, 'M2 15Q14 13 35 15M71 14L103 12'],
+    ['DoodleEnvelope', <DoodleEnvelope />, 'M5 9Q19 7 46 9'],
+    ['DoodleSeal', <DoodleSeal />, 'M51 5C21 2 4 28 6 53'],
+  ]
+
+  for (const [name, element, path] of DRAW_CASES) {
+    it(`${name} menandai path luar sebagai doodle-line dengan pathLength 1`, () => {
+      const markup = render(element)
+      expect(markup).toContain('class="doodle-line"')
+      expect(markup).toMatch(/pathLength="1"|pathlength="1"/)
+      expect(markup).toContain(path)
+    })
+  }
+
+  it('DoodleFrame dan DoodleUnderline tidak memakai dash karena non-scaling-stroke', () => {
+    expect(render(<DoodleFrame />)).not.toContain('doodle-line')
+    expect(render(<DoodleUnderline />)).not.toContain('doodle-line')
+  })
+})

@@ -20,6 +20,7 @@ import { DOODLE_PRIMARY_BUTTON } from '../components/doodle/doodleButton'
 import { SceneSeam } from '../components/SceneSeam'
 import { card } from '../content/card'
 import { useBlowGesture } from '../hooks/useBlowGesture'
+import { revealDelay } from '../lib/reveal'
 
 type Props = {
   isOpen: boolean
@@ -72,29 +73,33 @@ export function Candle({ isOpen }: Props) {
       <SceneSeam edge="top" tone="warm" />
       <div aria-hidden="true" className={`candle-warmth ${isBlown ? 'candle-warmth--off' : ''}`} />
       <div className="relative mx-auto w-full max-w-2xl pt-8 sm:pt-12">
-        <DoodleFrame className="absolute inset-0 h-full w-full text-ivory/20" />
+        <DoodleFrame className="reveal absolute inset-0 h-full w-full text-ivory/20" />
         <div className="relative flex flex-col items-center px-5 py-10 text-center sm:px-10 sm:py-12">
-          <DoodleSpark className="w-[72px] text-amber sm:w-[90px]" />
+          <DoodleSpark className="reveal draw w-[72px] text-amber sm:w-[90px]" />
           <div className="mt-5 flex items-center gap-2.5">
             <DoodleStar filled className="hidden w-4 text-amber sm:block" />
-            <div className="flex w-fit flex-col items-center">
+            <div className="reveal flex w-fit flex-col items-center" style={revealDelay(80)}>
               <h2
                 id="candle-title"
                 className="font-display text-[clamp(1.9rem,4vw,3rem)] leading-[1.15] tracking-[-0.04em] text-ivory"
               >
                 Satu cahaya <em className="text-amber">terakhir</em>
               </h2>
-              <DoodleUnderline className="-mt-1 block h-3 w-full text-amber/80" />
+              <DoodleUnderline className="reveal wipe [--reveal-delay:200ms] -mt-1 block h-3 w-full text-amber/80" />
             </div>
             <DoodleStar className="hidden w-3.5 text-ivory/70 sm:block" />
           </div>
-          <p className="mt-4 max-w-sm text-balance text-[15px] leading-relaxed text-muted">
+          <p
+            className="reveal mt-4 max-w-sm text-balance text-[15px] leading-relaxed text-muted"
+            style={revealDelay(140)}
+          >
             Satu tiupan kecil untuk menutup tahun.
           </p>
 
           <div
             ref={figureRef}
-            className={`relative mt-8 flex flex-col items-center ${isBlown ? '' : 'touch-none'}`}
+            className={`reveal relative mt-8 flex flex-col items-center ${isBlown ? '' : 'touch-none'}`}
+            style={revealDelay(180)}
             aria-hidden="true"
           >
             <div className="relative w-[min(70vw,230px)]">

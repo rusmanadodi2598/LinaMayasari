@@ -80,14 +80,18 @@ export function BirthdayStatus({
               <button
                 ref={buttonRef}
                 type="button"
-                className={DOODLE_PRIMARY_BUTTON}
+                className={`${DOODLE_PRIMARY_BUTTON} group`}
                 aria-expanded={isLetterOpen}
                 aria-controls="surat"
                 onClick={onToggleLetter}
               >
                 {isLetterOpen ? 'Tutup surat' : 'Buka surat'}
                 <DoodleArrow
-                  className={`w-7 transition-transform ${isLetterOpen ? '-rotate-90' : ''}`}
+                  className={`w-7 transition-transform ${
+                    isLetterOpen
+                      ? '-rotate-90 group-hover:-translate-y-0.5'
+                      : 'group-hover:translate-x-1'
+                  }`}
                 />
               </button>
             </m.div>

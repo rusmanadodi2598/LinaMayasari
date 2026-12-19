@@ -896,3 +896,22 @@ Di luar lingkup: A (navigasi scene), E (satu bintang di akhir, butuh teks), F (k
 - [x] Kontras token lulus AA; batas kontrol dinaikkan ke ≥ 3,42:1 (panah galeri, pil musik, textarea balasan).
 - [x] Reduced motion: animasi 0,01 ms, drift foto mati, hitung mundur tetap dihormati.
 - [x] antislop Delivery Gate (mode during): semua butir PASS; pengecualian yang disengaja dicatat di laporan QA.
+
+## Phase 13: Hidup doodle (2026-12-19)
+
+**Tujuan:** menghidupkan gerak agar selaras dengan gaya doodle: garis digambar saat terlihat, kartu dicap, panah bergeser halus, tanpa mengubah perilaku kartu.
+
+| Sub-fase | Fokus | Status |
+|---|---|---|
+| 13A | Sistem reveal: observer global, helper delay, keyframe `reveal-rise` / `wipe-in` / `doodle-draw` / `stamp-in` | Selesai |
+| 13B | Penerapan di semua section dan micro-interaction | Selesai |
+
+**Files:** tambah `src/hooks/useRevealObserver.ts`, `src/lib/reveal.ts`, `src/lib/reveal.test.ts`; ubah `src/App.tsx`, `src/styles/motion.css`, `src/index.css`, `src/components/doodle/{DoodleEnvelope,DoodleSeal,DoodleSpark,doodle.test}.tsx`, `src/components/{LetterFrame,PhotoCarousel,BirthdayStatus,SenderSignature}.tsx`, `src/sections/{Hero,Letter,Kabar,Candle,WaReply}.tsx`, `DESIGN.md`, `PHASES.md`.
+
+- [x] Observer global menambah atribut `data-revealed` sekali; MutationObserver ikut menangani node baru; reduced-motion menandai semua langsung.
+- [x] Garis pena digambar saat terlihat: spark, amplop, segel memakai `pathLength=1` + `doodle-draw`; garis bawah dan oval tanggal digores dengan `wipe-in` (scaleX); bingkai dan ilustrasi sampul naik halus.
+- [x] Penerapan di semua section: sampul, surat, foto, Kabar, lilin, balasan; delay bertingkat 70–240 ms.
+- [x] Micro-interaction: panah tombol utama & panah galeri bergeser saat hover, kartu Kabar dicap (`stamp-in`) dan miring saat hover, kartu foto miring tipis saat hover, gulir halus.
+- [x] Status reveal aman dari tulis ulang className React (foto aktif, lilin ditiup, kartu Kabar) berkat atribut, bukan kelas.
+- [x] `npm run lint`, `typecheck`, `npm test` **273 tes / 23 file**, `npm run build` 124,30 KB gzip.
+- [x] QA browser: reveal jalan bertahap di 1366/375, hover nudge terukur, `stamp-in` jalan, reduced-motion menampilkan semua langsung (0 elemen tersembunyi), 0 error konsol, 0 permintaan eksternal.

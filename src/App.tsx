@@ -11,6 +11,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { AudioProvider } from './hooks/AudioProvider'
 import { useBirthdayClock } from './hooks/useBirthdayClock'
+import { useRevealObserver } from './hooks/useRevealObserver'
 import { useUnlockMoment } from './hooks/useUnlockMoment'
 import type { Countdown } from './lib/date'
 import { isUnlockPreview } from './lib/preview'
@@ -29,6 +30,7 @@ function getInitialReplay(): boolean {
 }
 
 function Card() {
+  useRevealObserver()
   const { phase, countdown } = useBirthdayClock()
   const [replayUnlock] = useState(getInitialReplay)
   const { mode: unlockMode, phase: effectivePhase } = useUnlockMoment(phase, replayUnlock)

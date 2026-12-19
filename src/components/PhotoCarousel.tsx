@@ -11,6 +11,7 @@
 import { useEffect, useRef, useState } from 'react'
 import type { Photo } from '../content/types'
 import { useActivePhoto } from '../hooks/useActivePhoto'
+import { revealDelay } from '../lib/reveal'
 import { DoodleArrow } from './doodle/DoodleArrow'
 import { PhotoFrame } from './PhotoFrame'
 
@@ -67,14 +68,14 @@ export function PhotoCarousel({ photos }: Props) {
   }
 
   const arrowClass =
-    'flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-ivory/40 text-ivory transition-[color,border-color] hover:border-amber hover:text-amber active:translate-y-px disabled:pointer-events-none disabled:opacity-30'
+    'group flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-ivory/40 text-ivory transition-[color,border-color] hover:border-amber hover:text-amber active:translate-y-px disabled:pointer-events-none disabled:opacity-30'
 
   return (
     <div className="photo-carousel relative">
       <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
         <h2
           id="photos-title"
-          className="font-display text-[clamp(1.9rem,4vw,3rem)] leading-[1.15] tracking-[-0.04em] text-ivory"
+          className="reveal font-display text-[clamp(1.9rem,4vw,3rem)] leading-[1.15] tracking-[-0.04em] text-ivory"
         >
           Foto <em className="text-amber">kenangan</em>
         </h2>
@@ -88,7 +89,7 @@ export function PhotoCarousel({ photos }: Props) {
               aria-controls="galeri-foto"
               className={arrowClass}
             >
-              <DoodleArrow className="h-5 w-6 -scale-x-100" />
+              <DoodleArrow className="h-5 w-6 -scale-x-100 transition-transform duration-200 group-hover:-translate-x-0.5" />
             </button>
             <button
               type="button"
@@ -98,7 +99,7 @@ export function PhotoCarousel({ photos }: Props) {
               aria-controls="galeri-foto"
               className={arrowClass}
             >
-              <DoodleArrow className="h-5 w-6" />
+              <DoodleArrow className="h-5 w-6 transition-transform duration-200 group-hover:translate-x-0.5" />
             </button>
           </div>
         ) : null}
@@ -114,9 +115,10 @@ export function PhotoCarousel({ photos }: Props) {
                 key={photo.id}
                 aria-roledescription="slide"
                 aria-label={`Foto ${index + 1} dari ${photos.length}`}
-                className={`photo-card transition-transform duration-300 ease-out hover:-translate-y-1 ${
+                className={`photo-card reveal transition-transform duration-300 ease-out hover:-translate-y-1 hover:-rotate-[0.5deg] ${
                   index === activeIndex ? 'photo-card--drift' : ''
                 }`}
+                style={revealDelay(index * 70)}
               >
                 <PhotoFrame photo={photo} index={index} />
               </li>

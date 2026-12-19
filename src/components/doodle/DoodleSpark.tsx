@@ -23,8 +23,17 @@ export function DoodleSpark({ className }: DoodleProps) {
       strokeLinecap="round"
       strokeLinejoin="round"
     >
-      <path d="M2 15Q14 13 35 15M71 14L103 12" strokeWidth={1.5} />
-      <path d="M53 3Q53.9 13 63.4 14Q53.9 15 53 25Q52.1 15 42.6 14Q52.1 13 53 3Z" />
+      <path
+        className="doodle-line"
+        pathLength={1}
+        d="M2 15Q14 13 35 15M71 14L103 12"
+        strokeWidth={1.5}
+      />
+      <path
+        className="doodle-line"
+        pathLength={1}
+        d="M53 3Q53.9 13 63.4 14Q53.9 15 53 25Q52.1 15 42.6 14Q52.1 13 53 3Z"
+      />
     </svg>
   )
 }

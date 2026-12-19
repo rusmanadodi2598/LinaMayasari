@@ -212,3 +212,91 @@
     will-change: transform;
   }
 }
+
+/* ---- Hidup doodle (Phase 13): reveal saat masuk viewport ---- */
+
+@keyframes reveal-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes wipe-in {
+  from {
+    opacity: 0.35;
+    transform: scaleX(0.04);
+  }
+  to {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+@keyframes doodle-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes stamp-in {
+  0% {
+    transform: scale(1.06) rotate(-1.4deg);
+  }
+  60% {
+    transform: scale(0.98) rotate(0.4deg);
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+/* Semua gerak reveal hanya saat pengguna tidak meminta reduced motion.
+   Elemen .reveal baru tampil setelah useRevealObserver menambahkan
+   atribut data-revealed, jadi tidak ada animasi yang berjalan di luar layar. */
+@media (prefers-reduced-motion: no-preference) {
+  .reveal {
+    opacity: 0;
+  }
+
+  .reveal[data-revealed] {
+    animation: reveal-rise 0.6s cubic-bezier(0.22, 0.7, 0.3, 1) var(--reveal-delay, 0ms) both;
+  }
+
+  /* Garis bawah dan oval tanggal digores dari kiri. Keduanya memakai
+     vector-effect non-scaling-stroke, sehingga scaleX lebih andal daripada dash. */
+  .reveal.wipe {
+    opacity: 1;
+    transform: scaleX(0.04);
+    transform-origin: left center;
+  }
+
+  .reveal.wipe[data-revealed] {
+    animation: wipe-in 0.6s cubic-bezier(0.22, 0.7, 0.3, 1) var(--reveal-delay, 0ms) both;
+  }
+
+  /* Garis pena: pathLength=1 + dasharray 1 membuat goresan tergambar bertahap.
+     Hanya untuk svg tanpa vector-effect non-scaling-stroke. */
+  .draw .doodle-line {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+  }
+
+  .draw[data-revealed] .doodle-line {
+    animation: doodle-draw 0.95s cubic-bezier(0.3, 0.55, 0.35, 1) var(--draw-delay, 0.12s) forwards;
+  }
+
+  .draw[data-revealed] .doodle-line:nth-of-type(n + 2) {
+    animation-delay: calc(var(--draw-delay, 0.12s) + 0.32s);
+  }
+
+  /* Kartu terpilih di Kabar dicap turun sekali. Tanpa fill-mode supaya
+     transform inline framer-motion (exit) tidak tertahan. */
+  .stamp-in {
+    animation: stamp-in 0.34s cubic-bezier(0.3, 0.7, 0.4, 1);
+  }
+}

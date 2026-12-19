@@ -4,7 +4,7 @@
 
 **Tanggal:** 31 Desember 2026, 00.00 WIB (`Asia/Jakarta`)
 
-**Status:** Gaya doodle art disetujui. Hitung mundur wajib dipertahankan. Phase 12A sampai 12F selesai: sampul, surat (versi malam), galeri foto, Kabar, lilin, dan balasan sudah memakai doodle; QA rilis lulus (`docs/qa/2026-12-19-12f-release.md`). Perilaku kartu tetap mengacu ke [PRD.md](PRD.md); riwayat pengerjaan ada di [PHASES.md](PHASES.md).
+**Status:** Gaya doodle art disetujui. Hitung mundur wajib dipertahankan. Phase 12A sampai 12F selesai: sampul, surat (versi malam), galeri foto, Kabar, lilin, dan balasan sudah memakai doodle; QA rilis lulus (`docs/qa/2026-12-19-12f-release.md`). Phase 13 menghidupkan gerak doodle: garis digambar saat terlihat, kartu dicap, panah bergeser halus. Perilaku kartu tetap mengacu ke [PRD.md](PRD.md); riwayat pengerjaan ada di [PHASES.md](PHASES.md).
 
 ## Konsep
 
@@ -135,3 +135,16 @@ Blok balasan dibingkai bingkai sketsa ivory (`DoodleFrame`) dan dibuka dengan am
 
 - **Gestur tiup:** di scene lilin, geser ke atas di api memadamkan lilin tanpa menggulir halaman (`touch-action: none`). Tombol "Tiup lilin" tetap kontrol utama untuk keyboard dan pembaca layar; gestur tetap bekerja di reduced-motion karena tiup adalah perubahan state, bukan motion.
 - **Drift foto:** foto paling depan di korsel ber-drift Ken Burns halus (zoom 1 ke 1.05, 12 detik, alternate). Satu elemen saja; hanya aktif di `prefers-reduced-motion: no-preference`.
+
+## Fase 13: Hidup doodle
+
+Animasi terasa seperti pena yang menggambar di kertas, bukan boneka yang melompat. Semua gerak di bawah ini hanya ada di dalam `@media (prefers-reduced-motion: no-preference)`; saat reduce, semua blok tampil langsung di posisi akhir.
+
+- **Reveal saat masuk layar:** `useRevealObserver` mengamati semua `.reveal` (termasuk node baru lewat `MutationObserver`) lalu menambahkan atribut `data-revealed` sekali saat 12% blok terlihat. Elemen naik 14 px dan muncul dalam 0,6 detik. Atribut dipakai, bukan kelas, supaya className kartu yang dinamis (foto aktif, lilin ditiup) tidak menghapus status reveal.
+- **Garis pena digambar:** spark, amplop, dan segel memakai `pathLength=1` + `stroke-dashoffset` 1 → 0 selama 0,95 detik; garis kedua menyusul 0,32 detik. Varian ini tidak dipakai pada svg `vector-effect: non-scaling-stroke` (bingkai, garis bawah, oval) karena dash dihitung di ruang layar.
+- **Goresan kiri ke kanan:** garis bawah judul dan oval tanggal memakai `scaleX` 0,04 → 1 dengan `transform-origin: left`, jadi terlihat seperti ditarik sekali gores.
+- **Bingkai dan siluet:** hanya naik halus lewat `.reveal`.
+- **Cap kartu:** kartu Kabar yang dipilih memakai `stamp-in` 0,34 detik (1,06 → 0,98 → 1 dengan sedikit putaran). Tanpa `fill-mode` agar transform inline framer-motion (animasi keluar) tidak tertahan.
+- **Sapuan kecil:** panah tombol utama dan panah galeri bergeser 2–4 px saat hover; kartu foto miring 0,5° dan terangkat saat hover; kartu Kabar miring 0,6° saat hover dan mengecil saat ditekan.
+- **Gulir halus:** `scroll-behavior: smooth` hanya di `prefers-reduced-motion: no-preference`, sehingga buka surat dan lompatan fokus terasa mengalir.
+- **Jeda masuk:** delay bertingkat lewat variabel CSS `--reveal-delay` (`revealDelay(ms)`), mis. spark 0 ms, judul 80 ms, bawah judul 200 ms, pilihan 220 ms, kartu foto 70 ms per indeks.
