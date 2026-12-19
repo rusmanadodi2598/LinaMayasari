@@ -17,6 +17,7 @@ export type Photo =
       height: number
       alt: string
       caption: string | null
+      dateLabel?: string
     }
   | {
       id: string

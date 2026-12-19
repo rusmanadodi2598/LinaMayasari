@@ -10,22 +10,28 @@
  */
 import { useState } from 'react'
 import type { Photo } from '../content/types'
-import { DoodleTape } from './doodle/DoodleTape'
+import { DoodleTape, type TapeVariant } from './doodle/DoodleTape'
 
 type Props = {
   photo: Photo
   index: number
 }
 
+const TAPE_VARIANTS: TapeVariant[] = ['amber-stripe', 'muted-dots', 'ivory-line']
+const TAPE_ROTATIONS = ['-rotate-[6deg]', 'rotate-[4deg]', '-rotate-[2deg]']
+
 export function PhotoFrame({ photo, index }: Props) {
   const [failed, setFailed] = useState(false)
   const label = `[FOTO ${index + 1}]`
+  const variant = TAPE_VARIANTS[index % TAPE_VARIANTS.length]
+  const rotation = TAPE_ROTATIONS[index % TAPE_ROTATIONS.length]
 
   return (
-    <figure className="relative flex h-full flex-col bg-ivory p-3 pb-2 text-ink">
-      {index === 0 ? (
-        <DoodleTape className="absolute -top-3 left-1/2 w-[36%] max-w-28 -translate-x-1/2 -rotate-[4deg] text-amber" />
-      ) : null}
+    <figure className="relative flex h-full flex-col bg-ivory px-3.5 pt-3.5 pb-[52px] text-ink shadow-sticker">
+      <DoodleTape
+        variant={variant}
+        className={`absolute -top-[15px] left-1/2 w-[104px] max-w-[42%] -translate-x-1/2 ${rotation} text-amber`}
+      />
       <div className="aspect-[4/5] shrink-0 overflow-hidden bg-ink-2">
         {photo.src !== null && !failed ? (
           <img
@@ -45,9 +51,14 @@ export function PhotoFrame({ photo, index }: Props) {
         )}
       </div>
       {photo.src !== null && !failed ? (
-        photo.caption ? (
+        photo.caption || photo.dateLabel ? (
           <figcaption className="px-1.5 pt-3 text-[15px] leading-normal text-ink/70">
-            {photo.caption}
+            {photo.caption ? <span className="block">{photo.caption}</span> : null}
+            {photo.dateLabel ? (
+              <span className="mt-2 block text-center font-hand text-xl leading-none text-ink/70">
+                {photo.dateLabel}
+              </span>
+            ) : null}
           </figcaption>
         ) : null
       ) : (

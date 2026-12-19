@@ -29,6 +29,13 @@ describe('card content', () => {
     }
   })
 
+  it('labels every real photo with a short hand-stamp date', () => {
+    for (const photo of photos) {
+      if (photo.src === null) continue
+      expect(photo.dateLabel ?? '').toMatch(/^\d{2} · \d{2} · \d{4}$/)
+    }
+  })
+
   it('has a sender and at least one paragraph', () => {
     expect(card.sender.trim()).not.toBe('')
     expect(card.paragraphs.length).toBeGreaterThan(0)

@@ -1,8 +1,8 @@
 /**
  * @file      src/components/PhotoFrame.test.tsx
- * @for       Menguji bingkai foto: selotip bingkai pertama dan caption.
+ * @for       Menguji bingkai polaroid: selotip bervariasi, bayangan stiker, caption, dan stempel tanggal.
  * @uses      Vitest, react-dom/server, src/components/PhotoFrame.tsx
- * @reason    Menjaga selotip hanya di bingkai pertama dan caption tetap rapi.
+ * @reason    Menjaga motif selotip bergantian dan caption tetap rapi dan terbaca.
  * @author    Dodi Rusmana <rusmanadodi@kentangtech.com>
  * @layer     test
  * @stability experimental
@@ -20,6 +20,7 @@ const PHOTO: Photo = {
   height: 480,
   alt: 'Potret uji',
   caption: 'Caption uji',
+  dateLabel: '06 · 12 · 2026',
 }
 
 const TAPE_PATH = 'M2 2L98 1'
@@ -28,8 +29,11 @@ for (const index of [0, 1, 2]) {
   describe(`PhotoFrame index=${index}`, () => {
     const markup = renderToStaticMarkup(<PhotoFrame photo={PHOTO} index={index} />)
 
-    it('hanya bingkai pertama memakai selotip', () => {
-      expect(markup.includes(TAPE_PATH)).toBe(index === 0)
+    it('setiap bingkai memakai selotip dengan motif bergantian', () => {
+      expect(markup).toContain(TAPE_PATH)
+      if (index === 0) expect(markup).not.toContain('<pattern')
+      if (index === 1) expect(markup).toContain('<pattern')
+      if (index === 2) expect(markup).toContain('stroke-dasharray="5 4"')
     })
 
     it('figure jadi acuan posisi selotip', () => {
@@ -37,6 +41,34 @@ for (const index of [0, 1, 2]) {
     })
   })
 }
+
+describe('PhotoFrame polaroid', () => {
+  const markup = renderToStaticMarkup(<PhotoFrame photo={PHOTO} index={0} />)
+
+  it('memakai bingkai polaroid dan bayangan stiker', () => {
+    expect(markup).toContain('px-3.5 pt-3.5 pb-[52px]')
+    expect(markup).toContain('shadow-sticker')
+  })
+
+  it('selotip 104 px di tengah tepi atas dengan rotasi bergantian', () => {
+    expect(markup).toContain('-top-[15px]')
+    expect(markup).toContain('w-[104px]')
+    expect(markup).toContain('left-1/2')
+    expect(markup).toContain('-translate-x-1/2')
+    expect(markup).toContain('-rotate-[6deg]')
+    expect(markup).toContain('text-amber')
+  })
+
+  it('dekoratif dan tidak bisa difokus', () => {
+    expect(markup).toContain('aria-hidden="true"')
+    expect(markup).toContain('focusable="false"')
+    expect(markup).toContain('pointer-events-none')
+  })
+
+  it('tidak berisi NaN', () => {
+    expect(markup).not.toContain('NaN')
+  })
+})
 
 const EMPTY: Photo = {
   id: 'foto-2',
@@ -47,11 +79,11 @@ const EMPTY: Photo = {
   caption: null,
 }
 
-describe('PhotoFrame caption', () => {
+describe('PhotoFrame caption dan tanggal', () => {
   const WITH = renderToStaticMarkup(<PhotoFrame photo={PHOTO} index={0} />)
   const WITHOUT = renderToStaticMarkup(<PhotoFrame photo={EMPTY} index={1} />)
-  const NO_CAPTION = renderToStaticMarkup(
-    <PhotoFrame photo={{ ...PHOTO, caption: null }} index={2} />,
+  const NO_TEXT = renderToStaticMarkup(
+    <PhotoFrame photo={{ ...PHOTO, caption: null, dateLabel: undefined }} index={2} />,
   )
 
   it('caption asli dan placeholder memakai 15 px dengan line-height 1,5', () => {
@@ -62,29 +94,13 @@ describe('PhotoFrame caption', () => {
     }
   })
 
-  it('foto tanpa caption tidak merender figcaption', () => {
-    expect(NO_CAPTION).not.toContain('<figcaption')
-  })
-})
-
-describe('PhotoFrame selotip', () => {
-  const markup = renderToStaticMarkup(<PhotoFrame photo={PHOTO} index={0} />)
-
-  it('dekoratif dan tidak bisa difokus', () => {
-    expect(markup).toContain('aria-hidden="true"')
-    expect(markup).toContain('focusable="false"')
-    expect(markup).toContain('pointer-events-none')
+  it('stempel tanggal memakai tulisan tangan di bawah caption', () => {
+    expect(WITH).toContain('font-hand')
+    expect(WITH).toContain('06 · 12 · 2026')
+    expect(WITH.indexOf('06 · 12 · 2026')).toBeGreaterThan(WITH.indexOf('Caption uji'))
   })
 
-  it('di tengah tepi atas bingkai dengan pena amber', () => {
-    expect(markup).toContain('-top-3')
-    expect(markup).toContain('left-1/2')
-    expect(markup).toContain('-translate-x-1/2')
-    expect(markup).toContain('-rotate-[4deg]')
-    expect(markup).toContain('text-amber')
-  })
-
-  it('tidak berisi NaN', () => {
-    expect(markup).not.toContain('NaN')
+  it('foto tanpa caption dan tanpa tanggal tidak merender figcaption', () => {
+    expect(NO_TEXT).not.toContain('<figcaption')
   })
 })
