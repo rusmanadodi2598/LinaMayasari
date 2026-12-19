@@ -36,6 +36,18 @@ describe('card content', () => {
       expect(paragraph.trim()).not.toBe('')
     }
   })
+
+  it('letterHighlight is a phrase inside the first paragraph', () => {
+    expect(card.letterHighlight.trim()).not.toBe('')
+    expect(card.paragraphs[0]).toContain(card.letterHighlight)
+  })
+
+  it('has hand notes for the cover button and the letter signature', () => {
+    expect(card.notes.openHint.trim()).not.toBe('')
+    expect(card.notes.letterNote.trim()).not.toBe('')
+    expect(card.notes.openHint).not.toContain('—')
+    expect(card.notes.letterNote).not.toContain('—')
+  })
 })
 
 describe('kabar content', () => {

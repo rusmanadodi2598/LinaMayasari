@@ -36,30 +36,30 @@
 
 **Files:** `src/components/doodle/DoodleHighlight.tsx`, `DoodlePostmark.tsx`, `DoodlePostlines.tsx`, `DoodleHatch.tsx`, `DoodleNumber.tsx`, `DoodleTape.tsx` (varian), `src/styles/motion.css` (token shadow & keyframe pola bila perlu), `src/index.css` (`--font-hand`), `src/main.tsx` (muat font), `src/components/doodle/doodle.test.tsx`, `package.json`.
 
-- [ ] Muat `@fontsource-variable/caveat` (atau salin woff2 latin dari mockup ke `public/fonts/` bila paket tidak tersedia) dan pastikan `font-family: 'Caveat Variable'` tersedia offline.
-- [ ] Tambah `--font-hand` di `@theme` dan `--shadow-sticker`, `--shadow-sticker-amber` di `:root`.
-- [ ] `DoodleHighlight`: span amber + clip-path miring + teks ink; tes render (kelas, clip-path, teks anak, tanpa NaN).
-- [ ] `DoodlePostmark`: svg 170×170 dengan textPath "KARTU ULANG TAHUN", "31 · 12 · 2026", "00.00" Caveat, "WIB"; props `className`, `label?`; tes path/text; `aria-hidden`.
-- [ ] `DoodlePostlines`: tiga gelombang; tes.
-- [ ] `DoodleHatch`: patch arsir `<pattern>` diagonal, props `tone`, `className`, id `useId`; tes pattern & aria.
-- [ ] `DoodleNumber`: nomor dua digit Caveat dalam dua lingkaran doodle; props `value`, `className`; tes.
-- [ ] `DoodleTape` varian `amber-stripe` (default, tanpa perubahan visual), `muted-dots`, `ivory-line`; id pola unik `useId`; tes tiap varian (mengandung pattern/titik/garis, default tetap seperti sekarang).
-- [ ] `npm run lint`, `typecheck`, `test`, `build` lulus.
+- [x] Muat `@fontsource-variable/caveat` (atau salin woff2 latin dari mockup ke `public/fonts/` bila paket tidak tersedia) dan pastikan `font-family: 'Caveat Variable'` tersedia offline.
+- [x] Tambah `--font-hand` di `@theme` dan `--shadow-sticker`, `--shadow-sticker-amber` di `:root`.
+- [x] `DoodleHighlight`: span amber + clip-path miring + teks ink; tes render (kelas, clip-path, teks anak, tanpa NaN).
+- [x] `DoodlePostmark`: svg 170×170 dengan textPath "KARTU ULANG TAHUN", "31 · 12 · 2026", "00.00" Caveat, "WIB"; props `className`, `label?`; tes path/text; `aria-hidden`.
+- [x] `DoodlePostlines`: tiga gelombang; tes.
+- [x] `DoodleHatch`: patch arsir `<pattern>` diagonal, props `tone`, `className`, id `useId`; tes pattern & aria.
+- [x] `DoodleNumber`: nomor dua digit Caveat dalam dua lingkaran doodle; props `value`, `className`; tes.
+- [x] `DoodleTape` varian `amber-stripe` (default, tanpa perubahan visual), `muted-dots`, `ivory-line`; id pola unik `useId`; tes tiap varian (mengandung pattern/titik/garis, default tetap seperti sekarang).
+- [x] `npm run lint`, `typecheck`, `test`, `build` lulus.
 
 ## Task 15B: Sampul dan surat
 
 **Files:** `src/sections/Hero.tsx`, `src/sections/Letter.tsx`, `src/components/SenderSignature.tsx`, `src/components/SenderSignature.test.tsx`, `src/sections/Letter.test.tsx` (bila ada), `src/content/card.ts` (field `notes`), `src/content/types.ts`.
 
-- [ ] Hapus blok kanan footer `Hero` ("Dari {card.sender}"); footer hanya status kiri; `card.recipient` tetap dipakai header.
-- [ ] `Hero`: doodle margin (`DoodleHatch` di bawah ilustrasi; busur putus-putus kiri, bintang kecil kanan atas, busur titik di bawah tombol), semua `aria-hidden`, disembunyikan < 820 px.
-- [ ] `Hero`: anotasi tangan `notes.openHint` (default "buka pelan-pelan →") di kanan tombol utama, Caveat 27 px amber, `aria-hidden`; di < 480 px turun ke bawah tombol.
-- [ ] `Letter`: cap pos `DoodlePostmark` + `DoodlePostlines` di sudut kanan atas panel; ukuran responsive; tidak menutupi segel.
-- [ ] `Letter`: drop cap paragraf pertama (huruf pertama dirender terpisah, Fraunces 62 px amber, float kiri, ring doodle).
-- [ ] `Letter`: `DoodleHighlight` pada frasa dari `content` (field `letterHighlight` atau konstanta di content) di paragraf pertama.
-- [ ] `SenderSignature`: pakai `font-hand` 46 px rotate -2,5° + `DoodleUnderline` amber; tambah catatan tangan `notes.letterNote` (default "dibaca pelan-pelan ya…") di kanan tanda tangan, `aria-hidden`.
-- [ ] `Letter`: `DoodleHatch` di sudut kiri bawah panel.
-- [ ] Tes: Hero tidak lagi memuat `card.sender`; `SenderSignature` memuat font-hand; `Letter` memuat cap pos, drop cap, highlight, catatan; tes konten memvalidasi field baru.
-- [ ] `npm run lint`, `typecheck`, `test`, `build` lulus.
+- [x] Hapus blok kanan footer `Hero` ("Dari {card.sender}"); footer hanya status kiri; `card.recipient` tetap dipakai header.
+- [x] `Hero`: doodle margin (`DoodleHatch` di bawah ilustrasi; busur putus-putus kiri, bintang kecil kanan atas, busur titik di bawah tombol), semua `aria-hidden`, disembunyikan < 820 px.
+- [x] `Hero`: anotasi tangan `notes.openHint` (default "buka pelan-pelan →") di kanan tombol utama, Caveat 27 px amber, `aria-hidden`; di < 480 px turun ke bawah tombol.
+- [x] `Letter`: cap pos `DoodlePostmark` + `DoodlePostlines` di sudut kanan atas panel; ukuran responsive; tidak menutupi segel.
+- [x] `Letter`: drop cap paragraf pertama (huruf pertama dirender terpisah, Fraunces 62 px amber, float kiri, ring doodle).
+- [x] `Letter`: `DoodleHighlight` pada frasa dari `content` (field `letterHighlight` atau konstanta di content) di paragraf pertama.
+- [x] `SenderSignature`: pakai `font-hand` 46 px rotate -2,5° + `DoodleUnderline` amber; tambah catatan tangan `notes.letterNote` (default "dibaca pelan-pelan ya…") di kanan tanda tangan, `aria-hidden`.
+- [x] `Letter`: `DoodleHatch` di sudut kiri bawah panel.
+- [x] Tes: Hero tidak lagi memuat `card.sender`; `SenderSignature` memuat font-hand; `Letter` memuat cap pos, drop cap, highlight, catatan; tes konten memvalidasi field baru.
+- [x] `npm run lint`, `typecheck`, `test`, `build` lulus.
 
 ## Task 15C: Foto polaroid, selotip bervariasi, stempel tanggal
 

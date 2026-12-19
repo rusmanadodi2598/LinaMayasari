@@ -18,10 +18,10 @@ for (const name of CASES) {
   describe(`SenderSignature "${name}"`, () => {
     const markup = renderToStaticMarkup(<SenderSignature name={name} />)
 
-    it('menampilkan nama secara italic dengan font display', () => {
+    it('menampilkan nama dengan font tulisan tangan', () => {
       expect(markup).toContain(name)
-      expect(markup).toContain('italic')
-      expect(markup).toContain('font-display')
+      expect(markup).toContain('font-hand')
+      expect(markup).toContain('-rotate-[2.5deg]')
     })
 
     it('memuat garis bawah doodle yang dekoratif', () => {
@@ -35,8 +35,25 @@ for (const name of CASES) {
       expect(markup).not.toContain('NaN')
     })
 
-    it('memakai warna ivory untuk latar malam', () => {
+    it('memakai warna ivory untuk nama dan amber untuk garis bawah', () => {
       expect(markup).toContain('text-ivory')
+      expect(markup).toContain('text-amber')
     })
   })
 }
+
+describe('SenderSignature dengan catatan', () => {
+  it('menampilkan catatan tangan yang tersembunyi dari pembaca layar', () => {
+    const markup = renderToStaticMarkup(
+      <SenderSignature name="Dodi Rusmana" note="dibaca pelan-pelan ya…" />,
+    )
+    expect(markup).toContain('dibaca pelan-pelan ya…')
+    expect(markup).toContain('aria-hidden="true"')
+    expect(markup).toContain('font-hand')
+  })
+
+  it('tanpa catatan tidak menuliskan teks catatan', () => {
+    const markup = renderToStaticMarkup(<SenderSignature name="Dodi Rusmana" />)
+    expect(markup).not.toContain('dibaca pelan-pelan')
+  })
+})

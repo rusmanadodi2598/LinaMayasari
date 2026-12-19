@@ -1,8 +1,8 @@
 /**
  * @file      src/components/SenderSignature.tsx
- * @for       Menampilkan nama pengirim dengan satu sapuan garis bawah doodle.
- * @uses      React, ./doodle/DoodleUnderline
- * @reason    Nama pengirim ditutup tinta, bukan hiasan paragraf.
+ * @for       Menampilkan tanda tangan pengirim di akhir surat.
+ * @uses      React, src/components/doodle/DoodleUnderline.tsx
+ * @reason    Nama pengirim adalah satu-satunya atribusi pengirim, ditulis dengan gaya tangan.
  * @author    Dodi Rusmana <rusmanadodi@kentangtech.com>
  * @layer     component
  * @stability experimental
@@ -10,11 +10,24 @@
  */
 import { DoodleUnderline } from './doodle/DoodleUnderline'
 
-export function SenderSignature({ name }: { name: string }) {
+type Props = {
+  name: string
+  note?: string
+}
+
+export function SenderSignature({ name, note }: Props) {
   return (
-    <div className="mt-10 w-fit">
-      <p className="font-display text-2xl italic text-ivory">{name}</p>
-      <DoodleUnderline className="reveal wipe -mt-1 block h-4 w-full text-ivory" />
+    <div className="relative mt-10 w-fit">
+      <p className="-rotate-[2.5deg] font-hand text-[46px] leading-none text-ivory">{name}</p>
+      <DoodleUnderline className="reveal wipe -mt-1 block h-4 w-full text-amber" />
+      {note ? (
+        <span
+          aria-hidden="true"
+          className="mt-2 block -rotate-2 font-hand text-2xl text-amber sm:absolute sm:top-1.5 sm:left-[calc(100%+20px)] sm:mt-0 sm:whitespace-nowrap sm:-rotate-[4deg]"
+        >
+          {note}
+        </span>
+      ) : null}
     </div>
   )
 }

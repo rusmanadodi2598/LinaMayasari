@@ -12,6 +12,7 @@ import { m, useReducedMotion } from 'motion/react'
 import type { RefObject } from 'react'
 import { BirthdayStatus } from '../components/BirthdayStatus'
 import { DoodleEnvelope } from '../components/doodle/DoodleEnvelope'
+import { DoodleHatch } from '../components/doodle/DoodleHatch'
 import { DoodleOval } from '../components/doodle/DoodleOval'
 import { DoodleStar } from '../components/doodle/DoodleStar'
 import { HeroDoodle } from '../components/HeroDoodle'
@@ -72,6 +73,32 @@ export function Hero({
 
       <div className="relative z-10 mx-auto flex w-full max-w-[1180px] flex-1 flex-col-reverse justify-center gap-1.5 py-3 min-[741px]:flex-row min-[741px]:items-center min-[741px]:justify-between min-[741px]:gap-0 min-[741px]:py-12">
         <div className="relative w-full max-w-[395px] pl-[4%] min-[741px]:max-w-none min-[741px]:min-w-0 min-[741px]:flex-1 min-[741px]:pl-[2.6%]">
+          <svg
+            aria-hidden="true"
+            focusable="false"
+            viewBox="0 0 60 100"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth={2}
+            strokeLinecap="round"
+            className="pointer-events-none absolute top-[44%] -left-2 hidden w-[44px] text-amber/80 min-[820px]:block"
+          >
+            <path d="M34 8C14 30 46 52 20 86M40 20C28 36 50 50 34 70" />
+          </svg>
+          <DoodleStar className="pointer-events-none absolute top-[37%] right-1 hidden w-[30px] text-ivory/75 min-[1024px]:block" />
+          <svg
+            aria-hidden="true"
+            focusable="false"
+            viewBox="0 0 90 20"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth={2.4}
+            strokeLinecap="round"
+            strokeDasharray="0.1 9"
+            className="pointer-events-none absolute bottom-[9%] left-[3%] hidden w-[86px] text-muted/70 min-[820px]:block"
+          >
+            <path d="M4 12Q44 2 86 10" />
+          </svg>
           <m.h1
             key={unlockMode}
             initial={animateDate ? { opacity: 0, y: 28 } : false}
@@ -109,7 +136,8 @@ export function Hero({
             buttonRef={buttonRef}
           />
         </div>
-        <div className="ml-[9%] w-[clamp(188px,min(71vw,35svh),325px)] shrink-0 min-[741px]:ml-0 min-[741px]:w-[48%]">
+        <div className="relative ml-[9%] w-[clamp(188px,min(71vw,35svh),325px)] shrink-0 min-[741px]:ml-0 min-[741px]:w-[48%]">
+          <DoodleHatch className="pointer-events-none absolute -bottom-3 -left-10 hidden w-[36%] rotate-[-4deg] text-amber opacity-70 min-[820px]:block" />
           <HeroDoodle className="reveal w-full overflow-visible" />
         </div>
       </div>

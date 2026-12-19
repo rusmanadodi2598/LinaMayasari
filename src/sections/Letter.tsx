@@ -10,6 +10,10 @@
  */
 import { m, useReducedMotion } from 'motion/react'
 import type { RefObject } from 'react'
+import { DoodleHatch } from '../components/doodle/DoodleHatch'
+import { DoodleHighlight } from '../components/doodle/DoodleHighlight'
+import { DoodlePostlines } from '../components/doodle/DoodlePostlines'
+import { DoodlePostmark } from '../components/doodle/DoodlePostmark'
 import { DoodleSpark } from '../components/doodle/DoodleSpark'
 import { DoodleStar } from '../components/doodle/DoodleStar'
 import { DoodleUnderline } from '../components/doodle/DoodleUnderline'
@@ -29,6 +33,31 @@ type Props = {
 
 const OPEN_S = LETTER_OPEN_MS / 1000
 const CLOSE_S = LETTER_CLOSE_MS / 1000
+
+function renderLead(paragraph: string, highlight: string) {
+  const at = highlight ? paragraph.indexOf(highlight) : -1
+  const drop = (
+    <span className="relative float-left mt-1.5 mr-3 font-display text-[62px] leading-[0.86] font-medium text-amber after:pointer-events-none after:absolute after:inset-[-6px_-8px_-4px_-10px] after:-rotate-6 after:rounded-[52%_48%_50%_52%/48%_52%_49%_51%] after:border-[1.8px] after:border-amber after:opacity-85 after:content-['']">
+      {paragraph.charAt(0)}
+    </span>
+  )
+  if (at < 1) {
+    return (
+      <>
+        {drop}
+        {paragraph.slice(1)}
+      </>
+    )
+  }
+  return (
+    <>
+      {drop}
+      {paragraph.slice(1, at)}
+      <DoodleHighlight>{highlight}</DoodleHighlight>
+      {paragraph.slice(at + highlight.length)}
+    </>
+  )
+}
 
 export function Letter({ isOpen, sectionRef }: Props) {
   const reduced = useReducedMotion() === true
@@ -73,7 +102,7 @@ export function Letter({ isOpen, sectionRef }: Props) {
       hidden={hidden}
       tabIndex={-1}
       aria-labelledby="letter-title"
-      className="relative border-y border-ivory/10 bg-ink text-ivory"
+      className="relative scroll-mt-24 border-y border-ivory/10 bg-ink text-ivory"
     >
       <SceneSeam edge="top" tone="warm" />
       <SceneSeam edge="bottom" tone="warm" />
@@ -83,6 +112,9 @@ export function Letter({ isOpen, sectionRef }: Props) {
         variants={cardShadow}
         className="relative z-10 mx-auto max-w-2xl"
       >
+        <DoodleHatch className="absolute top-[46%] -left-20 hidden w-[112px] rotate-[-5deg] text-amber opacity-70 min-[1024px]:block" />
+        <DoodlePostmark className="absolute -top-14 right-3 w-[98px] rotate-[-8deg] text-amber opacity-85 md:-top-20 md:-right-5 md:w-[152px]" />
+        <DoodlePostlines className="pointer-events-none absolute -top-5 right-[112px] hidden w-[64px] rotate-[3deg] text-amber opacity-60 md:block md:right-[164px] md:w-[74px]" />
         <m.div
           initial={false}
           animate={open}
@@ -113,11 +145,13 @@ export function Letter({ isOpen, sectionRef }: Props) {
                 <DoodleUnderline className="reveal wipe [--reveal-delay:240ms] -mt-1 block h-4 w-full text-ivory" />
               </div>
               <div className="mt-8 space-y-5 text-base leading-relaxed text-ivory/80">
-                {card.paragraphs.map((paragraph) => (
-                  <p key={paragraph}>{paragraph}</p>
+                {card.paragraphs.map((paragraph, index) => (
+                  <p key={paragraph}>
+                    {index === 0 ? renderLead(paragraph, card.letterHighlight) : paragraph}
+                  </p>
                 ))}
               </div>
-              <SenderSignature name={card.sender} />
+              <SenderSignature name={card.sender} note={card.notes.letterNote} />
             </m.div>
             <DoodleSpark className="reveal draw absolute bottom-6 right-5 w-[88px] text-ivory/60 sm:bottom-8 sm:right-8" />
           </div>
