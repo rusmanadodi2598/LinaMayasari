@@ -1,0 +1,201 @@
+/*
+ * @file      src/styles/motion-advanced.css
+ * @for       Gerak lanjutan untuk doodle, ikon, dan konten yang muncul bertahap.
+ * @uses      token warna dari src/index.css, keyframes kabar-reveal & stamp-in dari src/styles/motion.css
+ * @reason    Menghidupkan gambar pena dan transisi konten tanpa menumpuk keyframe di motion.css.
+ * @author    Dodi Rusmana <rusmanadodi@kentangtech.com>
+ * @layer     style
+ * @stability experimental
+ * @since     2026-12-19
+ */
+
+/* Bintang: muncul dan berputar sekali saat blok induknya terlihat. */
+@keyframes star-twinkle {
+  0% {
+    opacity: 0;
+    transform: scale(0.35) rotate(-30deg);
+  }
+  55% {
+    opacity: 1;
+    transform: scale(1.22) rotate(10deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+/* Inti spark: menyusut lalu mengembang setelah garisnya selesai digambar. */
+@keyframes spark-pop {
+  0% {
+    transform: scale(1) rotate(0deg);
+  }
+  40% {
+    transform: scale(0.82) rotate(-14deg);
+  }
+  70% {
+    transform: scale(1.2) rotate(8deg);
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+/* Selotip: menempel turun sekali saat kartunya muncul. */
+@keyframes tape-settle {
+  0% {
+    opacity: 0.4;
+    transform: translateY(-10px) rotate(-2.5deg) scale(1.06);
+  }
+  60% {
+    opacity: 1;
+    transform: translateY(1px) rotate(0.6deg) scale(0.99);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) rotate(0deg) scale(1);
+  }
+}
+
+/* Stabilo: blok amber menyapu dari kiri ke kanan di belakang teks. */
+@keyframes highlight-sweep {
+  from {
+    background-size: 0% 100%;
+  }
+  to {
+    background-size: 100% 100%;
+  }
+}
+
+/* Drop cap: huruf pertama mendarat dengan putaran kecil. */
+@keyframes drop-settle {
+  0% {
+    opacity: 0;
+    transform: scale(1.35) rotate(-10deg);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(0.94) rotate(4deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+/* Angka hitung mundur: denyut pendek tiap nilainya berubah. */
+@keyframes countdown-tick {
+  from {
+    opacity: 0.35;
+    transform: translateY(-0.12em);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Ikon Kabar: tiap gambar punya reaksi hover sendiri. */
+@keyframes icon-rock {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(-12deg);
+  }
+  55% {
+    transform: rotate(10deg);
+  }
+  80% {
+    transform: rotate(-4deg);
+  }
+}
+
+@keyframes icon-jolt {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  30% {
+    transform: translateY(-3px) scale(1.06);
+  }
+  60% {
+    transform: translateY(1px) scale(0.96);
+  }
+}
+
+@keyframes icon-turn {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(90deg);
+  }
+}
+
+/* Stabilo penuh sebagai keadaan dasar, termasuk saat reduced-motion. */
+.doodle-highlight {
+  background-image: linear-gradient(var(--color-amber), var(--color-amber));
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+}
+
+/* Semua gerak di bawah hanya saat pengguna tidak meminta reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .reveal[data-revealed] .star-core {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: star-twinkle 0.8s cubic-bezier(0.3, 1.1, 0.5, 1) var(--star-delay, 260ms) both;
+  }
+
+  .draw[data-revealed] .spark-core {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: spark-pop 0.7s cubic-bezier(0.3, 0.9, 0.4, 1) calc(var(--draw-delay, 0.12s) + 1.05s)
+      both;
+  }
+
+  .reveal[data-revealed] .tape-settle {
+    animation: tape-settle 0.55s cubic-bezier(0.3, 0.7, 0.4, 1) var(--tape-delay, 160ms) both;
+  }
+
+  .reveal:not([data-revealed]) .doodle-highlight {
+    background-size: 0% 100%;
+  }
+
+  .reveal[data-revealed] .doodle-highlight {
+    animation: highlight-sweep 0.55s cubic-bezier(0.3, 0.6, 0.3, 1)
+      calc(var(--reveal-delay, 0ms) + 180ms) both;
+  }
+
+  .reveal[data-revealed] .letter-drop {
+    animation: drop-settle 0.55s cubic-bezier(0.3, 1.15, 0.5, 1)
+      calc(var(--reveal-delay, 0ms) + 220ms) both;
+  }
+
+  .countdown-tick {
+    animation: countdown-tick 0.32s ease-out;
+  }
+
+  .group:hover .doodle-icon[data-icon="calm"] {
+    animation: icon-rock 0.6s ease-in-out;
+  }
+
+  .group:hover .doodle-icon[data-icon="courage"] {
+    animation: icon-jolt 0.55s ease-in-out;
+  }
+
+  .group:hover .doodle-icon[data-icon="luck"] {
+    animation: icon-turn 0.65s ease-in-out;
+  }
+
+  /* Cap pos mendarat sekali saat surat dibuka (section keluar dari hidden). */
+  .postmark-stamp {
+    animation: stamp-in 0.42s cubic-bezier(0.3, 0.7, 0.4, 1) 0.5s both;
+  }
+
+  .rise-in {
+    animation: kabar-reveal 0.35s ease-out;
+  }
+}

@@ -66,7 +66,7 @@ export function Hero({
           <span className="envelope-live inline-flex shrink-0">
             <DoodleEnvelope className="reveal draw w-[31px] min-[375px]:w-[34px] min-[741px]:w-11" />
           </span>
-          <span>Kartu untuk {card.recipient}</span>
+          <span className="reveal [--reveal-delay:160ms]">Kartu untuk {card.recipient}</span>
         </div>
         <MusicControl />
       </header>
@@ -81,11 +81,11 @@ export function Hero({
             stroke="currentColor"
             strokeWidth={2}
             strokeLinecap="round"
-            className="pointer-events-none absolute top-[44%] -left-2 hidden w-[44px] text-amber/80 min-[820px]:block"
+            className="reveal [--reveal-delay:420ms] pointer-events-none absolute top-[44%] -left-2 hidden w-[44px] text-amber/80 min-[820px]:block"
           >
             <path d="M34 8C14 30 46 52 20 86M40 20C28 36 50 50 34 70" />
           </svg>
-          <DoodleStar className="pointer-events-none absolute top-[37%] right-1 hidden w-[30px] text-ivory/75 min-[1024px]:block" />
+          <DoodleStar className="reveal [--reveal-delay:300ms] pointer-events-none absolute top-[37%] right-1 hidden w-[30px] text-ivory/75 min-[1024px]:block" />
           <svg
             aria-hidden="true"
             focusable="false"
@@ -95,7 +95,7 @@ export function Hero({
             strokeWidth={2.4}
             strokeLinecap="round"
             strokeDasharray="0.1 9"
-            className="pointer-events-none absolute bottom-[9%] left-[3%] hidden w-[86px] text-muted/70 min-[820px]:block"
+            className="reveal [--reveal-delay:520ms] pointer-events-none absolute bottom-[9%] left-[3%] hidden w-[86px] text-muted/70 min-[820px]:block"
           >
             <path d="M4 12Q44 2 86 10" />
           </svg>
@@ -124,7 +124,7 @@ export function Hero({
             <span aria-hidden="true">12</span>
             <span className="sr-only">31 Desember 2026</span>
           </m.h1>
-          <p className="mt-[30px] mb-[25px] max-w-[30ch] text-balance font-display text-[clamp(1.31rem,5.8vw,1.8rem)] leading-[1.25] tracking-[-0.03em] text-ivory/90 min-[741px]:mt-[clamp(34px,4.2vw,64px)] min-[741px]:mb-[clamp(29px,3vw,46px)] min-[741px]:text-[clamp(1.56rem,2.65vw,2.38rem)]">
+          <p className="reveal [--reveal-delay:220ms] mt-[30px] mb-[25px] max-w-[30ch] text-balance font-display text-[clamp(1.31rem,5.8vw,1.8rem)] leading-[1.25] tracking-[-0.03em] text-ivory/90 min-[741px]:mt-[clamp(34px,4.2vw,64px)] min-[741px]:mb-[clamp(29px,3vw,46px)] min-[741px]:text-[clamp(1.56rem,2.65vw,2.38rem)]">
             Hari terakhir tahun ini adalah <em className="text-amber">hari ulang tahunmu.</em>
           </p>
           <BirthdayStatus
@@ -137,7 +137,9 @@ export function Hero({
           />
         </div>
         <div className="relative ml-[9%] w-[clamp(188px,min(71vw,35svh),325px)] shrink-0 min-[741px]:ml-0 min-[741px]:w-[48%]">
-          <DoodleHatch className="pointer-events-none absolute -bottom-3 -left-10 hidden w-[36%] rotate-[-4deg] text-amber opacity-70 min-[820px]:block" />
+          <span className="reveal [--reveal-delay:440ms] pointer-events-none absolute -bottom-3 -left-10 hidden w-[36%] rotate-[-4deg] min-[820px]:block">
+            <DoodleHatch className="w-full text-amber opacity-70" />
+          </span>
           <HeroDoodle className="reveal w-full overflow-visible" />
         </div>
       </div>

@@ -110,7 +110,10 @@ export function WaReply({ isOpen }: Props) {
             <span className="hidden min-[480px]:inline-flex">
               <DoodleNumber value="06" />
             </span>
-            <DoodleStar filled className="hidden w-4 text-amber sm:block" />
+            <DoodleStar
+              filled
+              className="reveal [--reveal-delay:160ms] hidden w-4 text-amber sm:block"
+            />
             <div className="reveal flex w-fit flex-col items-center" style={revealDelay(80)}>
               <h2
                 id="balas-title"
@@ -120,7 +123,7 @@ export function WaReply({ isOpen }: Props) {
               </h2>
               <DoodleUnderline className="reveal wipe [--reveal-delay:200ms] -mt-1 block h-3 w-full text-amber/80" />
             </div>
-            <DoodleStar className="hidden w-3.5 text-ivory/70 sm:block" />
+            <DoodleStar className="reveal [--reveal-delay:240ms] hidden w-3.5 text-ivory/70 sm:block" />
           </div>
 
           <div className="reveal mt-8 w-full text-left" style={revealDelay(140)}>
@@ -169,9 +172,9 @@ export function WaReply({ isOpen }: Props) {
           <p className="mt-4 text-[13px] text-muted">{reply.note}</p>
 
           <div aria-live="polite" className="mt-4 w-full text-sm text-amber">
-            {feedback === 'copied' ? <p>{reply.share.copied}</p> : null}
+            {feedback === 'copied' ? <p className="rise-in">{reply.share.copied}</p> : null}
             {feedback === 'manual' ? (
-              <div className="mx-auto max-w-sm text-left">
+              <div className="rise-in mx-auto max-w-sm text-left">
                 <p>
                   {reply.share.failed} {reply.share.manualHint}
                 </p>

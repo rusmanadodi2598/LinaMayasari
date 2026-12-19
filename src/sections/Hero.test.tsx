@@ -53,4 +53,12 @@ describe('Hero', () => {
   it('tidak berisi NaN', () => {
     expect(markup).not.toContain('NaN')
   })
+
+  it('doodle margin dan footer ikut masuk bertahap (Phase 16)', () => {
+    expect(markup).toContain('--reveal-delay:160ms')
+    expect(markup).toContain('--reveal-delay:220ms')
+    expect(markup).toContain('--reveal-delay:420ms')
+    expect(markup).toContain('--reveal-delay:520ms')
+    expect(markup).toContain('star-core')
+  })
 })

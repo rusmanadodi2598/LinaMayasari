@@ -94,7 +94,10 @@ export function Kabar({ isOpen }: Props) {
             <span className="hidden min-[480px]:inline-flex">
               <DoodleNumber value="04" />
             </span>
-            <DoodleStar filled className="hidden w-4 text-amber sm:block" />
+            <DoodleStar
+              filled
+              className="reveal [--reveal-delay:160ms] hidden w-4 text-amber sm:block"
+            />
             <div className="reveal flex w-fit flex-col items-center" style={revealDelay(80)}>
               <h2
                 id="kabar-title"
@@ -104,7 +107,7 @@ export function Kabar({ isOpen }: Props) {
               </h2>
               <DoodleUnderline className="reveal wipe [--reveal-delay:200ms] -mt-1 block h-3 w-full text-amber/80" />
             </div>
-            <DoodleStar className="hidden w-3.5 text-ivory/70 sm:block" />
+            <DoodleStar className="reveal [--reveal-delay:240ms] hidden w-3.5 text-ivory/70 sm:block" />
           </div>
 
           <p
@@ -130,7 +133,8 @@ export function Kabar({ isOpen }: Props) {
                     type="button"
                     onClick={() => choose(choice.id)}
                     aria-pressed={isActive}
-                    initial={false}
+                    initial={reduced ? false : { opacity: 0, scale: 0.9, y: 8 }}
+                    animate={{ opacity: 1, scale: 1, y: 0 }}
                     exit={reduced ? { opacity: 0 } : { opacity: 0, scale: 0.7, y: 8 }}
                     transition={{ duration: reduced ? 0 : 0.22, ease: 'easeOut' }}
                     className={`${CHOICE_BASE} ${
@@ -178,7 +182,7 @@ export function Kabar({ isOpen }: Props) {
             <button
               type="button"
               onClick={resetChoice}
-              className="mt-4 inline-flex min-h-11 cursor-pointer items-center px-3 text-sm text-ivory/85 underline decoration-dotted underline-offset-4 transition-colors hover:text-amber active:translate-y-px"
+              className="rise-in mt-4 inline-flex min-h-11 cursor-pointer items-center px-3 text-sm text-ivory/85 underline decoration-dotted underline-offset-4 transition-colors hover:text-amber active:translate-y-px"
             >
               Ganti pilihan
             </button>

@@ -18,7 +18,7 @@ export function DoodleNumber({ value, className }: Props) {
   return (
     <span
       aria-hidden="true"
-      className={`relative grid h-11 w-11 flex-none -rotate-[7deg] place-items-center font-hand text-2xl leading-none font-semibold text-amber ${
+      className={`reveal draw relative grid h-11 w-11 flex-none -rotate-[7deg] place-items-center font-hand text-2xl leading-none font-semibold text-amber ${
         className ?? ''
       }`}
     >
@@ -33,7 +33,11 @@ export function DoodleNumber({ value, className }: Props) {
         strokeLinecap="round"
         strokeLinejoin="round"
       >
-        <path d="M51 5C21 2 4 28 6 53S26 97 53 94S98 74 94 43Q89 8 52 6Z M37 13C-1 26 7 88 50 88S104 13 48 12Z" />
+        <path
+          className="doodle-line"
+          pathLength={1}
+          d="M51 5C21 2 4 28 6 53S26 97 53 94S98 74 94 43Q89 8 52 6Z M37 13C-1 26 7 88 50 88S104 13 48 12Z"
+        />
       </svg>
       {value}
     </span>

@@ -18,7 +18,7 @@ type Props = DoodleProps & {
 export function DoodleHighlight({ children, className }: Props) {
   return (
     <span
-      className={`inline-block -rotate-1 bg-amber px-[9px] pt-px pb-0.5 font-semibold text-ink [clip-path:polygon(0_14%,99%_2%,100%_86%,2%_98%)] ${
+      className={`doodle-highlight inline-block -rotate-1 px-[9px] pt-px pb-0.5 font-semibold text-ink [clip-path:polygon(0_14%,99%_2%,100%_86%,2%_98%)] ${
         className ?? ''
       }`}
     >

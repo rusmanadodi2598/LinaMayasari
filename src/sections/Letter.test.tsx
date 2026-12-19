@@ -26,10 +26,20 @@ describe('Letter', () => {
 
   it('menampilkan drop cap dan coretan stabilo pada paragraf pertama', () => {
     expect(markup).toContain('text-[62px]')
-    expect(markup).toContain('bg-amber')
+    expect(markup).toContain('doodle-highlight')
+    expect(markup).toContain('letter-drop')
     expect(markup).toContain(card.letterHighlight)
     expect(markup).toContain('>T</span>')
     expect(markup).toContain(card.paragraphs[0].slice(1, 12))
+  })
+
+  it('konten surat muncul bertahap setelah bibir amplop terbuka (Phase 16)', () => {
+    expect(markup).toContain('postmark-stamp')
+    expect(markup).toContain('--reveal-delay:360ms')
+    expect(markup).toContain('--reveal-delay:500ms')
+    expect(markup).toContain('--reveal-delay:860ms')
+    expect(markup).toContain('--reveal-delay:1000ms')
+    expect(markup).toContain('--reveal-delay:760ms')
   })
 
   it('drop cap tidak disembunyikan dari pembaca layar', () => {

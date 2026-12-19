@@ -8,6 +8,8 @@
  * @stability experimental
  * @since     2026-12-19
  */
+import type { CSSProperties } from 'react'
+
 type Props = {
   isBlown: boolean
   className?: string
@@ -65,12 +67,14 @@ export function CandleDoodle({ isBlown, className }: Props) {
             strokeWidth={3}
             d="M91 38L81 25M79 56l-20 -4M83 75l-12 5M140 37l11 -17M148 54l19 -7M151 73l9 2"
           />
-          {STARS.map(([x, y, scale, rotate]) => (
+          {STARS.map(([x, y, scale, rotate], index) => (
             <g
               key={`${x}-${y}`}
               transform={`translate(${x} ${y}) rotate(${rotate}) scale(${scale})`}
+              style={{ '--star-delay': `${320 + index * 160}ms` } as CSSProperties}
             >
               <path
+                className="star-core"
                 d="M0 -17Q1 -1 12 0Q1 0 0 16Q-1 1 -12 0Q-1 -1 0 -17Z"
                 strokeWidth={(1.9 / scale ** 0.67).toFixed(2)}
               />
