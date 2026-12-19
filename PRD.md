@@ -169,6 +169,9 @@ Di halaman utama (halaman tunggu dan hitung mundur), ilustrasi surat bergaya doo
 **FR-26 Sampul tampil utuh pada muat pertama dan refresh (Phase 18 selesai)**
 Pada buka pertama maupun refresh, seluruh isi sampul (header "Kartu untuk …" dengan ikon amplop, tanggal 31.12 dengan oval penuh, kalimat pembuka, hitung mundur, ilustrasi surat, baris status, kontrol musik) tampil lengkap dan terang pada frame pertama setelah aplikasi dirender. Tidak ada elemen sampul yang menunggu IntersectionObserver, tidak ada teks atau ilustrasi yang muncul belakangan, tidak ada oval yang sempat menyempit, dan angka hitung mundur tidak berdenyut pada render pertama. Animasi masuk bertahap (reveal) hanya berlaku untuk konten di bawah lipatan setelah surat dibuka.
 
+**FR-27 Panel surat dan tipografi bersih saat muat pertama (Phase 19 selesai)**
+Pada buka pertama dan refresh, panel surat tetap tersembunyi sampai "Buka surat" ditekan: amplop kecil, garis pos, dan cap pos tidak boleh muncul sekilas di tepi bawah layar, dan tinggi halaman tidak melonjak. Menutup surat tetap menampilkan lipatan 400 ms tanpa kedip satu frame (tidak ada sembunyi-muncul sebelum melipat). Render pertama menunggu font lokal (Fraunces tegak dan miring, Instrument Sans, Caveat) siap lewat Font Loading API dengan batas 400 ms, sehingga judul dan teks lain tidak pernah tampil dengan font fallback lalu berpindah saat refresh; jika font gagal dimuat, halaman tetap dirender dengan font fallback.
+
 ## 10. Non-functional requirements
 
 **Performance**
