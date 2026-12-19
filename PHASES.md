@@ -784,7 +784,7 @@ Di luar lingkup: A (navigasi scene), E (satu bintang di akhir, butuh teks), F (k
 
 **Tujuan:** menerapkan arah doodle art di DESIGN.md ke UI tanpa mengubah perilaku kartu: tiga state waktu, hitung mundur, surat, foto, Kabar, lilin, musik, balasan, dan bagikan tetap bekerja.
 
-**Status 2026-12-19:** 12A sampai 12D selesai. 12E sampai 12F belum dikerjakan.
+**Status 2026-12-19:** 12A sampai 12D selesai. 12E sebagian (Kabar selesai; lilin dan balasan belum). 12F belum dikerjakan.
 
 | Sub-fase | Fokus | Status |
 |---|---|---|
@@ -792,7 +792,7 @@ Di luar lingkup: A (navigasi scene), E (satu bintang di akhir, butuh teks), F (k
 | 12B | Sampul malam dan kedatangan: oval tanggal, bintang, meteor, tombol panah | Selesai |
 | 12C | Surat: segel doodle, garis bawah nama pengirim | Selesai |
 | 12D | Foto: selotip bingkai, panah korsel, caption | Selesai |
-| 12E | Kabar, lilin, dan balasan: garis bawah pilihan, lilin doodle, amplop | Belum |
+| 12E | Kabar, lilin, dan balasan: garis bawah pilihan, lilin doodle, amplop | Sebagian |
 | 12F | QA rilis: lint, typecheck, test, build, browser 320 sampai 1440, kontras | Belum |
 
 ### 12A: Fondasi doodle (selesai 2026-12-18)
@@ -852,3 +852,18 @@ Di luar lingkup: A (navigasi scene), E (satu bintang di akhir, butuh teks), F (k
 **Dependensi:** 12A.
 
 **Revisi 2026-12-19 (doodle penuh):** bingkai foto menjadi kartu kertas 12 px dengan selotip amber di tengah tepi atas bingkai pertama; judul “Foto kenangan” dengan kata italic amber dan tombol panah bundar 44 px di baris judul; korsel memakai grid snap tiga kartu per layar (dua di tablet, satu setengah di ponsel); caption 15 px; petunjuk teks “Geser atau pakai panah.” dihapus.
+
+### 12E: Kabar, lilin, dan balasan (sebagian)
+
+**Status 2026-12-19:** Kabar selesai; lilin dan balasan belum dikerjakan.
+
+**Files:** ubah `src/sections/Kabar.tsx`; tambah `src/sections/Kabar.test.tsx`; ubah `DESIGN.md`, `PRD.md`, `PHASES.md`.
+
+- [x] Blok Kabar dibingkai `DoodleFrame` ivory tipis; spark doodle amber di atas judul.
+- [x] Judul “Satu kabar” dengan kata italic amber, diapit bintang kecil, dan bergaris bawah doodle.
+- [x] Pertanyaan memakai Fraunces italic; jawaban Fraunces italic 23 px di area `aria-live="polite"`.
+- [x] Tiga pilihan berupa kartu kertas gading berikon doodle (bulan sabit, kilat, semanggi empat daun) di dalam lingkaran.
+- [x] Kartu aktif: border ink penuh, ikon berlatar amber, selotip amber di tepi atas, garis bawah doodle ink, `aria-pressed="true"`.
+- [x] Perilaku tetap: pilihan tersimpan lokal, area jawaban kosong sebelum memilih, animasi `kabar-reveal`.
+- [x] Setelah memilih, dua kartu lain menghilang (keluar 220 ms, tanpa gerak saat reduced-motion) sehingga fokus ke satu pilihan; tombol “Ganti pilihan” mengembalikan ketiga kartu, menghapus pilihan tersimpan, dan memindahkan fokus ke kartu pertama.
+- [x] `npm run lint`, `typecheck`, `test`, `build` lulus; QA browser 320 sampai 1440.

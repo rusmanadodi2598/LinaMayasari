@@ -11,6 +11,7 @@
 import { describe, expect, it } from 'vitest'
 import {
   BALAS_DRAFT_KEY,
+  clearKabarChoice,
   KABAR_STORAGE_KEY,
   loadBalasDraft,
   loadKabarChoice,
@@ -82,6 +83,42 @@ describe('saveKabarChoice', () => {
 
   it('tidak apa-apa saat storage null', () => {
     expect(() => saveKabarChoice('x', null)).not.toThrow()
+  })
+})
+
+describe('clearKabarChoice', () => {
+  it('menghapus pilihan tersimpan', () => {
+    const map = new Map<string, string>([[KABAR_STORAGE_KEY, 'keberanian']])
+    const storage = {
+      getItem: (key: string) => map.get(key) ?? null,
+      setItem: (key: string, value: string) => {
+        map.set(key, value)
+      },
+      removeItem: (key: string) => {
+        map.delete(key)
+      },
+    }
+    clearKabarChoice(storage as unknown as MemStorage)
+    expect(loadKabarChoice(IDS, storage as unknown as MemStorage)).toBeNull()
+    expect(map.has(KABAR_STORAGE_KEY)).toBe(false)
+  })
+
+  it('mengosongkan nilai saat removeItem tidak tersedia', () => {
+    const storage = makeStorage('keberanian')
+    clearKabarChoice(storage)
+    expect(loadKabarChoice(IDS, storage)).toBeNull()
+  })
+
+  it('aman saat storage null atau melempar', () => {
+    expect(() => clearKabarChoice(null)).not.toThrow()
+    const boom = {
+      getItem: () => null,
+      setItem: () => undefined,
+      removeItem: () => {
+        throw new Error('denied')
+      },
+    }
+    expect(() => clearKabarChoice(boom as unknown as MemStorage)).not.toThrow()
   })
 })
 

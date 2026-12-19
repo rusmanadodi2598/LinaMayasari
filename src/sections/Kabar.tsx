@@ -1,17 +1,24 @@
 /**
  * @file      src/sections/Kabar.tsx
- * @for       Menanyakan satu kabar dengan tiga pilihan dan satu pesan.
- * @uses      React, src/components/SceneSeam.tsx, src/content/card.ts
+ * @for       Menanyakan satu kabar dengan tiga kartu doodle dan satu pesan.
+ * @uses      React, Motion, src/components/SceneSeam.tsx, src/components/doodle/DoodleFrame.tsx, src/components/doodle/DoodleIcon.tsx, src/components/doodle/DoodleSpark.tsx, src/components/doodle/DoodleStar.tsx, src/components/doodle/DoodleTape.tsx, src/components/doodle/DoodleUnderline.tsx, src/content/card.ts, src/lib/persist.ts
  * @reason    Memberi satu momen interaktif yang tenang sebelum lilin.
  * @author    Dodi Rusmana <rusmanadodi@kentangtech.com>
  * @layer     section
  * @stability experimental
  * @since     2026-12-08
  */
-import { useState } from 'react'
+import { AnimatePresence, m, useReducedMotion } from 'motion/react'
+import { useEffect, useRef, useState } from 'react'
+import { DoodleFrame } from '../components/doodle/DoodleFrame'
+import { DoodleIcon, type DoodleIconName } from '../components/doodle/DoodleIcon'
+import { DoodleSpark } from '../components/doodle/DoodleSpark'
+import { DoodleStar } from '../components/doodle/DoodleStar'
+import { DoodleTape } from '../components/doodle/DoodleTape'
+import { DoodleUnderline } from '../components/doodle/DoodleUnderline'
 import { SceneSeam } from '../components/SceneSeam'
 import { card } from '../content/card'
-import { loadKabarChoice, saveKabarChoice } from '../lib/persist'
+import { clearKabarChoice, loadKabarChoice, saveKabarChoice } from '../lib/persist'
 
 type Props = {
   isOpen: boolean
@@ -19,13 +26,41 @@ type Props = {
 
 const CHOICE_IDS = card.kabar.choices.map((choice) => choice.id)
 
+const CHOICE_ICON: Record<string, DoodleIconName> = {
+  ketenangan: 'calm',
+  keberanian: 'courage',
+  keberuntungan: 'luck',
+}
+
+const CHOICE_BASE =
+  'group relative inline-flex min-h-[52px] cursor-pointer items-center gap-2.5 rounded-[10px_13px_11px_12px/12px_10px_13px_11px] border-2 bg-ivory px-4 py-2.5 text-[15px] font-semibold text-ink transition-[border-color,transform]'
+
 export function Kabar({ isOpen }: Props) {
   const [selected, setSelected] = useState<string | null>(() => loadKabarChoice(CHOICE_IDS))
+  const reduced = useReducedMotion() === true
+  const firstChoiceRef = useRef<HTMLButtonElement>(null)
+  const refocusRef = useRef(false)
   const active = card.kabar.choices.find((choice) => choice.id === selected) ?? null
+  const visibleChoices = selected
+    ? card.kabar.choices.filter((choice) => choice.id === selected)
+    : card.kabar.choices
+
+  useEffect(() => {
+    if (selected === null && refocusRef.current) {
+      refocusRef.current = false
+      firstChoiceRef.current?.focus()
+    }
+  }, [selected])
 
   function choose(id: string) {
     setSelected(id)
     saveKabarChoice(id)
+  }
+
+  function resetChoice() {
+    refocusRef.current = true
+    setSelected(null)
+    clearKabarChoice()
   }
 
   return (
@@ -33,46 +68,98 @@ export function Kabar({ isOpen }: Props) {
       id="kabar"
       hidden={!isOpen}
       aria-labelledby="kabar-title"
-      className="relative bg-ink px-6 pb-20 sm:px-10 sm:pb-28"
+      className="relative bg-ink px-4 pb-20 sm:px-10 sm:pb-28"
     >
       <SceneSeam edge="top" tone="warm" />
-      <div className="relative mx-auto max-w-xl border-t border-ivory/10 pt-12 text-center sm:pt-16">
-        <h2 id="kabar-title" className="font-display text-3xl text-ivory sm:text-4xl">
-          Satu kabar
-        </h2>
-        <p className="mt-6 text-balance font-display text-xl leading-snug text-ivory sm:text-2xl">
-          {card.kabar.question}
-        </p>
-
-        <div className="mt-8 flex flex-wrap justify-center gap-3">
-          {card.kabar.choices.map((choice) => {
-            const isActive = choice.id === selected
-            return (
-              <button
-                key={choice.id}
-                type="button"
-                onClick={() => choose(choice.id)}
-                aria-pressed={isActive}
-                className={`min-h-11 cursor-pointer border px-5 py-2 text-sm transition-[color,border-color,background-color] ${
-                  isActive
-                    ? 'border-amber bg-amber/10 text-amber'
-                    : 'border-ivory/30 text-ivory hover:border-amber hover:text-amber'
-                }`}
+      <div className="relative mx-auto w-full max-w-2xl pt-8 sm:pt-12">
+        <DoodleFrame className="absolute inset-0 h-full w-full text-ivory/20" />
+        <div className="relative flex flex-col items-center px-5 py-10 text-center sm:px-10 sm:py-12">
+          <DoodleSpark className="w-[72px] text-amber sm:w-[90px]" />
+          <div className="mt-5 flex items-center gap-2.5">
+            <DoodleStar filled className="hidden w-4 text-amber sm:block" />
+            <div className="flex w-fit flex-col items-center">
+              <h2
+                id="kabar-title"
+                className="font-display text-[clamp(1.9rem,4vw,3rem)] leading-[1.15] tracking-[-0.04em] text-ivory"
               >
-                {choice.label}
-              </button>
-            )
-          })}
-        </div>
+                Satu <em className="text-amber">kabar</em>
+              </h2>
+              <DoodleUnderline className="-mt-1 block h-3 w-full text-amber/80" />
+            </div>
+            <DoodleStar className="hidden w-3.5 text-ivory/70 sm:block" />
+          </div>
 
-        <div aria-live="polite" className="mt-8">
-          {active ? (
-            <p
-              key={active.id}
-              className="kabar-reveal mx-auto max-w-md text-balance text-base leading-relaxed text-ivory/90"
+          <p className="mt-5 max-w-[38ch] text-balance font-display text-[clamp(1.3rem,2.6vw,1.6rem)] italic leading-[1.3] text-ivory/90">
+            {card.kabar.question}
+          </p>
+
+          <div
+            id="kabar-choices"
+            className="mt-8 flex flex-wrap items-center justify-center gap-x-3.5 gap-y-5"
+          >
+            <AnimatePresence initial={false}>
+              {visibleChoices.map((choice, index) => {
+                const isActive = choice.id === selected
+                const icon = CHOICE_ICON[choice.id]
+                return (
+                  <m.button
+                    key={choice.id}
+                    ref={index === 0 ? firstChoiceRef : undefined}
+                    type="button"
+                    onClick={() => choose(choice.id)}
+                    aria-pressed={isActive}
+                    initial={false}
+                    exit={reduced ? { opacity: 0 } : { opacity: 0, scale: 0.7, y: 8 }}
+                    transition={{ duration: reduced ? 0 : 0.22, ease: 'easeOut' }}
+                    className={`${CHOICE_BASE} ${
+                      isActive ? 'border-ink' : 'border-ink/40 hover:border-ink'
+                    }`}
+                  >
+                    {isActive ? (
+                      <DoodleTape className="absolute -top-3 left-1/2 w-11 -translate-x-1/2 -rotate-[3deg] text-amber" />
+                    ) : null}
+                    {icon ? (
+                      <span
+                        className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full border-2 transition-colors ${
+                          isActive
+                            ? 'border-ink bg-amber text-ink'
+                            : 'border-ink/35 text-ink/70 group-hover:border-ink group-hover:text-ink'
+                        }`}
+                      >
+                        <DoodleIcon name={icon} className="h-[22px] w-[22px]" />
+                      </span>
+                    ) : null}
+                    <span className="relative">
+                      {choice.label}
+                      {isActive ? (
+                        <DoodleUnderline className="absolute -bottom-1.5 left-1/2 h-2 w-[105%] -translate-x-1/2 text-ink" />
+                      ) : null}
+                    </span>
+                  </m.button>
+                )
+              })}
+            </AnimatePresence>
+          </div>
+
+          <div aria-live="polite" className="w-full">
+            {active ? (
+              <p
+                key={active.id}
+                className="kabar-reveal mx-auto mt-8 max-w-[42ch] text-balance font-display text-[23px] italic leading-[1.45] text-ivory"
+              >
+                {active.message}
+              </p>
+            ) : null}
+          </div>
+
+          {selected ? (
+            <button
+              type="button"
+              onClick={resetChoice}
+              className="mt-4 inline-flex min-h-11 cursor-pointer items-center px-3 text-sm text-ivory/85 underline decoration-dotted underline-offset-4 transition-colors hover:text-amber"
             >
-              {active.message}
-            </p>
+              Ganti pilihan
+            </button>
           ) : null}
         </div>
       </div>
