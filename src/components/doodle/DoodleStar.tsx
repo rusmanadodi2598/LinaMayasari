@@ -27,7 +27,7 @@ export function DoodleStar({ className, filled = false }: Props) {
       strokeLinecap="round"
       strokeLinejoin="round"
     >
-      <path d="M16 1Q17 15 31 16Q17 17 16 33Q15 17 1 16Q15 15 16 1Z" />
+      <path className="star-core" d="M16 1Q17 15 31 16Q17 17 16 33Q15 17 1 16Q15 15 16 1Z" />
     </svg>
   )
 }

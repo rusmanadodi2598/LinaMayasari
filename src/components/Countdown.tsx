@@ -45,8 +45,9 @@ export function Countdown({ value }: Props) {
           ) : null}
           <div className="min-w-10">
             <span
+              key={value[unit.key]}
               aria-hidden="true"
-              className="block text-[clamp(1.5rem,3vw,1.875rem)] leading-[1.2] [font-weight:560] text-ivory tabular-nums"
+              className="countdown-tick block text-[clamp(1.5rem,3vw,1.875rem)] leading-[1.2] [font-weight:560] text-ivory tabular-nums"
             >
               {pad(value[unit.key])}
             </span>

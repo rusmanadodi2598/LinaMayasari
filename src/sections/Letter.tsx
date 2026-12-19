@@ -36,11 +36,12 @@ type Props = {
 const OPEN_S = LETTER_OPEN_MS / 1000
 const CLOSE_S = LETTER_CLOSE_MS / 1000
 const FLAP_S = LETTER_FLAP_MS / 1000
+const FLAP_MS = LETTER_FLAP_MS
 
 function renderLead(paragraph: string, highlight: string) {
   const at = highlight ? paragraph.indexOf(highlight) : -1
   const drop = (
-    <span className="relative float-left mt-1.5 mr-3 font-display text-[62px] leading-[0.86] font-medium text-amber after:pointer-events-none after:absolute after:inset-[-6px_-8px_-4px_-10px] after:-rotate-6 after:rounded-[52%_48%_50%_52%/48%_52%_49%_51%] after:border-[1.8px] after:border-amber after:opacity-85 after:content-['']">
+    <span className="letter-drop relative float-left mt-1.5 mr-3 font-display text-[62px] leading-[0.86] font-medium text-amber after:pointer-events-none after:absolute after:inset-[-6px_-8px_-4px_-10px] after:-rotate-6 after:rounded-[52%_48%_50%_52%/48%_52%_49%_51%] after:border-[1.8px] after:border-amber after:opacity-85 after:content-['']">
       {paragraph.charAt(0)}
     </span>
   )
@@ -127,7 +128,7 @@ export function Letter({ isOpen, sectionRef }: Props) {
       >
         <EnvelopeFlap open={open} reduced={reduced} />
         <DoodleHatch className="absolute top-[46%] -left-20 hidden w-[112px] rotate-[-5deg] text-amber opacity-70 min-[1024px]:block" />
-        <DoodlePostmark className="absolute -top-14 right-3 w-[98px] rotate-[-8deg] text-amber opacity-85 md:-top-20 md:-right-5 md:w-[152px]" />
+        <DoodlePostmark className="postmark-stamp absolute -top-14 right-3 w-[98px] rotate-[-8deg] text-amber opacity-85 md:-top-20 md:-right-5 md:w-[152px]" />
         <DoodlePostlines className="pointer-events-none absolute -top-5 right-[112px] hidden w-[64px] rotate-[3deg] text-amber opacity-60 md:block md:right-[164px] md:w-[74px]" />
         <m.div
           initial={false}
@@ -135,13 +136,17 @@ export function Letter({ isOpen, sectionRef }: Props) {
           variants={paper}
           className="relative origin-top px-6 py-16 sm:px-10 sm:py-24"
         >
-          <div className="pointer-events-none absolute inset-3 sm:inset-5">
+          <div
+            className="pointer-events-none absolute inset-3 sm:inset-5"
+            style={revealDelay(FLAP_MS)}
+          >
             <LetterFrame className="reveal h-full w-full text-ivory/30" />
           </div>
           <div className="relative z-10">
             <div
               aria-hidden="true"
               className="reveal pointer-events-none absolute left-5 top-5 flex items-start gap-1.5 sm:left-7 sm:top-7"
+              style={revealDelay(FLAP_MS + 80)}
             >
               <DoodleStar filled className="w-5 text-amber sm:w-6" />
               <DoodleStar className="mt-4 w-3 text-ivory/70" />
@@ -151,7 +156,7 @@ export function Letter({ isOpen, sectionRef }: Props) {
             <m.div initial={false} animate={open} variants={body}>
               <div
                 className="reveal flex w-fit items-center gap-5 pt-16 sm:pt-20"
-                style={revealDelay(120)}
+                style={revealDelay(FLAP_MS + 120)}
               >
                 <span className="hidden min-[480px]:inline-flex">
                   <DoodleNumber value="02" />
@@ -163,19 +168,27 @@ export function Letter({ isOpen, sectionRef }: Props) {
                   >
                     {card.greeting}
                   </h2>
-                  <DoodleUnderline className="reveal wipe [--reveal-delay:240ms] -mt-1 block h-4 w-full text-ivory" />
+                  <DoodleUnderline className="reveal wipe [--reveal-delay:520ms] -mt-1 block h-4 w-full text-ivory" />
                 </div>
               </div>
               <div className="mt-8 space-y-5 text-base leading-relaxed text-ivory/80">
                 {card.paragraphs.map((paragraph, index) => (
-                  <p key={paragraph}>
+                  <p
+                    key={paragraph}
+                    className="reveal"
+                    style={revealDelay(FLAP_MS + 260 + index * 90)}
+                  >
                     {index === 0 ? renderLead(paragraph, card.letterHighlight) : paragraph}
                   </p>
                 ))}
               </div>
-              <SenderSignature name={card.sender} note={card.notes.letterNote} />
+              <SenderSignature
+                name={card.sender}
+                note={card.notes.letterNote}
+                delay={FLAP_MS + 760}
+              />
             </m.div>
-            <DoodleSpark className="reveal draw absolute bottom-6 right-5 w-[88px] text-ivory/60 sm:bottom-8 sm:right-8" />
+            <DoodleSpark className="reveal draw [--reveal-delay:760ms] absolute bottom-6 right-5 w-[88px] text-ivory/60 sm:bottom-8 sm:right-8" />
           </div>
         </m.div>
       </m.div>

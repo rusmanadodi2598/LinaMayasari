@@ -8,6 +8,8 @@
  * @stability experimental
  * @since     2026-12-19
  */
+import type { CSSProperties } from 'react'
+
 type Props = {
   className?: string
 }
@@ -62,13 +64,15 @@ export function HeroDoodle({ className }: Props) {
           strokeDasharray="6 9"
           d="M46 391C27 369 15 336 30 320C49 299 89 351 54 369C19 388 95 446 215 430C365 410 515 283 480 171C467 129 424 139 437 172Q458 208 488 125"
         />
-        {STARS.map(([x, y, scale, rotate, gold]) => (
+        {STARS.map(([x, y, scale, rotate, gold], index) => (
           <g
             key={`${x}-${y}`}
             transform={`translate(${x} ${y}) rotate(${rotate}) scale(${scale})`}
             className={gold ? 'text-amber' : undefined}
+            style={{ '--star-delay': `${220 + index * 85}ms` } as CSSProperties}
           >
             <path
+              className="star-core"
               d="M0 -17Q1 -1 12 0Q1 0 0 16Q-1 1 -12 0Q-1 -1 0 -17Z"
               strokeWidth={(1.9 / scale ** 0.67).toFixed(2)}
               fill={scale < 0.55 ? 'currentColor' : undefined}

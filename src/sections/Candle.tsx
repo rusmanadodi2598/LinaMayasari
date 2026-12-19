@@ -81,7 +81,10 @@ export function Candle({ isOpen }: Props) {
             <span className="hidden min-[480px]:inline-flex">
               <DoodleNumber value="05" />
             </span>
-            <DoodleStar filled className="hidden w-4 text-amber sm:block" />
+            <DoodleStar
+              filled
+              className="reveal [--reveal-delay:160ms] hidden w-4 text-amber sm:block"
+            />
             <div className="reveal flex w-fit flex-col items-center" style={revealDelay(80)}>
               <h2
                 id="candle-title"
@@ -91,7 +94,7 @@ export function Candle({ isOpen }: Props) {
               </h2>
               <DoodleUnderline className="reveal wipe [--reveal-delay:200ms] -mt-1 block h-3 w-full text-amber/80" />
             </div>
-            <DoodleStar className="hidden w-3.5 text-ivory/70 sm:block" />
+            <DoodleStar className="reveal [--reveal-delay:240ms] hidden w-3.5 text-ivory/70 sm:block" />
           </div>
           <p
             className="reveal mt-4 max-w-sm text-balance text-[15px] leading-relaxed text-muted"
@@ -122,7 +125,10 @@ export function Candle({ isOpen }: Props) {
               <CandleDoodle isBlown={isBlown} className="relative h-auto w-full overflow-visible" />
             </div>
 
-            <div className="relative mt-2 h-14 w-14 rotate-[8deg]">
+            <div
+              className="reveal draw relative mt-2 h-14 w-14 rotate-[8deg]"
+              style={revealDelay(320)}
+            >
               <span className="absolute inset-0 rounded-full bg-[radial-gradient(circle,var(--color-amber)_76%,transparent_78%)]" />
               <DoodleSeal className="absolute inset-0 h-full w-full text-ink" />
               <span className="absolute inset-0 grid place-items-center font-display text-[11px] [font-weight:560] text-ink">
@@ -140,7 +146,7 @@ export function Candle({ isOpen }: Props) {
 
           <div aria-live="polite" className="mt-8 min-h-24 w-full max-w-md">
             {isBlown ? (
-              <p className="mx-auto max-w-[42ch] text-balance font-display text-[23px] italic leading-[1.45] text-ivory">
+              <p className="rise-in mx-auto max-w-[42ch] text-balance font-display text-[23px] italic leading-[1.45] text-ivory">
                 {card.closing}
               </p>
             ) : (

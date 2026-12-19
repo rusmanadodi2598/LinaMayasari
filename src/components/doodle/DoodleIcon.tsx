@@ -19,7 +19,8 @@ export function DoodleIcon({ name, className }: Props) {
   return (
     <svg
       viewBox="0 0 32 32"
-      className={`pointer-events-none ${className ?? ''}`}
+      data-icon={name}
+      className={`doodle-icon pointer-events-none ${className ?? ''}`}
       aria-hidden="true"
       focusable="false"
       fill="none"

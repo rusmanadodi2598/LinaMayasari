@@ -65,6 +65,11 @@ describe('PhotoFrame polaroid', () => {
     expect(markup).toContain('pointer-events-none')
   })
 
+  it('foto muncul dengan pudar halus setelah selesai dimuat (Phase 16)', () => {
+    expect(markup).toContain('transition-opacity duration-500')
+    expect(markup).toContain('opacity-0')
+  })
+
   it('tidak berisi NaN', () => {
     expect(markup).not.toContain('NaN')
   })

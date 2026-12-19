@@ -92,16 +92,16 @@ Tidak ada nama, kenangan, atau detail personal yang dikarang. Caption foto diisi
 ## 9. Functional requirements
 
 **FR-1 Countdown**
-Halaman menghitung sisa waktu menuju 2026-12-31 00:00 Asia/Jakarta. Tampilkan hari, jam, menit, detik. Angka memakai tabular nums agar tidak bergeser.
+Halaman menghitung sisa waktu menuju 2026-12-31 00:00 Asia/Jakarta. Tampilkan hari, jam, menit, detik. Angka memakai tabular nums agar tidak bergeser. Angka yang berubah berdenyut halus 0,32 dtk; tanpa gerak saat reduced-motion.
 
 **FR-2 Unlock**
 Sebelum tanggal, surat tidak bisa dibuka dan tidak ada tombol mati. Status menjelaskan kapan surat terbuka. Pada tanggal, tombol "Buka surat" aktif. Setelah tanggal, surat tetap terbuka.
 
 **FR-3 Surat**
-Surat berisi salam, pesan pengirim, dan tanda tangan. Bisa dibuka dengan klik, Enter, atau Space. Fokus berpindah ke awal surat setelah dibuka. Saat dibuka, amplop kecil di tepi atas panel membuka bibirnya 240 ms lebih dulu, baru kertas surat naik 600 ms (total 840 ms); fokus pindah ke `#surat` dan halaman langsung melompat ke surat tanpa gulir halus. Reduced-motion membuka surat seketika tanpa amplop. Nama pengirim hanya tampil sekali di halaman, yaitu di tanda tangan surat.
+Surat berisi salam, pesan pengirim, dan tanda tangan. Bisa dibuka dengan klik, Enter, atau Space. Fokus berpindah ke awal surat setelah dibuka. Saat dibuka, amplop kecil di tepi atas panel membuka bibirnya 240 ms lebih dulu, baru kertas surat naik 600 ms (total 840 ms); fokus pindah ke `#surat` dan halaman langsung melompat ke surat tanpa gulir halus. Konten surat lalu masuk bertahap: bingkai, salam, garis bawah, lima paragraf (jeda 90 ms), drop cap yang mendarat, sapuan stabilo, spark pojok, dan tanda tangan; cap pos mendarat 0,5 dtk setelah surat tampil. Reduced-motion membuka surat seketika tanpa amplop dan tanpa gerak bertahap. Nama pengirim hanya tampil sekali di halaman, yaitu di tanda tangan surat.
 
 **FR-4 Foto**
-Foto asli ditampilkan dalam korsel horizontal tiga bingkai per layar di desktop (dua di tablet, satu setengah di ponsel). Kartu memakai bingkai polaroid ivory 4:5 (padding 14 px, bawah 52 px), bayangan stiker keras, rotasi bergantian (-2,6° sampai 2,2°, menegak saat hover), crop tengah, dan alt text. Selotip dekoratif di semua kartu dengan tiga motif bergiliran (amber garis, muted titik, ivory polos). Caption opsional memakai Instrument Sans 15 px; stempel tanggal tulisan tangan (Caveat 20 px, `text-ink/70`) muncul di bawah caption dari `photo.dateLabel`. Tombol panah doodle 44 px berada di baris judul, di kanan. Foto di bawah lipatan dimuat lazy. Layout tidak memotong wajah secara sembarangan.
+Foto asli ditampilkan dalam korsel horizontal tiga bingkai per layar di desktop (dua di tablet, satu setengah di ponsel). Kartu memakai bingkai polaroid ivory 4:5 (padding 14 px, bawah 52 px), bayangan stiker keras, rotasi bergantian (-2,6° sampai 2,2°, menegak saat hover), crop tengah, dan alt text. Selotip dekoratif di semua kartu dengan tiga motif bergiliran (amber garis, muted titik, ivory polos). Caption opsional memakai Instrument Sans 15 px; stempel tanggal tulisan tangan (Caveat 20 px, `text-ink/70`) muncul di bawah caption dari `photo.dateLabel`. Tombol panah doodle 44 px berada di baris judul, di kanan. Foto di bawah lipatan dimuat lazy dan memudar halus 0,5 dtk setelah selesai dimuat; selotip menempel saat kartu muncul. Layout tidak memotong wajah secara sembarangan.
 
 **FR-5 Lilin**
 Satu lilin doodle ramping bergaris amber dengan api amber, tiga gurat api di sekelilingnya, dan stempel 31.12. Tombol "Tiup lilin" bergaya tombol utama doodle bisa dipakai dengan mouse, sentuhan, dan keyboard, atau dengan geser ke atas di api. Setelah ditiup, api padam, asap melengkung naik, pesan penutup italic muncul, dan satu momen cahaya terjadi. Bisa diulang lewat tombol "Nyalakan lagi" atau refresh.
@@ -159,6 +159,9 @@ Di scene lilin, geser ke atas di api memadamkan lilin; tombol "Tiup lilin" tetap
 
 **FR-23 Drift Ken Burns foto aktif (Phase 11 selesai)**
 Foto paling depan di korsel ber-drift Ken Burns halus (zoom 1 ke 1.05, 12 detik, alternate), hanya satu elemen, hanya di `prefers-reduced-motion: no-preference`, dan statis saat reduced-motion. Indeks foto aktif ditentukan IntersectionObserver dengan `pickMostVisible` (diuji TDD, 5 kasus).
+
+**FR-24 Gerak lanjutan doodle (Phase 16 selesai)**
+Bintang berkelap-kelip sekali saat bloknya terlihat, inti spark mengembang setelah garisnya selesai digambar, selotip menempel saat kartu muncul, blok stabilo menyapu dari kiri di belakang teks, lingkaran nomor section digores, dan ikon Kabar bereaksi saat hover (bulan sabit bergoyang, kilat menyentak, semanggi berputar 90°). Drop cap mendarat setelah paragraf pertama muncul, pesan penutup lilin dan umpan balik bagikan naik halus, dan kartu Kabar yang kembali setelah "Ganti pilihan" masuk dengan skala 0,9 ke 1. Semua gerak adalah satu kali main (bukan loop ambient baru), hanya ada di `prefers-reduced-motion: no-preference`, dan saat reduced-motion semua elemen tampil di keadaan akhir.
 
 ## 10. Non-functional requirements
 

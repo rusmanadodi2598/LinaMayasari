@@ -4,7 +4,7 @@
 
 **Tanggal:** 31 Desember 2026, 00.00 WIB (`Asia/Jakarta`)
 
-**Status:** Gaya doodle art disetujui. Hitung mundur wajib dipertahankan. Phase 12A sampai 12F selesai: sampul, surat (versi malam), galeri foto, Kabar, lilin, dan balasan sudah memakai doodle; QA rilis lulus (`docs/qa/2026-12-19-12f-release.md`). Phase 13 menghidupkan gerak doodle; Phase 14 menghidupkan amplop. Phase 15 (doodle lanjutan: tulisan tangan, polaroid, cap pos, arsir, bibir amplop) arahnya disetujui lewat mockup dan sedang berjalan (**15A–15F selesai, 2026-12-19**); spesifikasi di `docs/superpowers/specs/2026-12-19-doodle-advanced-design.md`. Perilaku kartu tetap mengacu ke [PRD.md](PRD.md); riwayat pengerjaan ada di [PHASES.md](PHASES.md).
+**Status:** Gaya doodle art disetujui. Hitung mundur wajib dipertahankan. Phase 12A sampai 12F selesai: sampul, surat (versi malam), galeri foto, Kabar, lilin, dan balasan sudah memakai doodle; QA rilis lulus (`docs/qa/2026-12-19-12f-release.md`). Phase 13 menghidupkan gerak doodle; Phase 14 menghidupkan amplop. Phase 15 (doodle lanjutan: tulisan tangan, polaroid, cap pos, arsir, bibir amplop) selesai (15A–15F, 2026-12-19) dengan QA rilis `docs/qa/2026-12-19-15f-doodle-advanced.md`; spesifikasi di `docs/superpowers/specs/2026-12-19-doodle-advanced-design.md`. Phase 16 (gerak lanjutan: bintang, spark, selotip, stabilo, ikon, surat bertahap, foto pudar) selesai (16A–16C, 2026-12-19); spesifikasi di `docs/superpowers/specs/2026-12-19-motion-advanced-design.md`. Perilaku kartu tetap mengacu ke [PRD.md](PRD.md); riwayat pengerjaan ada di [PHASES.md](PHASES.md).
 
 ## Konsep
 
@@ -167,3 +167,20 @@ Detail lengkap ada di `docs/superpowers/specs/2026-12-19-doodle-advanced-design.
 - **Cap pos dan arsir:** cap pos bundar dengan teks netral "KARTU ULANG TAHUN · 31 · 12 · 2026 · 00.00 WIB" (tanpa nama kota) plus tiga garis gelombang; arsir hatching amber di sudut surat dan bawah ilustrasi sampul.
 - **Doodle pengisi:** busur putus-putus, bintang kecil, dan busur titik di margin sampul; disembunyikan di ponsel.
 - **Bibir amplop:** 240 ms flap terbuka sebelum kertas naik 600 ms saat "Buka surat"; reduced-motion tanpa flap.
+
+## Fase 16: Gerak lanjutan (selesai 2026-12-19)
+
+Spesifikasi: `docs/superpowers/specs/2026-12-19-motion-advanced-design.md`; laporan QA: `docs/qa/2026-12-19-16-motion-advanced.md`. Semua gerak di bawah adalah satu kali main (bukan loop ambient baru), berada di `src/styles/motion-advanced.css` dalam `@media (prefers-reduced-motion: no-preference)`, dan saat reduced-motion semua elemen tampil di keadaan akhir.
+
+- **Bintang berkelap-kelip:** inti bintang (`star-core`) membesar lalu mengecil 0,8 dtk saat blok induknya terlihat. Delapan bintang ilustrasi sampul menyusul tiap 85 ms; bintang heading Kabar, Lilin, dan Balasan ikut terkelip lewat `.reveal`. Bintang footer status tetap statis karena baris status tidak boleh menunggu reveal.
+- **Spark mengembang:** inti spark (`spark-core`) menyusut lalu mengembang 0,7 dtk, mulai 1,05 dtk setelah goresan pena dimulai sehingga garis selesai digambar dulu.
+- **Selotip menempel:** selotip (`tape-settle`) turun 10 px, miring 2,5°, lalu menempel 0,55 dtk saat kartu atau kolom induknya muncul; `-translate-x-1/2` dan rotasi bergantian tetap di tengah tepi atas.
+- **Stabilo menyapu:** blok amber (`doodle-highlight`) disapu dari kiri lewat `background-size` 0 → 100% selama 0,55 dtk, mulai 180 ms setelah paragrafnya muncul; teks tetap `text-ink`. Tanpa gerak, blok amber tampil penuh.
+- **Nomor section menggambar:** `DoodleNumber` memakai `reveal draw`; lingkaran pena digores 0,95 dtk (path kedua 0,32 dtk kemudian) saat nomornya terlihat.
+- **Ikon Kabar bereaksi hover:** bulan sabit bergoyang ±12° (`icon-rock`), kilat menyentak naik 3 px (`icon-jolt`), semanggi berputar 90° (`icon-turn` karena simetris empat daun). Sekali per hover, hanya pada `:hover` di dalam `.group`.
+- **Cap pos mendarat:** cap pos memakai `stamp-in` 0,42 dtk dengan jeda 0,5 dtk sehingga menempel saat surat dibuka, termasuk saat dibuka ulang.
+- **Surat terbuka bertahap:** setelah bibir amplop 240 ms, bingkai 240, bintang sudut 320, salam 360, garis bawah salam 520, paragraf 500/590/680/770/860, spark pojok 760, tanda tangan 1000 ms. Drop cap mendarat dengan putaran kecil (`drop-settle`, 220 ms setelah paragrafnya) dan kata yang disorot disapu stabilo.
+- **Foto muncul halus:** gambar mulai transparan lalu memudar 0,5 dtk setelah selesai dimuat; placeholder dan `alt` tidak berubah.
+- **Angka hitung mundur berdenyut:** angka hari, jam, menit, dan detik memakai `countdown-tick` 0,32 dtk tiap nilainya berubah; `aria-live="off"` dan label pembaca layar tetap.
+- **Pesan dan kartu masuk halus:** pesan penutup lilin, umpan balik bagikan, dan tombol "Ganti pilihan" memakai `rise-in` (naik 6 px, 0,35 dtk); dua kartu Kabar yang kembali setelah "Ganti pilihan" masuk lewat Motion dengan skala 0,9 → 1.
+- **Sampul menyusun diri:** teks header, kalimat pembuka, busur margin, bintang margin, busur titik, dan arsir sampul memakai `.reveal` dengan jeda 160–520 ms; footer status tidak, supaya selalu terbaca di state `before`.

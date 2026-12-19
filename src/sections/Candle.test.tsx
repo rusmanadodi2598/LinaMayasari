@@ -42,6 +42,12 @@ describe('Candle', () => {
     expect(markup).toContain('>05<')
   })
 
+  it('bintang dan stempel ikut hidup saat lilin terlihat (Phase 16)', () => {
+    expect(markup).toContain('class="star-core"')
+    expect(markup).toContain('reveal draw relative mt-2 h-14 w-14 rotate-[8deg]')
+    expect(markup).toContain('--reveal-delay:320ms')
+  })
+
   it('tidak berisi NaN', () => {
     expect(markup).not.toContain('NaN')
   })

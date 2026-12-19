@@ -91,6 +91,7 @@ describe('Kabar dengan pilihan tersimpan', () => {
       expect(html).not.toContain('Keberuntungan')
       expect(html).toContain('aria-pressed="true"')
       expect(html).toContain('kabar-reveal')
+      expect(html).toContain('rise-in')
       expect(html).toContain('Ganti pilihan')
       expect(html.match(/<button/g)?.length).toBe(2)
     } finally {

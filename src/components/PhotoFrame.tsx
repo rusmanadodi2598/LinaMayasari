@@ -22,6 +22,7 @@ const TAPE_ROTATIONS = ['-rotate-[6deg]', 'rotate-[4deg]', '-rotate-[2deg]']
 
 export function PhotoFrame({ photo, index }: Props) {
   const [failed, setFailed] = useState(false)
+  const [loaded, setLoaded] = useState(false)
   const label = `[FOTO ${index + 1}]`
   const variant = TAPE_VARIANTS[index % TAPE_VARIANTS.length]
   const rotation = TAPE_ROTATIONS[index % TAPE_ROTATIONS.length]
@@ -41,8 +42,11 @@ export function PhotoFrame({ photo, index }: Props) {
             alt={photo.alt}
             loading="lazy"
             decoding="async"
+            onLoad={() => setLoaded(true)}
             onError={() => setFailed(true)}
-            className="h-full w-full object-cover"
+            className={`h-full w-full object-cover transition-opacity duration-500 ${
+              loaded ? 'opacity-100' : 'opacity-0'
+            }`}
           />
         ) : (
           <div className="flex h-full items-center justify-center px-4">

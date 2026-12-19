@@ -25,7 +25,7 @@ export function DoodleTape({ className, variant = 'amber-stripe' }: Props) {
   return (
     <svg
       viewBox="0 0 100 28"
-      className={`pointer-events-none ${className ?? ''}`}
+      className={`tape-settle pointer-events-none ${className ?? ''}`}
       aria-hidden="true"
       focusable="false"
       fill="none"
