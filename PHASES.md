@@ -739,3 +739,31 @@ Di luar lingkup: A (navigasi scene), E (satu bintang di akhir, butuh teks), F (k
 - Storage melempar -> UI tetap jalan.
 
 **Dependensi:** Phase 8 (panel balas) dan Phase 9 (persistensi lokal).
+
+## Phase 12: Redesign Doodle Art
+
+**Tujuan:** menerapkan arah doodle art di DESIGN.md ke UI tanpa mengubah perilaku kartu: tiga state waktu, hitung mundur, surat, foto, Kabar, lilin, musik, balasan, dan bagikan tetap bekerja.
+
+**Status 2026-12-18:** 12A selesai. 12B sampai 12F belum dikerjakan.
+
+| Sub-fase | Fokus | Status |
+|---|---|---|
+| 12A | Fondasi: komponen SVG doodle primitif dan tes | Selesai |
+| 12B | Sampul malam dan kedatangan: oval tanggal, bintang, meteor, tombol panah | Belum |
+| 12C | Surat: segel doodle, garis bawah nama pengirim | Belum |
+| 12D | Foto: selotip bingkai, panah korsel, caption | Belum |
+| 12E | Kabar, lilin, dan balasan: garis bawah pilihan, lilin doodle, amplop | Belum |
+| 12F | QA rilis: lint, typecheck, test, build, browser 320 sampai 1440, kontras | Belum |
+
+### 12A: Fondasi doodle (selesai 2026-12-18)
+
+**Files:** tambah `src/components/doodle/` (delapan komponen primitif, tipe props, tes render); ubah `PHASES.md`, `DESIGN.md`.
+
+- [x] Komponen primitif: oval tanggal, bintang empat ujung, garis bawah, selotip, segel, amplop, guratan, panah.
+- [x] Semua dekoratif: `aria-hidden="true"`, `focusable="false"`, `stroke="currentColor"`, ujung bulat, `pointer-events-none`.
+- [x] Tes render dengan `react-dom/server` untuk atribut dekoratif, className, dan absennya NaN.
+- [x] Tanpa dependency baru; `npm run lint`, `typecheck`, `test`, `build` lulus.
+
+**Acceptance (12A):** komponen tersedia untuk dipakai 12B sampai 12E; tidak ada perubahan visual pada UI; semua file di bawah 250 baris.
+
+**Dependensi:** Phase 10 dan DESIGN.md doodle art (PR docs/doodle-art).
