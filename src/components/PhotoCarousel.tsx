@@ -1,7 +1,7 @@
 /**
  * @file      src/components/PhotoCarousel.tsx
  * @for       Menampilkan foto sebagai baris korsel dengan panah di tepi layar.
- * @uses      React, src/components/PhotoFrame.tsx, src/content/types.ts
+ * @uses      React, src/components/PhotoFrame.tsx, src/components/doodle/DoodleArrow.tsx, src/content/types.ts
  * @reason    Memberi ritme sampul game pada foto tanpa kehilangan kontrol keyboard.
  * @author    Dodi Rusmana <rusmanadodi@kentangtech.com>
  * @layer     component
@@ -11,6 +11,7 @@
 import { useEffect, useRef, useState } from 'react'
 import type { Photo } from '../content/types'
 import { useActivePhoto } from '../hooks/useActivePhoto'
+import { DoodleArrow } from './doodle/DoodleArrow'
 import { PhotoFrame } from './PhotoFrame'
 
 type Props = {
@@ -70,12 +71,12 @@ export function PhotoCarousel({ photos }: Props) {
   }
 
   return (
-    <div className="photo-carousel relative mt-8">
+    <div className="photo-carousel relative mt-4">
       <section aria-roledescription="carousel" aria-label="Galeri foto kenangan">
         <ul
           id="galeri-foto"
           ref={trackRef}
-          className="photo-track flex list-none gap-4 overflow-x-auto pt-2 pb-6"
+          className="photo-track flex list-none gap-4 overflow-x-auto pt-8 pb-6"
         >
           {photos.map((photo, index) => (
             <li
@@ -93,7 +94,7 @@ export function PhotoCarousel({ photos }: Props) {
       </section>
 
       {photos.length > 1 ? (
-        <div className="pointer-events-none absolute -left-6 -right-6 top-2 bottom-6 z-10 flex items-center justify-between sm:-left-10 sm:-right-10">
+        <div className="photo-arrows pointer-events-none absolute -left-6 -right-6 z-10 flex items-center justify-between sm:-left-10 sm:-right-10">
           <button
             type="button"
             onClick={() => scrollByPage(-1)}
@@ -102,16 +103,7 @@ export function PhotoCarousel({ photos }: Props) {
             aria-controls="galeri-foto"
             className="pointer-events-auto flex h-11 w-11 cursor-pointer items-center justify-center border border-ivory/30 bg-ink/85 text-ivory shadow-[0_12px_30px_-12px_rgba(0,0,0,0.9)] transition-[color,border-color,opacity] hover:border-amber hover:text-amber disabled:pointer-events-none disabled:opacity-30"
           >
-            <svg
-              viewBox="0 0 24 24"
-              className="h-5 w-5"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.5"
-              aria-hidden="true"
-            >
-              <path d="M15 5 8 12l7 7" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
+            <DoodleArrow className="h-5 w-6 -scale-x-100" />
           </button>
           <button
             type="button"
@@ -121,16 +113,7 @@ export function PhotoCarousel({ photos }: Props) {
             aria-controls="galeri-foto"
             className="pointer-events-auto flex h-11 w-11 cursor-pointer items-center justify-center border border-ivory/30 bg-ink/85 text-ivory shadow-[0_12px_30px_-12px_rgba(0,0,0,0.9)] transition-[color,border-color,opacity] hover:border-amber hover:text-amber disabled:pointer-events-none disabled:opacity-30"
           >
-            <svg
-              viewBox="0 0 24 24"
-              className="h-5 w-5"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.5"
-              aria-hidden="true"
-            >
-              <path d="m9 5 7 7-7 7" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
+            <DoodleArrow className="h-5 w-6" />
           </button>
         </div>
       ) : null}
