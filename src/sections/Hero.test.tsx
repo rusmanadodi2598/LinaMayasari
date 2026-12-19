@@ -54,12 +54,11 @@ describe('Hero', () => {
     expect(markup).not.toContain('NaN')
   })
 
-  it('doodle margin dan footer ikut masuk bertahap (Phase 16)', () => {
-    expect(markup).toContain('--reveal-delay:160ms')
-    expect(markup).toContain('--reveal-delay:220ms')
-    expect(markup).toContain('--reveal-delay:420ms')
-    expect(markup).toContain('--reveal-delay:520ms')
+  it('sampul tampil utuh tanpa penanda reveal saat pertama dimuat (Phase 18)', () => {
+    expect(markup).not.toContain('reveal')
+    expect(markup).not.toContain('--reveal-delay')
     expect(markup).toContain('star-core')
+    expect(markup).toContain('M183 15C118 -8 7 24 6 114')
   })
 
   it('ilustrasi surat dan bintang sampul memakai penanda loop (Phase 17)', () => {

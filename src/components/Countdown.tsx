@@ -1,14 +1,16 @@
 /**
  * @file      src/components/Countdown.tsx
  * @for       Menampilkan sisa waktu menuju 31 Desember 2026.
- * @uses      React, src/lib/date.ts
+ * @uses      React, src/lib/date.ts, src/lib/tick.ts
  * @reason    Memberi struktur waktu sebelum surat terbuka dengan gaya doodle.
  * @author    Dodi Rusmana <rusmanadodi@kentangtech.com>
  * @layer     component
  * @stability experimental
  * @since     2026-12-06
  */
+import { useEffect, useRef } from 'react'
 import type { Countdown as CountdownValue } from '../lib/date'
+import { changedUnits } from '../lib/tick'
 
 type Props = {
   value: CountdownValue
@@ -26,6 +28,15 @@ function pad(value: number): string {
 }
 
 export function Countdown({ value }: Props) {
+  // Render pertama tidak berdenyut: hanya satuan yang nilainya berubah sejak
+  // pembacaan sebelumnya yang mendapat kelas tick.
+  const previous = useRef(value)
+  const changed = changedUnits(previous.current, value)
+
+  useEffect(() => {
+    previous.current = value
+  }, [value])
+
   const label = `Menghitung mundur ke 31 Desember 2026: ${value.days} hari, ${value.hours} jam, ${value.minutes} menit, ${value.seconds} detik.`
 
   return (
@@ -47,7 +58,7 @@ export function Countdown({ value }: Props) {
             <span
               key={value[unit.key]}
               aria-hidden="true"
-              className="countdown-tick block text-[clamp(1.5rem,3vw,1.875rem)] leading-[1.2] [font-weight:560] text-ivory tabular-nums"
+              className={`${changed.has(unit.key) ? 'countdown-tick ' : ''}block text-[clamp(1.5rem,3vw,1.875rem)] leading-[1.2] [font-weight:560] text-ivory tabular-nums`}
             >
               {pad(value[unit.key])}
             </span>

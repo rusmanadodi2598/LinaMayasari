@@ -34,8 +34,9 @@ for (const [label, value, digits] of CASES) {
       expect(markup).toContain(`aria-label="${aria}"`)
     })
 
-    it('menampilkan empat angka dua digit dengan kelas tick', () => {
-      expect(markup.match(/countdown-tick/g)?.length).toBe(4)
+    it('menampilkan empat angka dua digit tanpa denyut pada render pertama', () => {
+      expect(markup).not.toContain('countdown-tick')
+      expect(markup.match(/tabular-nums/g)?.length).toBe(4)
       for (const digit of digits) expect(markup).toContain(`>${digit}<`)
       for (const unit of ['hari', 'jam', 'menit', 'detik']) expect(markup).toContain(`>${unit}<`)
     })
