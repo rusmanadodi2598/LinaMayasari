@@ -4,7 +4,7 @@
 
 **Tanggal:** 31 Desember 2026, 00.00 WIB (`Asia/Jakarta`)
 
-**Status:** Gaya doodle art disetujui. Hitung mundur wajib dipertahankan. Phase 12A sampai 12F selesai: sampul, surat (versi malam), galeri foto, Kabar, lilin, dan balasan sudah memakai doodle; QA rilis lulus (`docs/qa/2026-12-19-12f-release.md`). Phase 13 menghidupkan gerak doodle; Phase 14 menghidupkan amplop. Phase 15 (doodle lanjutan: tulisan tangan, polaroid, cap pos, arsir, bibir amplop) selesai (15A–15F, 2026-12-19) dengan QA rilis `docs/qa/2026-12-19-15f-doodle-advanced.md`; spesifikasi di `docs/superpowers/specs/2026-12-19-doodle-advanced-design.md`. Phase 16 (gerak lanjutan: bintang, spark, selotip, stabilo, ikon, surat bertahap, foto pudar) selesai (16A–16C, 2026-12-19); spesifikasi di `docs/superpowers/specs/2026-12-19-motion-advanced-design.md`. Phase 17 (loop ambient sampul untuk ilustrasi surat, bintang, hati, dan garis putus-putus) selesai (2026-12-19); laporan QA `docs/qa/2026-12-19-17-hero-loop.md`. Perilaku kartu tetap mengacu ke [PRD.md](PRD.md); riwayat pengerjaan ada di [PHASES.md](PHASES.md).
+**Status:** Gaya doodle art disetujui. Hitung mundur wajib dipertahankan. Phase 12A sampai 12F selesai: sampul, surat (versi malam), galeri foto, Kabar, lilin, dan balasan sudah memakai doodle; QA rilis lulus (`docs/qa/2026-12-19-12f-release.md`). Phase 13 menghidupkan gerak doodle; Phase 14 menghidupkan amplop. Phase 15 (doodle lanjutan: tulisan tangan, polaroid, cap pos, arsir, bibir amplop) selesai (15A–15F, 2026-12-19) dengan QA rilis `docs/qa/2026-12-19-15f-doodle-advanced.md`; spesifikasi di `docs/superpowers/specs/2026-12-19-doodle-advanced-design.md`. Phase 16 (gerak lanjutan: bintang, spark, selotip, stabilo, ikon, surat bertahap, foto pudar) selesai (16A–16C, 2026-12-19); spesifikasi di `docs/superpowers/specs/2026-12-19-motion-advanced-design.md`. Phase 17 (loop ambient sampul untuk ilustrasi surat, bintang, hati, dan garis putus-putus) selesai (2026-12-19); laporan QA `docs/qa/2026-12-19-17-hero-loop.md`. Phase 18 (perbaikan glitch muat pertama: sampul tampil utuh sejak frame pertama, denyut hitung mundur mulai setelah nilai berubah) selesai (2026-12-19); laporan QA `docs/qa/2026-12-19-18-first-load.md`. Perilaku kartu tetap mengacu ke [PRD.md](PRD.md); riwayat pengerjaan ada di [PHASES.md](PHASES.md).
 
 ## Konsep
 
@@ -183,7 +183,7 @@ Spesifikasi: `docs/superpowers/specs/2026-12-19-motion-advanced-design.md`; lapo
 - **Foto muncul halus:** gambar mulai transparan lalu memudar 0,5 dtk setelah selesai dimuat; placeholder dan `alt` tidak berubah.
 - **Angka hitung mundur berdenyut:** angka hari, jam, menit, dan detik memakai `countdown-tick` 0,32 dtk tiap nilainya berubah; `aria-live="off"` dan label pembaca layar tetap.
 - **Pesan dan kartu masuk halus:** pesan penutup lilin, umpan balik bagikan, dan tombol "Ganti pilihan" memakai `rise-in` (naik 6 px, 0,35 dtk); dua kartu Kabar yang kembali setelah "Ganti pilihan" masuk lewat Motion dengan skala 0,9 → 1.
-- **Sampul menyusun diri:** teks header, kalimat pembuka, busur margin, bintang margin, busur titik, dan arsir sampul memakai `.reveal` dengan jeda 160–520 ms; footer status tidak, supaya selalu terbaca di state `before`.
+- **Sampul menyusun diri:** teks header, kalimat pembuka, busur margin, bintang margin, busur titik, dan arsir sampul dulu memakai `.reveal` dengan jeda 160–520 ms. **Diganti Fase 18:** sampul tidak lagi memakai `.reveal`; semua elemen sampul tampil utuh sejak frame pertama, dan kehidupannya datang dari loop Fase 17.
 
 ## Fase 17: Loop sampul (selesai 2026-12-19)
 
@@ -194,3 +194,12 @@ Halaman tunggu (sampul) memakai loop ambient yang disengaja supaya ilustrasi sur
 - **Hati berdenyut:** hati amber di surat ilustrasi (`hero-heartbeat`, skala 1 → 1,14 → 1 → 1,09 → 1) dan di amplop kecil header (`envelope-heartbeat`, 1 → 1,18 → 1 → 1,12 → 1), keduanya 2,8 dtk, dua denyut pendek lalu istirahat. Berlaku juga di amplop besar blok Balasan.
 - **Garis putus-putus mengalir:** busur putus-putus amber di kiri ilustrasi (`hero-arc-flow`) menggeser `stroke-dashoffset` 0 → -60 selama 9 dtk linear.
 - **Goyang amplop header tetap:** `envelope-float` 4,4 dtk dari Fase 14 tidak berubah, dan lompatan hover `envelope-hop` tetap jalan.
+
+## Fase 18: Perbaikan glitch muat pertama (selesai 2026-12-19)
+
+Laporan QA dan bukti frame: `docs/qa/2026-12-19-18-first-load.md`; spesifikasi: `docs/superpowers/specs/2026-12-19-first-load-fix-design.md`.
+
+- **Masalah:** saat buka pertama atau refresh, sampul sempat tampil tidak utuh: header, ikon amplop, paragraf pembuka, dan ilustrasi belum muncul, oval tanggal terlihat sebagai garis tipis (hasil `scaleX(0.04)`), angka hitung mundur berdenyut dari opacity 0,35, lalu konten menyusul masuk selama ±1 dtk. Penyebabnya `.reveal`/`.wipe`/`.draw` pada elemen di atas lipatan yang menunggu IntersectionObserver setelah paint pertama, ditambah jeda 160–520 ms, dan kelas tick yang menempel sejak render pertama.
+- **Sampul tanpa `.reveal`:** semua penanda reveal, wipe, draw, dan `--reveal-delay` dihapus dari `Hero` (header, `DoodleEnvelope`, busur margin, `DoodleStar`, busur titik, `DoodleOval`, paragraf, `DoodleHatch`, `HeroDoodle`). Sampul tampil lengkap sejak frame pertama; arsir kembali memakai `opacity-70` langsung. Sistem reveal tetap dipakai untuk konten di bawah lipatan (surat, foto, Kabar, lilin, balasan).
+- **Loop bintang tidak bergantung reveal:** selektor di `motion-hero.css` menjadi `.hero-live .star-core` dan `.hero-star-loop .star-core`.
+- **Denyut hitung mundur hanya saat berubah:** `Countdown` membandingkan nilai dengan pembacaan sebelumnya lewat `changedUnits` (`src/lib/tick.ts`); render pertama tidak berdenyut sama sekali, dan hanya angka yang nilainya berubah (detik, menit, jam, hari) yang mendapat `countdown-tick`.
