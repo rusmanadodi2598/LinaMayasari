@@ -784,7 +784,7 @@ Di luar lingkup: A (navigasi scene), E (satu bintang di akhir, butuh teks), F (k
 
 **Tujuan:** menerapkan arah doodle art di DESIGN.md ke UI tanpa mengubah perilaku kartu: tiga state waktu, hitung mundur, surat, foto, Kabar, lilin, musik, balasan, dan bagikan tetap bekerja.
 
-**Status 2026-12-19:** 12A sampai 12E selesai. 12F belum dikerjakan.
+**Status 2026-12-19:** 12A sampai 12F selesai. Phase 12 tuntas.
 
 | Sub-fase | Fokus | Status |
 |---|---|---|
@@ -793,7 +793,7 @@ Di luar lingkup: A (navigasi scene), E (satu bintang di akhir, butuh teks), F (k
 | 12C | Surat: segel doodle, garis bawah nama pengirim | Selesai |
 | 12D | Foto: selotip bingkai, panah korsel, caption | Selesai |
 | 12E | Kabar, lilin, dan balasan: garis bawah pilihan, lilin doodle, amplop | Selesai |
-| 12F | QA rilis: lint, typecheck, test, build, browser 320 sampai 1440, kontras | Belum |
+| 12F | QA rilis: lint, typecheck, test, build, browser 320 sampai 1440, kontras | Selesai |
 
 ### 12A: Fondasi doodle (selesai 2026-12-18)
 
@@ -884,3 +884,15 @@ Di luar lingkup: A (navigasi scene), E (satu bintang di akhir, butuh teks), F (k
 - [x] Tombol “Kirim pesan balik ke Dodi” memakai tombol utama doodle berpanah; “Bagikan kartu” tombol sekunder bersudut tangan.
 - [x] Perilaku tetap: batas 300 karakter, draf lokal, tautan WhatsApp hanya saat dipilih, Web Share → clipboard → fallback manual, umpan balik `aria-live`.
 - [x] `npm run lint`, `typecheck`, `test`, `build` lulus; QA browser 320 sampai 1440.
+
+### 12F: QA rilis (selesai 2026-12-19)
+
+**Files:** tambah `docs/qa/2026-12-19-12f-release.md`; perbaiki `src/components/PhotoCarousel.tsx`, `src/components/MusicControl.tsx`, `src/sections/WaReply.tsx`, `src/components/doodle/doodleButton.ts`, `src/sections/Kabar.tsx` (kontras batas kontrol, fokus textarea, state `active`); `src/components/PhotoCarousel.test.tsx`, `PHASES.md`, `DESIGN.md`.
+
+- [x] Gerbang statis: lint 79 file, typecheck, **267 tes / 22 file**, build **123,78 kB gzip**.
+- [x] Browser 320–1440: overflow 0 px di semua lebar; 0 error konsol; 0 permintaan eksternal.
+- [x] Tiga state waktu (before/today/after) dan semua kontrol dicek klik sekali: musik, foto, galeri, Kabar, lilin, balasan, bagikan, tutup surat.
+- [x] Aksesibilitas: satu h1, heading berurutan, label/alt lengkap, target sentuh ≥ 44 px, fokus keyboard terlihat, `aria-live` di tiga umpan balik.
+- [x] Kontras token lulus AA; batas kontrol dinaikkan ke ≥ 3,42:1 (panah galeri, pil musik, textarea balasan).
+- [x] Reduced motion: animasi 0,01 ms, drift foto mati, hitung mundur tetap dihormati.
+- [x] antislop Delivery Gate (mode during): semua butir PASS; pengecualian yang disengaja dicatat di laporan QA.

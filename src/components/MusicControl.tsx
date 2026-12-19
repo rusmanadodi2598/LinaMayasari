@@ -34,7 +34,7 @@ export function MusicControl() {
         type="button"
         onClick={() => (isPlaying ? pause() : play())}
         aria-label={accessibleLabel}
-        className="flex min-h-11 cursor-pointer items-center gap-2.5 rounded-[40px] border border-ivory/30 px-3.5 py-2 text-[13px] text-ivory transition-[color,border-color] hover:border-amber hover:text-amber min-[741px]:text-sm"
+        className="flex min-h-11 cursor-pointer items-center gap-2.5 rounded-[40px] border border-ivory/40 px-3.5 py-2 text-[13px] text-ivory transition-[color,border-color] hover:border-amber hover:text-amber active:translate-y-px min-[741px]:text-sm"
       >
         <span className="flex h-5 items-center gap-[3px]" aria-hidden="true">
           {BARS.map((variable, index) => (

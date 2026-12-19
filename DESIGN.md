@@ -4,7 +4,7 @@
 
 **Tanggal:** 31 Desember 2026, 00.00 WIB (`Asia/Jakarta`)
 
-**Status:** Gaya doodle art disetujui. Hitung mundur wajib dipertahankan. Phase 12A sampai 12D selesai: sampul, surat (versi malam), dan galeri foto sudah memakai doodle; section lain belum diubah. Perilaku kartu tetap mengacu ke [PRD.md](PRD.md); riwayat pengerjaan ada di [PHASES.md](PHASES.md).
+**Status:** Gaya doodle art disetujui. Hitung mundur wajib dipertahankan. Phase 12A sampai 12F selesai: sampul, surat (versi malam), galeri foto, Kabar, lilin, dan balasan sudah memakai doodle; QA rilis lulus (`docs/qa/2026-12-19-12f-release.md`). Perilaku kartu tetap mengacu ke [PRD.md](PRD.md); riwayat pengerjaan ada di [PHASES.md](PHASES.md).
 
 ## Konsep
 

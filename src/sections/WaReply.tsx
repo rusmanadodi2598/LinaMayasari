@@ -34,7 +34,7 @@ function isAbort(error: unknown): boolean {
 }
 
 const SECONDARY_BUTTON =
-  'inline-flex min-h-[53px] cursor-pointer items-center justify-center rounded-[12px_14px_13px_10px/13px_10px_14px_12px] border border-ivory/45 px-6 py-3 text-[15px] font-medium text-ivory transition-[color,border-color,box-shadow] hover:border-amber hover:text-amber hover:shadow-[inset_0_0_0_1px_currentColor]'
+  'inline-flex min-h-[53px] cursor-pointer items-center justify-center rounded-[12px_14px_13px_10px/13px_10px_14px_12px] border border-ivory/45 px-6 py-3 text-[15px] font-medium text-ivory transition-[color,border-color,box-shadow] hover:border-amber hover:text-amber hover:shadow-[inset_0_0_0_1px_currentColor] active:translate-y-px active:border-amber active:text-amber'
 
 export function WaReply({ isOpen }: Props) {
   const { reply } = card
@@ -133,7 +133,7 @@ export function WaReply({ isOpen }: Props) {
                 rows={4}
                 placeholder={reply.draft.placeholder}
                 aria-describedby="balas-draft-hint"
-                className="mt-3 block w-full resize-y rounded-[8px_10px_9px_11px/10px_9px_11px_8px] border border-ivory/25 bg-ink px-3 py-2.5 text-[15px] leading-relaxed text-ivory placeholder:text-muted/70 focus:border-amber focus:outline-none"
+                className="mt-3 block w-full resize-y rounded-[8px_10px_9px_11px/10px_9px_11px_8px] border border-ivory/40 bg-ink px-3 py-2.5 text-[15px] leading-relaxed text-ivory placeholder:text-muted/70 focus:border-amber"
               />
               <p className="mt-1.5 text-right text-xs text-muted" aria-hidden="true">
                 {draft.length}/{reply.draft.maxLength}

@@ -48,7 +48,7 @@ describe('PhotoCarousel dengan beberapa foto', () => {
     expect(markup).toContain('photo-arrows')
     expect(markup).toContain('rounded-full')
     expect(markup).toContain('h-11 w-11')
-    expect(markup).toContain('border-ivory/30')
+    expect(markup).toContain('border-ivory/40')
     expect(markup).toContain('aria-label="Foto sebelumnya"')
     expect(markup).toContain('aria-label="Foto berikutnya"')
   })
