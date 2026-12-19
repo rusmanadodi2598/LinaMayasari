@@ -88,11 +88,13 @@ export function Letter({ isOpen, sectionRef }: Props) {
           variants={paper}
           className="relative origin-top px-6 py-16 sm:px-10 sm:py-24"
         >
+          <div className="pointer-events-none absolute inset-3 sm:inset-5">
+            <LetterFrame className="h-full w-full text-ivory/30" />
+          </div>
           <div className="relative z-10">
-            <LetterFrame className="absolute inset-3 text-ivory/30 sm:inset-5" />
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute left-5 top-6 flex items-start gap-1.5 sm:left-8 sm:top-9"
+              className="pointer-events-none absolute left-5 top-5 flex items-start gap-1.5 sm:left-7 sm:top-7"
             >
               <DoodleStar filled className="w-5 text-amber sm:w-6" />
               <DoodleStar className="mt-4 w-3 text-ivory/70" />
@@ -100,7 +102,7 @@ export function Letter({ isOpen, sectionRef }: Props) {
             <LetterSeal open={open} reduced={reduced} />
 
             <m.div initial={false} animate={open} variants={body}>
-              <div className="mt-8 w-fit">
+              <div className="w-fit pt-16 sm:pt-20">
                 <h2
                   id="letter-title"
                   className="font-display text-4xl italic leading-tight sm:text-5xl"

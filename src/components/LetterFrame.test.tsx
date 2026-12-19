@@ -12,7 +12,7 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
 import { LetterFrame } from './LetterFrame'
 
-const CASES = [undefined, 'absolute inset-3 text-ivory/30']
+const CASES = [undefined, 'h-full w-full text-ivory/30']
 
 for (const className of CASES) {
   describe(`LetterFrame className=${String(className)}`, () => {
