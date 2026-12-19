@@ -30,7 +30,7 @@ export function DoodleEnvelope({ className }: DoodleProps) {
           d="M5 9Q19 7 46 9L45 35Q34 34 5 35Z M6 10L25 25L45 10M6 34L19 21M44 34L31 21"
         />
         <path
-          className="text-amber"
+          className="envelope-heart text-amber"
           d="M25 28Q15 20 21 18Q23 17 25 20Q30 15 31 20Q32 23 25 28Z"
           fill="currentColor"
           stroke="none"

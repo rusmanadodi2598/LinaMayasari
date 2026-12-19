@@ -85,7 +85,7 @@ export function Hero({
           >
             <path d="M34 8C14 30 46 52 20 86M40 20C28 36 50 50 34 70" />
           </svg>
-          <DoodleStar className="reveal [--reveal-delay:300ms] pointer-events-none absolute top-[37%] right-1 hidden w-[30px] text-ivory/75 min-[1024px]:block" />
+          <DoodleStar className="reveal hero-star-loop [--reveal-delay:300ms] pointer-events-none absolute top-[37%] right-1 hidden w-[30px] text-ivory/75 min-[1024px]:block" />
           <svg
             aria-hidden="true"
             focusable="false"
@@ -140,7 +140,7 @@ export function Hero({
           <span className="reveal [--reveal-delay:440ms] pointer-events-none absolute -bottom-3 -left-10 hidden w-[36%] rotate-[-4deg] min-[820px]:block">
             <DoodleHatch className="w-full text-amber opacity-70" />
           </span>
-          <HeroDoodle className="reveal w-full overflow-visible" />
+          <HeroDoodle className="reveal hero-live w-full overflow-visible" />
         </div>
       </div>
 
