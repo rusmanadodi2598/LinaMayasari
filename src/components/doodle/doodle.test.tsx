@@ -98,6 +98,10 @@ describe('variasi props', () => {
     expect(render(<DoodleEnvelope />)).toContain('text-amber')
   })
 
+  it('DoodleEnvelope menandai hati amber untuk denyut loop', () => {
+    expect(render(<DoodleEnvelope />)).toContain('class="envelope-heart text-amber"')
+  })
+
   it('DoodleEnvelope menandai badan amplop untuk animasi goyang', () => {
     expect(render(<DoodleEnvelope />)).toContain('class="envelope-body"')
   })

@@ -1,0 +1,132 @@
+/*
+ * @file      src/styles/motion-hero.css
+ * @for       Loop ambient sampul: ilustrasi surat, bintang, hati, dan garis putus-putus.
+ * @uses      token warna dari src/index.css, .envelope-live dan .reveal dari src/styles/motion.css
+ * @reason    Halaman tunggu terasa hidup terus, bukan hanya saat elemen pertama kali muncul.
+ * @author    Dodi Rusmana <rusmanadodi@kentangtech.com>
+ * @layer     style
+ * @stability experimental
+ * @since     2026-12-19
+ */
+
+/* Ilustrasi surat: naik-turun pelan sambil miring sedikit. */
+@keyframes hero-doodle-float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-7px) rotate(0.45deg);
+  }
+}
+
+/* Bintang sampul: satu kelip singkat lalu diam, berulang tiap 3,4 dtk.
+   Persen awal membuat kelipan pertama terjadi cepat setelah jeda masing-masing. */
+@keyframes hero-star-twinkle {
+  0% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+  8% {
+    opacity: 0.35;
+    transform: scale(0.58) rotate(-14deg);
+  }
+  16% {
+    opacity: 1;
+    transform: scale(1.18) rotate(8deg);
+  }
+  23%,
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+/* Garis putus-putus di kiri ilustrasi: pola dash bergeser pelan sepanjang lengkung. */
+@keyframes hero-arc-flow {
+  to {
+    stroke-dashoffset: -60;
+  }
+}
+
+/* Hati di amplop kecil header dan di surat ilustrasi: dua denyut pendek. */
+@keyframes envelope-heartbeat {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  12% {
+    transform: scale(1.18);
+  }
+  24% {
+    transform: scale(1);
+  }
+  36% {
+    transform: scale(1.12);
+  }
+  48% {
+    transform: scale(1);
+  }
+}
+
+@keyframes hero-heartbeat {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  12% {
+    transform: scale(1.14);
+  }
+  24% {
+    transform: scale(1);
+  }
+  36% {
+    transform: scale(1.09);
+  }
+  48% {
+    transform: scale(1);
+  }
+}
+
+/* Semua loop hanya saat pengguna tidak meminta reduced motion.
+   Saat reduce, gambar tampil diam di keadaan akhir. */
+@media (prefers-reduced-motion: no-preference) {
+  .envelope-heart {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  .envelope-live .envelope-heart {
+    animation: envelope-heartbeat 2.8s ease-in-out infinite;
+  }
+
+  /* Loop pengganti kelip satu kali di sampul: selektor lebih spesifik dan
+     dimuat setelah motion-advanced.css. */
+  .hero-live[data-revealed] .star-core {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: hero-star-twinkle 3.4s ease-in-out var(--star-loop-delay, 0ms) infinite;
+  }
+
+  .reveal.hero-star-loop[data-revealed] .star-core {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: hero-star-twinkle 3.4s ease-in-out var(--star-loop-delay, 900ms) infinite;
+  }
+
+  .hero-live .hero-doodle-float {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: hero-doodle-float 5.6s ease-in-out infinite;
+  }
+
+  .hero-live .hero-heart {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: hero-heartbeat 2.8s ease-in-out infinite;
+  }
+
+  .hero-arc-flow {
+    animation: hero-arc-flow 9s linear infinite;
+  }
+}

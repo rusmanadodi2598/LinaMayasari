@@ -61,4 +61,14 @@ describe('Hero', () => {
     expect(markup).toContain('--reveal-delay:520ms')
     expect(markup).toContain('star-core')
   })
+
+  it('ilustrasi surat dan bintang sampul memakai penanda loop (Phase 17)', () => {
+    expect(markup).toContain('hero-live')
+    expect(markup).toContain('hero-star-loop')
+    expect(markup).toContain('hero-doodle-float')
+    expect(markup).toContain('hero-arc-flow')
+    expect(markup).toContain('hero-heart')
+    expect(markup).toContain('envelope-heart')
+    expect(markup).toContain('--star-loop-delay:420ms')
+  })
 })

@@ -58,9 +58,9 @@ export function HeroDoodle({ className }: Props) {
           <path d="M0 0L0 6" stroke="var(--color-ink)" strokeWidth={1.8} />
         </pattern>
       </defs>
-      <g strokeWidth={2.2}>
+      <g className="hero-doodle-float" strokeWidth={2.2}>
         <path
-          className="text-amber"
+          className="hero-arc-flow text-amber"
           strokeDasharray="6 9"
           d="M46 391C27 369 15 336 30 320C49 299 89 351 54 369C19 388 95 446 215 430C365 410 515 283 480 171C467 129 424 139 437 172Q458 208 488 125"
         />
@@ -69,7 +69,12 @@ export function HeroDoodle({ className }: Props) {
             key={`${x}-${y}`}
             transform={`translate(${x} ${y}) rotate(${rotate}) scale(${scale})`}
             className={gold ? 'text-amber' : undefined}
-            style={{ '--star-delay': `${220 + index * 85}ms` } as CSSProperties}
+            style={
+              {
+                '--star-delay': `${220 + index * 85}ms`,
+                '--star-loop-delay': `${index * 420}ms`,
+              } as CSSProperties
+            }
           >
             <path
               className="star-core"
@@ -117,6 +122,7 @@ export function HeroDoodle({ className }: Props) {
               strokeWidth={2.3}
             />
             <path
+              className="hero-heart"
               d="M333 174 C295 148 325 137 331 152 C345 130 360 156 333 174Z"
               fill="var(--color-amber)"
               strokeWidth={2.6}
