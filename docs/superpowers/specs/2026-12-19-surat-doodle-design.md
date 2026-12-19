@@ -1,5 +1,7 @@
 # Draft Desain: Segel Doodle dan Garis Bawah Nama Pengirim Surat (Phase 12C)
 
+> Revisi 2026-12-19: latar surat menjadi malam; lihat 2026-12-19-surat-malam-design.md.
+
 **Tanggal:** 2026-12-19
 **Penulis:** Dodi Rusmana
 **Status:** Setujui 2026-12-19 (arah disetujui di sesi kerja; gaya mengikuti pratinjau doodle art yang disetujui)

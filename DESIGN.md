@@ -4,13 +4,13 @@
 
 **Tanggal:** 31 Desember 2026, 00.00 WIB (`Asia/Jakarta`)
 
-**Status:** Gaya doodle art disetujui. Hitung mundur wajib dipertahankan. Phase 12A sampai 12C selesai: sampul dan surat sudah memakai doodle; section lain belum diubah. Perilaku kartu tetap mengacu ke [PRD.md](PRD.md); riwayat pengerjaan ada di [PHASES.md](PHASES.md).
+**Status:** Gaya doodle art disetujui. Hitung mundur wajib dipertahankan. Phase 12A sampai 12C selesai: sampul dan surat (versi malam) sudah memakai doodle; section lain belum diubah. Perilaku kartu tetap mengacu ke [PRD.md](PRD.md); riwayat pengerjaan ada di [PHASES.md](PHASES.md).
 
 ## Konsep
 
 Bayangkan halaman terakhir kalender. Seseorang sudah melingkari angka **31** dengan pena. Ujung garisnya bertumpuk sedikit di kanan atas. Saat Lina membuka surat, lengkung yang sama muncul di segel, lalu di bawah nama pengirim. Di akhir kartu, lengkung itu menjadi asap lilin.
 
-Sampulnya biru malam, bagian dalamnya kertas gading. Di atas latar gelap, gambar seperti dibuat dengan pena gel putih. Di kertas, penanya berganti tinta biru tua. Biarkan bagian tengah surat bersih. Perhatian pertama jatuh pada tanggal, lalu pada tulisan Dodi.
+Sampul dan suratnya biru malam; gambar di keduanya seperti dibuat dengan pena gel putih, dengan amber sebagai aksen. Biarkan bagian tengah surat bersih. Perhatian pertama jatuh pada tanggal, lalu pada tulisan Dodi.
 
 **ENERGY 2 / RHYTHM 2 / MOTION 2.** Satu gambar utama per bagian. Sampul lapang, surat tenang, foto berdekatan, lalu ruang kosong di sekitar lilin. Gerak hanya menandai perubahan yang bisa dirasakan Lina.
 
@@ -20,7 +20,7 @@ Sampulnya biru malam, bagian dalamnya kertas gading. Di atas latar gelap, gambar
 |---|---|---|
 | Lingkar tanggal | Oval sedikit miring. Tarik satu kali, lewati titik awal sebentar, lalu angkat pena. Sisakan jarak dari angka. | Lingkari `31` saja. Titik amber dan `12` tetap di luar. |
 | Bintang dan meteor | Empat ujung tak sama panjang. Ekor meteor berupa dua garis lengkung, satu lebih pendek. | Satu gugus kecil di sudut kosong sampul. Jangan menabur bintang di belakang teks. |
-| Garis bawah | Satu sapuan dangkal yang naik sedikit di ujung kanan. | Di bawah nama pengirim atau jawaban Kabar yang dipilih. Jangan menggarisbawahi satu paragraf. |
+| Garis bawah | Satu sapuan dangkal yang naik sedikit di ujung kanan. | Di bawah nama pengirim, salam surat, atau jawaban Kabar yang dipilih. Jangan menggarisbawahi satu paragraf. |
 | Kertas dan foto | Satu lipatan sudut atau selotip dengan dua ujung bergerigi. | Di tepi bingkai, bukan di atas foto. Biarkan sebagian bingkai polos. |
 | Api dan asap | Tiga gurat pendek mengitari api. Setelah padam, satu garis asap mengulang lengkung tanggal. | Gurat hilang bersama api. Sisakan ruang untuk pesan penutup. |
 
@@ -52,7 +52,7 @@ Pakai token Tailwind di [`src/index.css`](src/index.css). Warna pena mengikuti p
 | `--color-muted` | `#B9C1D0` | Keterangan waktu dan teks pendamping pada latar gelap saja |
 | `--color-amber` | `#E7B45C` | Titik `31.12`, segel bertulisan ink, api, fokus di latar gelap |
 
-**Kontras WCAG pada warna solid:** ivory dan ink 16,10:1; muted di ink 10,51:1; amber dan ink 10,04:1; muted di ink-2 9,62:1. Amber di ivory hanya 1,60:1. Di kertas, pakai ink untuk teks, garis kontrol dan fokus. Segel amber boleh berada di kertas karena dekoratif, dengan tulisan ink.
+**Kontras WCAG pada warna solid:** ivory dan ink 16,10:1; muted di ink 10,51:1; amber dan ink 10,04:1; muted di ink-2 9,62:1. Amber di ivory hanya 1,60:1. Di malam, teks dan garis pena memakai ivory, amber menandai segel dan aksi penting. Segel amber dengan tulisan ink.
 
 Pertahankan tekstur kertas statis di bawah isi surat. Batasi bayangan pada tepi lembar yang terangkat. `SceneSeam` menyambung bidang gelap dan terang dengan gradasi tipis setinggi 96 px, tanpa teks di atasnya. Cahaya hangat hanya di dekat sumbu lilin. Hindari efek kaca, kilau di setiap tombol, dan pola kertas bergaris di belakang paragraf.
 
@@ -89,7 +89,7 @@ Bila musik tersedia, pertahankan pemutaran pada interaksi pertama, bukan saat ha
 
 ### 2. Surat · `Letter`
 
-Segel `31.12` memakai dua lengkung yang sedikit berbeda. Saat dibuka, kedua bagian terpisah dan lembar gading terbuka dari atas. Salam, paragraf, dan nama pengirim rata kiri. Setelah nama, beri satu sapuan tinta pendek. Tidak ada hiasan di sela paragraf.
+Segel `31.12` memakai dua lengkung yang sedikit berbeda. Saat dibuka, kedua bagian terpisah dan panel malam terbuka dari atas. Salam, paragraf, dan nama pengirim rata kiri. Surat memakai latar malam yang sama dengan sampul: bingkai doodle di tepi panel, gugus bintang kecil di kiri atas, sapuan pena di kanan bawah, salam italic dengan satu sapuan, nama pengirim dengan satu sapuan. Bagian tengah surat tetap bersih. Tidak ada hiasan di sela paragraf.
 
 Fokus berpindah ke awal surat. “Tutup surat” mengembalikan fokus ke tombol pembuka. Saat tertutup, isi surat dan semua bagian berikutnya tidak masuk urutan Tab.
 

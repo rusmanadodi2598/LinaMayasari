@@ -70,7 +70,7 @@ State ini bukan error. Ketiganya harus terlihat sengaja, bukan hasil fallback.
 ### 7.2 Urutan scene
 
 1. **Langit malam.** Fokus: tanggal 31 Desember 2026. Countdown menjadi informasi pendukung, bukan pusat.
-2. **Surat.** Fokus: pesan pengirim. Panel ivory, tipografi Fraunces, satu segel amber.
+2. **Surat.** Fokus: pesan pengirim. Panel malam, tipografi Fraunces, satu segel amber.
 3. **Foto kenangan.** Fokus: foto asli. Korsel horizontal bergaya sampul game dengan panah di tepi layar. Kartu 4:5, geser bebas di ponsel, satu halaman per klik panah.
 4. **Satu cahaya terakhir.** Fokus: lilin. Tombol "Tiup lilin" memicu pesan penutup dan satu momen perayaan.
 
@@ -122,7 +122,7 @@ Setelah tanggal lewat, halaman tetap bisa dibuka. Tidak ada tautan mati, tidak a
 Saat fase berubah dari `before` ke `today` (live) atau halaman dibuka di hari H (arrival), hero menjalankan sequence sekali: countdown keluar, tanggal turun, satu meteor melintas, titik amber berdenyut, lalu pesan dan tombol "Buka surat" masuk dengan stagger. Saat arsip, semua konten tampil langsung. Sequence tidak menahan scroll, klik, atau fokus. Dengan reduced motion, semua state tampil seketika.
 
 **FR-11 Surat dan transisi antar-scene (Phase 5B dan 5C selesai)**
-Surat dibuka dengan segel `31.12` yang pecah dan kertas yang terangkat. Saat ditutup, kertas terlipat kembali. Transisi gradient menyambung hero, surat, foto, dan lilin tanpa parallax. Semua teks di area transisi tetap lulus kontras.
+Surat dibuka dengan segel `31.12` yang pecah dan panel yang terangkat. Saat ditutup, panel terlipat kembali. Transisi gradient menyambung hero, surat, foto, dan lilin tanpa parallax. Semua teks di area transisi tetap lulus kontras.
 
 **FR-12 Autoplay musik (Phase 7 selesai)**
 Jika file musik tersedia, musik mulai otomatis pada **interaksi pengguna pertama** (klik, ketuk, atau tombol keyboard), bukan saat halaman dimuat. Scroll tidak memicu autoplay karena event `scroll`/`wheel` bukan user-activation trigger di browser. Batasan ini mengikuti blokir autoplay audio browser. Berlaku di semua state. Tombol Putar / Jeda tetap bekerja dan bisa menghentikan musik.
@@ -137,7 +137,7 @@ Di antara scene foto dan lilin, satu pertanyaan singkat dengan tiga pilihan (Ket
 Di paling bawah setelah lilin, satu tombol yang membuka percakapan WhatsApp dengan pengirim (`wa.me/6287792290998`) dengan pesan pre-fill dari pengirim. Terbuka hanya saat diklik, bukan saat halaman dimuat.
 
 **FR-16 Tekstur kertas (Phase 9 selesai)**
-Panel surat memakai grain halus (CSS/SVG, tanpa gambar) agar terasa seperti kertas. Statis, tidak mengganggu kontras atau reduced-motion.
+Panel surat memakai latar malam yang sama dengan sampul (tanpa grain kertas), dengan bingkai doodle dan aksen sudut yang statis, tidak mengganggu kontras atau reduced-motion.
 
 **FR-17 Cahaya lilin (Phase 9 selesai)**
 Selama lilin menyala, layar sedikit menghangat (vignette amber transparan). Saat lilin ditiup, cahaya memudar. Dengan reduced-motion, perubahan langsung tanpa transisi.

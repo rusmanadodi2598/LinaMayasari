@@ -825,7 +825,7 @@ Di luar lingkup: A (navigasi scene), E (satu bintang di akhir, butuh teks), F (k
 
 ### 12C: Surat doodle (selesai 2026-12-19)
 
-**Files:** tambah `src/components/LetterSeal.tsx`, `src/components/SenderSignature.tsx` (+ tes render); ubah `src/sections/Letter.tsx`; ubah `PHASES.md`, `DESIGN.md`.
+**Files:** tambah `src/components/LetterSeal.tsx`, `src/components/SenderSignature.tsx`, `src/components/LetterFrame.tsx` (+ tes render); ubah `src/sections/Letter.tsx`, `src/components/LetterSeal.tsx`, `src/components/SenderSignature.tsx`, `src/styles/motion.css`; ubah `PHASES.md`, `DESIGN.md`, `PRD.md`.
 
 - [x] Segel `31.12` memakai bidang amber radial-gradient + garis ink `DoodleSeal` (dua lengkung berbeda), kanan atas kolom surat, miring 10°; saat dibuka dua setengah terpisah dan label memudar.
 - [x] Nama pengirim italic Fraunces + `DoodleUnderline` selebar nama, stroke ink, ikut badan surat.
@@ -835,3 +835,5 @@ Di luar lingkup: A (navigasi scene), E (satu bintang di akhir, butuh teks), F (k
 **Acceptance (12C):** segel dan tanda tangan sesuai pratinjau doodle; perilaku buka/tutup surat, fokus, dan reduced-motion tidak berubah.
 
 **Dependensi:** 12B.
+
+**Revisi 2026-12-19:** surat diseragamkan ke latar malam sampul (ink); tekstur kertas dihapus; segel dipaskan ke malam; ditambah bingkai doodle di tepi panel, gugus bintang kiri atas, spark kanan bawah, dan salam italic dengan satu sapuan.
